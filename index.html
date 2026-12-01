@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-RoNYxxtXxuSflRebyEA8S4Gs1kbj8/A/IJiePLdfiiw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-n4wKjHRcVsEIGLjcHj5gJbxX+K7zkjjJq1n19IyAsk0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4139,7 +4139,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "750e35074c44";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "3d5952af48eb";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -10884,6 +10884,9 @@ function issRowFor(c){
     }
     if(!r) r = { out: true, veh: c.kind === "veh" || c.kind === "tveh", temp: c.kind === "tind" || c.kind === "tveh", x: c.x || {} };
     r.card = c; r.cards = [c]; r.given = c.given ? c : null; r.code = c.code || ""; r.until = c.until || ""; r.seg = r.out ? "out" : c.kind;
+    // AN EMPLOYEE'S CARD UNDER «موظفين» (1 December 2026: «لو جبت كروت بعد التجديد السيستم بيحسبها كروت افراد»): a card put down by his
+    // national id whose owner is one of ours on duty — the renewed cards — is counted with the employees, not with «أفراد»
+    if(c.kind === "ind" && !r.out && r.emps && r.emps.some(e => !e.resigned)) r.seg = "emp";
     r.pulled = +c.pulled || 0; r.dead = +c.dead || 0;
     // a lost card is not «مسحوب» (13 November 2026: «ولمفقود ميظهرش فى مسحوب»): it is «مفقود», wherever it is shown
     // — the card that was lost, not a new one printed for him since (it waits to be handed over, and handing it over takes him off «مفقود»)
@@ -10904,7 +10907,7 @@ function issBuildRest(rows, lost){
     const key = ISS.back[c.kind] && ISS.back[c.kind].get(c.ref);
     ((key && M.emp && M.emp.byNid.get(key)) || []).forEach(e => printed.add(e));
   });
-  for(let i = rows.length - 1; i >= 0; i--) if(rows[i].seg === "emp" && printed.has(rows[i].emps[0])) rows.splice(i, 1);
+  for(let i = rows.length - 1; i >= 0; i--) if(rows[i].card.kind === "emp" && printed.has(rows[i].emps[0])) rows.splice(i, 1);
   /* A MAN JUST TAKEN ON (asked for, 6 November 2026: «الموظفين الى بتتعين جديد… لما حد يتعين جديد مش بيروح فى كروت الموظفين انه مستلمش»):
      «موظفين» was the employees' cards put down by code on 18 October; anyone on duty since, with no card of that kind, was in none of it.
      He is now, «لسه ماتسلمش», and «تم تسليم التصريح» puts his card down by his code as it does for anyone. */
@@ -11146,7 +11149,7 @@ function cardsxRows(){
   });
   ISS.list.forEach(c => {
     const r = issRowFor(c);
-    if(!r || (r.seg === "emp" && printed.has(r.emps[0]))) return;        // one row a man, as on «الكروت»
+    if(!r || (c.kind === "emp" && printed.has(r.emps[0]))) return;       // one row a man, as on «الكروت»
     if(r.lost) return;                                                     // a lost card is under «كروت مفقودة», not «مسحوب»
     if(r.dead) return;                                                     // destroyed: off the table («يتمسح من الجدول»)
     if(r.pulled) out.push(Object.assign(r, { cx: "pulled", why: r.quit ? "quit" : "pull" }));

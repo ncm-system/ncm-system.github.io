@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-n4wKjHRcVsEIGLjcHj5gJbxX+K7zkjjJq1n19IyAsk0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-oR568JEd07DCRd2hPmQ/OmS+TvMl8EG7llSjACTpgvY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4139,7 +4139,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "3d5952af48eb";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "835c2f1ad13b";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -10908,19 +10908,9 @@ function issBuildRest(rows, lost){
     ((key && M.emp && M.emp.byNid.get(key)) || []).forEach(e => printed.add(e));
   });
   for(let i = rows.length - 1; i >= 0; i--) if(rows[i].card.kind === "emp" && printed.has(rows[i].emps[0])) rows.splice(i, 1);
-  /* A MAN JUST TAKEN ON (asked for, 6 November 2026: «الموظفين الى بتتعين جديد… لما حد يتعين جديد مش بيروح فى كروت الموظفين انه مستلمش»):
-     «موظفين» was the employees' cards put down by code on 18 October; anyone on duty since, with no card of that kind, was in none of it.
-     He is now, «لسه ماتسلمش», and «تم تسليم التصريح» puts his card down by his code as it does for anyone. */
-  if(M.emp && ISS.h){
-    const had = new Set(ISS.list.filter(c => c.kind === "emp").map(c => c.ref));
-    M.emp.list.forEach(e => {
-      if(e.resigned || printed.has(e)) return;
-      const ref = ISS.h.emp.get(e.emp_code);
-      if(!ref || had.has(ref)) return;
-      const card = { id: 0, kind: "emp", ref, code: "", until: "", src: "", given: null };
-      rows.push({ g: e.per || null, emps: [e], card, cards: [card], given: null, code: "", until: e.pdate ? fmt(e.pdate) : (e.permit_date || ""), seg: "emp", fresh: true });
-    });
-  }
+  /* AN EMPLOYEE WITH NO CARD IS NOT ON THE PAGE (2 December 2026: «لو الموظف مجالوش كارت ميبنش فى السيستم اصلا»): the rows of 6 November
+     for a man just taken on, with no card, are gone. A card uploaded is under «موظفين» if its owner is one of ours on duty and under
+     «أفراد» if not — worked out from the employees' sheet each time, so a man added to it after his card came moves by himself. */
   const rowOf = r => r.out ? 2e9 + (+r.card.id || 0) : r.seg === "emp" ? (parseInt(r.emps[0].emp_code, 10) || 0) : r.g ? r.g.cur.row || 0 : 1e9 + (parseInt(r.emps[0].emp_code, 10) || 0);
   rows.sort((a, b) => rowOf(a) - rowOf(b));
   ISS.rows = new Map(rows.map(r => [issCardKey(r.card), r]));

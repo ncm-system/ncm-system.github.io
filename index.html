@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-oR568JEd07DCRd2hPmQ/OmS+TvMl8EG7llSjACTpgvY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-FzcFkFlTMa5r1f2oy86SWg5jmfMCDU0NRwp7boPuQ00='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4139,7 +4139,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "835c2f1ad13b";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "6e4f37684ea9";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -4459,7 +4459,7 @@ const I18N = {
     dkF_rn_none:"مفيش بطايق في فولدر «البطايق بعد التجديد»", dkF_rn_done:v => "اتبدّلت بطاقة " + v[0] + " موظف", dkF_rn_old:v => "البطايق القديمة اتحفظت في «البطايق القديمة\\" + v[0] + "»",
     dkF_rn_unknown:v => "مش كود موظف على رأس العمل — اتسابت في الفولدر: " + v[0], dkF_rn_noold:v => "مالهمش بطاقة قديمة (مش تجديد — دي بتترفع من «صور جديدة»): " + v[0],
     dkF_rn_twice:v => "صورة موجودة مرتين بامتدادين — اتسابت: " + v[0], dkF_rn_refused:v => "مش بطاقة صاحب الكود — ماتبدّلتش: " + v[0], dkF_rn_unchecked:v => v[0] + " صورة ما اتراجعتش — ماتبدّلش حاجة",
-    dkF_rn_failed:v => v[0] + " صورة ما اترفعتش — رجعت في الفولدر والقديمة مكانها" + (v[1] ? ": " + v[1] : ""), dkF_rn_noexp:v => "تاريخ البطاقة الجديدة ماتقراش — اكتبه في الشيت بإيدك: " + v[0],
+    dkF_rn_failed:v => v[0] + " صورة ما اترفعتش — رجعت في الفولدر والقديمة مكانها" + (v[1] ? ": " + v[1] : ""), dkF_rn_idph:v => "البطاقة الجديدة بقت في «صور البطاقة» تحت تصريح " + v[0] + " موظف", dkF_rn_idph_failed:v => "البطاقة الجديدة ماتحطتش تحت التصريح (" + v[0] + ")", dkF_rn_noexp:v => "تاريخ البطاقة الجديدة ماتقراش — اكتبه في الشيت بإيدك: " + v[0],
     dkF_rn_exp:v => "اتحدّث «انتهاء البطاقة» لـ " + v[0] + " موظف", dkF_rn_exp_missing:v => "مالقيتش صفهم في الشيت (على رأس العمل) — التاريخ ماتكتبش: " + v[0], dkF_rn_exp_failed:v => "التاريخ ماتكتبش في شيت الموظفين (" + v[0] + ")",
     dkF_sh_same:"مفيش جديد — الملف زي آخر رفع", dkF_sh_up:v => "اترفع: " + v[0] + " صف أفراد · " + v[1] + " صف مركبات" + (v[2] || v[3] ? " (" + (v[2] > 0 ? "+" : "") + v[2] + " · " + (v[3] > 0 ? "+" : "") + v[3] + ")" : ""),
     dkF_sh_ids:v => v[0] + " رقم قومي كان مكتوب نص واتحوّل رقم", dkF_vf_ok:v => "الفحص سليم — الشيت والتطبيق" + (v[0] || v[1] ? " (" + v[0] + " صف أفراد · " + v[1] + " صف مركبات)" : ""), dkF_vf_bad:v => "الفحص لقى " + v[0] + " ملاحظة", dkF_vf_none:"الفحص ما اشتغلش",
@@ -4609,7 +4609,7 @@ const I18N = {
     dkF_rn_none:"No cards in «البطايق بعد التجديد»", dkF_rn_done:v => v[0] + (v[0] === 1 ? " employee's card replaced" : " employees' cards replaced"), dkF_rn_old:v => "The old cards are kept in «البطايق القديمة\\" + v[0] + "»",
     dkF_rn_unknown:v => "Not the code of an employee on the books — left in the folder: " + v[0], dkF_rn_noold:v => "No old card to replace (a first card goes by «صور جديدة»): " + v[0],
     dkF_rn_twice:v => "A photo is there twice under two endings — left: " + v[0], dkF_rn_refused:v => "Not the card of the code's owner — not replaced: " + v[0], dkF_rn_unchecked:v => v[0] + " photos were not looked at — nothing was replaced",
-    dkF_rn_failed:v => v[0] + " photos did not go up — back in the folder, the old ones in their place" + (v[1] ? ": " + v[1] : ""), dkF_rn_noexp:v => "The new card's date could not be read — write it in the sheet: " + v[0],
+    dkF_rn_failed:v => v[0] + " photos did not go up — back in the folder, the old ones in their place" + (v[1] ? ": " + v[1] : ""), dkF_rn_idph:v => "The new card is under the permit too: " + v[0], dkF_rn_idph_failed:v => "The new card did not go under the permit (" + v[0] + ")", dkF_rn_noexp:v => "The new card's date could not be read — write it in the sheet: " + v[0],
     dkF_rn_exp:v => "«انتهاء البطاقة» updated for " + v[0] + " employees", dkF_rn_exp_missing:v => "No row on the books for them — the date was not written: " + v[0], dkF_rn_exp_failed:v => "The date was not written in the employees' sheet (" + v[0] + ")",
     dkF_sh_same:"Nothing new — the file is as last uploaded", dkF_sh_up:v => "Uploaded — " + v[0] + " people rows · " + v[1] + " vehicle rows" + (v[2] || v[3] ? " (" + (v[2] > 0 ? "+" : "") + v[2] + " · " + (v[3] > 0 ? "+" : "") + v[3] + ")" : ""),
     dkF_sh_ids:v => v[0] + " national ids typed as text were turned into numbers", dkF_vf_ok:v => "Check passed — the sheet and the app" + (v[0] || v[1] ? " (" + v[0] + " people rows · " + v[1] + " vehicle rows)" : ""), dkF_vf_bad:v => "The check found " + v[0] + (v[0] === 1 ? " problem" : " problems"), dkF_vf_none:"The check could not run",
@@ -9460,7 +9460,7 @@ const DESK_FACT = { emp_same: ["ok", "dkF_emp_same"], emp_found: ["ok", "dkF_emp
   dr_done: ["ok", "dkF_dr_done"], dr_file: ["aside", "dkF_dr_file"],
   rn_none: ["aside", "dkF_rn_none"], rn_done: ["ok", "dkF_rn_done"], rn_old: ["aside", "dkF_rn_old"], rn_unknown: ["warn", "dkF_rn_unknown"], rn_noold: ["warn", "dkF_rn_noold"],
   rn_twice: ["warn", "dkF_rn_twice"], rn_refused: ["bad", "dkF_rn_refused"], rn_unchecked: ["warn", "dkF_rn_unchecked"], rn_failed: ["bad", "dkF_rn_failed"],
-  rn_noexp: ["warn", "dkF_rn_noexp"], rn_exp: ["ok", "dkF_rn_exp"], rn_addr: ["ok", "dkF_rn_addr"], rn_qual: ["ok", "dkF_rn_qual"], rn_exp_missing: ["warn", "dkF_rn_exp_missing"], rn_exp_failed: ["bad", "dkF_rn_exp_failed"] };
+  rn_noexp: ["warn", "dkF_rn_noexp"], rn_idph: ["ok", "dkF_rn_idph"], rn_idph_failed: ["warn", "dkF_rn_idph_failed"], rn_exp: ["ok", "dkF_rn_exp"], rn_addr: ["ok", "dkF_rn_addr"], rn_qual: ["ok", "dkF_rn_qual"], rn_exp_missing: ["warn", "dkF_rn_exp_missing"], rn_exp_failed: ["bad", "dkF_rn_exp_failed"] };
 // sent: asked for here and not yet taken by the desk · orders: the desk's own list · owed: what this window has still to announce the end of
 const DESK = { sent: [], orders: [], stamp: 0, owed: new Set() };
 let deskSig = "", deskBusy = false;

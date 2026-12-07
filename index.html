@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-jXgBH0wmTy78PGXlP47Qc4WtD/n+/wj/C2gM3OwcB8o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-xTy6b3u46uFcCW6lSHW8XwI5mC9xsB9M0BnRObq2yOo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4139,7 +4139,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "b51431b69fb7";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "504d34c81de3";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -7524,7 +7524,8 @@ function paintEsrch(keep){
   if(!res || !res.terms){ gmsPut(box); return; }
   gmsOff();
   const at = keep ? rowsAt(box) : 0;
-  const found = res.rows.filter(pickable), all = esrchCols(), cols = found.length ? written(all, found) : all;
+  // «الكارت» at the end here too (7 December 2026: «الكلام ده يتطبق على افراد سواء موظفين او افراد عادى وعربيات») — same permission, screen only
+  const found = res.rows.filter(pickable), all = esrchCols().concat(can("x-cardcol") ? [{ tk:"colCard", cls:"nowrap hc-col", h:r => cardColHTML("emp:" + r.e.emp_code) }] : []), cols = found.length ? written(all, found) : all;
   const brief = new Set(BRIEF.emp), out = c => brief.has(c.k) ? "" : " fullonly";          // on paper: the short columns, as the employees' page
   const many = k => res.rows.filter(r => r.e && r.e.category === k).length, cat = st.esrch.cat, shown = paperRows("esrch", esrchRows(res));
   const sbtn = (k, cls, label, n) => '<button type="button" class="pill ' + cls + " sumbtn" + (cat === k ? " on" : "") + '" data-ecat="' + k + '" aria-pressed="' + (cat === k) + '">' + label + " " + num(n) + "</button>";

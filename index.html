@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-rb63HZP4dJ9otDUYzA3L4ueaqWrTIqpkDOYGtpU6uS8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8C1ouMoS0Tw31AGVKrCrSlEJd9rqYzf73jcJjiJ53Xo=' 'sha256-83L2CYaqD9DjHcC9lZBpb4G6YS05Lvt9NxVUPGXfK94='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -3284,8 +3284,50 @@ async function sheetRows(xml, shared, dateXf, maxCol){
   return rows;
 }
 
-/* Reads one workbook and says which of the two it is. */
+/* Reads one workbook and says which of the two it is — off the page, in a worker (8 December 2026: the first load still held the page while
+   the 25 MB work sheet was inflated and its XML gone through). The worker is this very script, started from its own text, so the reading
+   is the same code to the letter; it hands back the same payload. Where a worker cannot start (the online copy's policy allows no blob:
+   worker, an old browser) or does not answer, the read is done here on the page as before. */
+let OFF = null;                                     // { w, ready: Promise<boolean>, n, wait: Map }
+function offWorker(){
+  if(OFF) return OFF;
+  OFF = { w: null, ready: Promise.resolve(false), n: 0, wait: new Map() };
+  try{
+    if(typeof document === "undefined" || typeof Worker === "undefined" || typeof Blob === "undefined") return OFF;
+    if(document.querySelector('meta[http-equiv="Content-Security-Policy"]')) return OFF;     // the online copy: script-src by hash, no blob: worker
+    const core = document.getElementById("core");
+    if(!core) return OFF;
+    const src = "var window = self; self.top = self;\n" + core.textContent +
+      "\nonmessage = async m => { const q = m.data; try{ const p = await NCM.readFile({ name: q.name, size: q.size, lastModified: q.lastModified, arrayBuffer: async () => q.buf }, s => postMessage({ id: q.id, step: s })); postMessage({ id: q.id, ok: p }); }" +
+      "catch(e){ postMessage({ id: q.id, err: { code: e && e.code, message: String(e && e.message || e), extra: e && e.extra } }); } };\npostMessage({ ready: 1 });";
+    const url = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+    const w = new Worker(url);
+    OFF.w = w;
+    let said;
+    OFF.ready = new Promise(r => { said = r; setTimeout(() => r(false), 4000); });
+    w.onmessage = m => {
+      const d = m.data || {};
+      if(d.ready){ said(true); URL.revokeObjectURL(url); return; }
+      const job = OFF.wait.get(d.id); if(!job) return;
+      if(d.step !== undefined){ job.step(d.step); return; }
+      OFF.wait.delete(d.id);
+      if(d.err) job.no(fail(d.err.code, d.err.message, d.err.extra)); else job.yes(d.ok);
+    };
+    w.onerror = ev => { try{ ev.preventDefault(); }catch(e){} said(false); OFF.wait.forEach(j => j.no(new Error("the reading worker stopped"))); OFF.wait.clear(); OFF.w = null; OFF.ready = Promise.resolve(false); try{ w.terminate(); }catch(e){} };
+  }catch(e){ OFF.w = null; OFF.ready = Promise.resolve(false); }
+  return OFF;
+}
 async function readFile(file, onStep){
+  if(typeof document === "undefined") return readFileHere(file, onStep);          // inside the worker itself
+  const off = offWorker();
+  if(!(await off.ready) || !off.w) return readFileHere(file, onStep);
+  const buf = await file.arrayBuffer(), id = ++off.n, step = onStep || (() => {});
+  return new Promise((yes, no) => {
+    off.wait.set(id, { yes, no, step });
+    off.w.postMessage({ id, buf, name: file.name, size: file.size || buf.byteLength, lastModified: file.lastModified || 0 }, [buf]);
+  });
+}
+async function readFileHere(file, onStep){
   const step = onStep || (() => {});
   const buf = await file.arrayBuffer();
   const ent = zipEntries(buf);
@@ -4054,7 +4096,7 @@ async function readAse(file, said){
 }
 
 return { EXPIRY_WINDOW, normalize, digitsOnly, foldArabic, toLatinDigits, fmt, today0,
-         parseStrict, nidInfo, readFile, buildModel, buildModelSliced, EMP_COLS, writeXLSX, writeForm, zip, readAse, breathe };
+         parseStrict, nidInfo, readFile, readFileHere, buildModel, buildModelSliced, EMP_COLS, writeXLSX, writeForm, zip, readAse, breathe };
 })();
 </script>
 
@@ -4139,7 +4181,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "75a674661da6";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "3584192f6d21";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-xTy6b3u46uFcCW6lSHW8XwI5mC9xsB9M0BnRObq2yOo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+3eVM1XvZGpU7uI1kvwk6jt1V3Z3Zh14pYJj9ysmM4=' 'sha256-rb63HZP4dJ9otDUYzA3L4ueaqWrTIqpkDOYGtpU6uS8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4139,7 +4139,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "504d34c81de3";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "75a674661da6";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -8696,11 +8696,12 @@ async function cardsSend(file){
 }
 /* «اقرا الورد الثابت» (asked for, 19 October 2026: «السيستم يقرا البطايق من الورد الثابت أول ما أضغط اقرا»): the same box
    as a file handed over, with no file in it — «fixed.txt» says the reader is to take «FOR WORK\id person .docx» itself. */
-async function cardsFixed(){
+async function cardsFixed(want){
   if(ONLINE || !isAdmin()) return;
-  const id = cardsId(), file = cardsKind === "veh" ? CARDS_FIXED_VEH : CARDS_FIXED;
+  const kind = want === "veh" || want === "ind" ? want : cardsKind;
+  const id = cardsId(), file = kind === "veh" ? CARDS_FIXED_VEH : CARDS_FIXED;
   let box;
-  try{ box = await NCM.zip([["fixed.txt", file], ["known.json", JSON.stringify(await cardsKnownList())], ["kind.txt", cardsKind]]); }
+  try{ box = await NCM.zip([["fixed.txt", file], ["known.json", JSON.stringify(await cardsKnownList())], ["kind.txt", kind]]); }
   catch(e){ return toast(t("cdUnread", file), true); }
   cardsPut(new Blob([box], { type: "application/zip" }), CARDS_PREFIX + " [" + id + "] " + file + ".zip");
   CARD.sent.unshift({ id, file, name: CARDS_PREFIX + " [" + id + "] " + file + ".zip", size: 0, at: Date.now() });
@@ -9162,6 +9163,9 @@ function rvExport(id, pair){
   const sec = document.querySelector('[data-rv="' + CSS.escape(id) + '"]'), btn = sec && sec.querySelector(".rv-go, .rv-ask");
   if(btn) btn.outerHTML = rvGoBtn(j);
   [3000, 7000, 12000, 20000].forEach(ms => setTimeout(cardsSync, ms));
+  /* «أيوه — في نفس الإكسيل» reads the other kind's fixed Word file at once (8 December 2026: «لما اجى اقرا بطايق واخلص وقوله اه فى عربيات مش
+     بيقراها لوحدة»): the export goes first, then the other file is handed to the reader as «اقرا الورد الثابت» would — its export finds this one's file */
+  if(pair) setTimeout(() => cardsFixed(j.kind === "veh" ? "ind" : "veh"), 1500);
 }
 // what is kept for a file no longer waiting to be reviewed is let go
 function rvForget(){

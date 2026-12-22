@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-LHMUDuULvGpFGLL65aOpWFAKD0Zi/7pZfo+8lUUFuo8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-WTINVgoWliTtCCcnYAQ8ION/dWUf4qmNyDlPrFAXFkk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -2851,6 +2851,28 @@ em.nb{font-style:normal;}
 .mrecent button:hover{border-color:var(--blue);}
 .mrecent button b{color:var(--muted);font-weight:800;}
 @media print{ .mrecent{display:none !important;} }
+/* 22 December 2026: «ملخص اليوم» · «توقع التجديدات» · «الملف الكامل» · the picture of a card in its row */
+.brief .tblwrap{max-height:380px;overflow:auto;} .brief .bok{padding:18px;color:#16a34a;font-size:22px;}
+.brief{align-items:start;}
+.cs-col{width:92px;padding-block:4px !important;}
+.cshot{display:inline-block;width:78px;height:53px;padding:0;border:1px solid var(--line);border-radius:7px;background:rgba(127,140,160,.12);overflow:hidden;cursor:zoom-in;vertical-align:middle;}
+.cshot img{display:block;width:100%;height:100%;object-fit:cover;} .cshot.none{visibility:hidden;}
+.cshot.big{width:230px;height:156px;border-radius:12px;} .cshot.big.none{display:none;}
+.fore td,.fore th{text-align:center;} .fore td:first-child,.fore th:first-child{text-align:start;}
+.fore .fc{padding:2px;} .fc button{width:100%;min-height:30px;border:0;border-radius:7px;cursor:pointer;font:inherit;font-weight:700;color:inherit;background:color-mix(in srgb,#f59e0b var(--h,0%),transparent);}
+.fc.on button{outline:2.5px solid #1565c0;} .fore-sum .fc button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:62px;background:none;}
+.fore-sum i{display:block;width:58%;border-radius:4px 4px 0 0;background:#1e88e5;}
+.file-h{padding:18px 20px 6px;} .file-h h2{margin:0 0 8px;} .file-sh{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.file-sh .shot{margin:0;width:230px;} .file-sh .shot img{width:100%;border-radius:12px;display:block;}
+.tl{list-style:none;margin:0;padding:10px 20px 20px;}
+.tl li{--c:#94a3b8;position:relative;display:flex;gap:26px;padding:9px 0;} .tl li.ok{--c:#16a34a;} .tl li.warn{--c:#f59e0b;} .tl li.bad{--c:#ef4444;} .tl li.ban{--c:#991b1b;} .tl li.blue{--c:#1e88e5;}
+.tl-d{flex:0 0 92px;font-weight:700;padding-top:1px;} .tl-b{position:relative;flex:1;min-width:0;padding-inline-start:4px;}
+.tl-b::before{content:"";position:absolute;inset-inline-start:-19px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--c);z-index:1;}
+.tl li:not(:last-child) .tl-b::after{content:"";position:absolute;inset-inline-start:-14px;top:12px;bottom:-24px;width:2px;background:var(--line);}
+.tl-r{display:flex;flex-wrap:wrap;gap:3px 18px;margin-top:3px;font-size:13.5px;} .tl-r em{font-style:normal;opacity:.65;}
+#cleanv{margin-bottom:14px;} #cleanv .panel-h{flex-wrap:wrap;} #cleanv .tblwrap{max-height:420px;overflow:auto;} #cleanv tr[data-clean]{cursor:pointer;} #cleanv input{pointer-events:none;width:17px;height:17px;}
+@media (max-width:720px){ .tl{padding:8px 12px 16px;} .tl li{gap:22px;} .tl-d{flex-basis:80px;font-size:13px;} }
+@media print{ .brief .tblwrap{max-height:none;overflow:visible;} .tl li{break-inside:avoid;} }
 </style>
 </head>
 <body>
@@ -2877,6 +2899,7 @@ em.nb{font-style:normal;}
       </div>
       <div class="navg">
         <div class="navh" data-i18n="navgRecords">السجلات</div>
+        <button data-view="brief"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span data-i18n="navBrief">ملخص اليوم</span></button>
         <button data-view="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.6"/><rect x="13.5" y="12" width="7.5" height="9" rx="1.6"/><rect x="3" y="16" width="7.5" height="5" rx="1.6"/></svg><span data-i18n="navHome">لوحة المتابعة</span></button>
         <button data-view="live"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-i18n="navLive">المتابعة</span></button>
         <button data-view="issued"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="19" height="14" rx="2"/><circle cx="8.500" cy="12" r="2.200"/><path d="M14 10h4.500M14 14h3"/></svg><span data-i18n="navIssued">الكروت</span></button>
@@ -2890,6 +2913,7 @@ em.nb{font-style:normal;}
         <div class="navh" data-i18n="navgReports">التقارير</div>
         <button data-view="snd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.300 14.500L12 17l2.700-2.500"/></svg><span data-i18n="navSnd">تصدير بيانات</span></button>
         <button data-view="rnw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.300-5.600"/><path d="M20 4v4h-4"/><path d="M12 8v4l2.500 2"/></svg><span data-i18n="navRnw">كشف التجديد</span><em class="nb" id="nb-rnw"></em></button>
+        <button data-view="fore"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/></svg><span data-i18n="navFore">توقع التجديدات</span></button>
         <button data-view="today" id="nav-today" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.4"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg><span data-i18n="navToday"></span><em class="nb" id="nb-today"></em></button>
         <button data-view="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5v5.2c0 4.6-3.2 8-8 9.3-4.8-1.300-8-4.700-8-9.300V6.500L12 3z"/><path d="M8.800 12.200l2.300 2.300 4.200-4.400"/></svg><span data-i18n="navCheck">فحص الداتا</span><em class="nb" id="nb-check"></em></button>
         <button data-view="cmp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4L3.500 7.500M7 4l3.500 3.500M17 20V4M17 20l-3.500-3.500M17 20l3.500-3.500"/></svg><span data-i18n="navCmp">مقارنة ASE</span><em class="nb alert" id="nb-cmp"></em></button>
@@ -2977,6 +3001,7 @@ em.nb{font-style:normal;}
     <button class="fab" id="dr-x" aria-label="إغلاق"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <h2 id="dr-t"></h2>
     <button type="button" class="btn sm" id="dr-renew" hidden></button>
+    <button type="button" class="btn sm" id="dr-file" data-i18n="flBtn" hidden></button>
     <button type="button" class="btn sm" id="dr-edit" hidden></button>
     <button type="button" class="btn sm" id="dr-give" hidden></button>
     <button type="button" class="btn sm" id="dr-print" data-i18n="print"></button>
@@ -4193,7 +4218,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "a059ca5bfa30";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "baaefd886678";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -4474,6 +4499,7 @@ const I18N = {
     adUsers:"المستخدمين", adPinAt:"آخر تغيير للباسورد", adAdmPinAt:"باسورد الأدمن", adPinNever:"ماتغيّرش", adOn:"شغال", adOff:"موقوف", adStop:"إيقاف", adStart:"تشغيل", adDel:"حذف نهائي", adDelSure:n => "تحذف «" + n + "» نهائي؟ مش هيقدر يدخل تاني", adNewPin:"باسورد جديد", adAdmPin:"باسورد الأدمن", adPinClash:"الباسورد ده مستخدم عند حد تاني", adPinSaved:"الباسورد اتغيّر ✓",
     adAdded:n => "«" + n + "» اتضاف ✓", adDeleted:"اتحذف ✓", adFail:"العملية ما تمتش", adNameUsed:"الاسم ده موجود", adPinBad:n => "الباسورد لازم " + n + " أرقام", adNameBad:"اكتب الاسم",
     adSealing:"جارٍ الحفظ", canExport:"تصدير وطباعة", canRenew:"زرار التجديد", canAseup:"رفع شيت ASE", canReport:"التقرير", canCard:"طباعة ملف الشخص", canEdit:"تعديل التصريح",
+    navBrief:"ملخص اليوم", navFore:"توقع التجديدات", bfSoon:"تصريحه هينتهي خلال أسبوع", bfIds:"بطاقته منتهية أو قربت", bfCards:"كروت لسه ماتسلمتش", bfWait:"في انتظار الرد", bfWho:"الاسم / السيارة", bfLeft:"فاضل", bfSince:"من", bfDays:n => n === 0 ? "النهارده" : n + " يوم", flTitle:"الملف الكامل", flBtn:"الملف الكامل", flCard:"الكارت", flPermit:"تصريح", flUntil:"ساري حتى", flTemp:"تصريح مؤقت", flPrinted:"كارت اتطبع", csCol:"صورة الكارت", canFile:"الملف الكامل", canCardPic:"صورة الكارت", clTitle:"تنظيف الشيت", clShow:"عرض", clHide:"إخفاء", clRun:"نفّذ المختار", clGoing:"بيتنفّذ", clFail:"ماتمّش", clSheet:"الشيت", clCol:"العمود", clWhat:"التعديل", clCells:"الخانات", clSp:"شيل المسافات الزيادة", clDig:"الأرقام العربي تبقى إنجليزي", clSure:n => "هيتعدّل " + n + " خانة في الشيت. نكمل؟", dkClean:"تنظيف الشيت", dkF_cl_per:v => "اتعدّل " + v[0] + " خانة في الورك شيت", dkF_cl_emp:v => "اتعدّل " + v[0] + " خانة في شيت الموظفين", dkF_cl_left:v => v[0] + " خانة اتغيّرت من ساعتها واتسابت",
     navEdits:"تعديلات", navIssued:"الكروت", navCardsx:"الكروت المسحوبة", cxPulled:"مسحوب", cxWaitNew:"معاه لحد تسليم الجديد", cxDead:"اتعدم", cxWhy:"السبب", cxWhyPull:"اتسحب", cxWhyNew:c => "اتبدّل بكارت جديد" + (c ? " (" + c + ")" : ""), cxWhyTmp:"اتبدّل بالكارت العادي", cxWithNew:"مع تسليم الجديد", cxNone:"مفيش كروت مسحوبة ولا معدومة", isSwap:"مستني تسليم الجديد", isOldHeld:"القديم لسه معاه", cxWhyQuit:"استقال", cxEmpCode:"كود الموظف", cxLostWhy:"السبب", hasPulled:"كارت مسحوب", hasDead:"كارت اتعدم", hasLost:"كارت مفقود", hasTPulled:"كارت مؤقت مسحوب", hasTDead:"كارت مؤقت اتعدم", hasTLost:"كارت مؤقت مفقود", cxLost:"كروت مفقودة", cxLostIn:"الكود أو الرقم القومي أو رقم اللوحة", cxLostAdd:"تسجيل مفقود", cxLostNo:"مش لاقيه في السيستم", cxLostAlready:"متسجل مفقود قبل كده", cxLostDone:"اتسجل مفقود", cxWhyLost:"ضاع", cxLostDel:"إلغاء", cxLostDelSure:"إلغاء تسجيل الكارت ده مفقود؟", cxOldSure:"إعدام الكارت القديم ده؟ صاحبه لسه ماستلمش الجديد.", isGive:"تم تسليم التصريح", isPull:"سحب التصريح", isPulled:"مسحوب", isDead:"اتعدم", isKill:"إعدام", isReady:"انتهى", isPullSure:"سحب التصريح ده؟ هيفضل عندك لحد ما ينتهي.", isKillSure:"إعدام الكارت ده؟", isKillEarly:"الكارت لسه مانتهاش. إعدامه برضو؟", hasCard:"حاصل على كارت", isUnpull:"إلغاء السحب", isUnpullSure:"إلغاء سحب التصريح؟ هيرجع «تم التسليم».", isGiven:"تم التسليم", isNot:"لسه ماتسلمش", isAll:"كل الكروت", isCode:"كود الكارت", isUntil:"الكارت ساري حتى", isState:"التسليم", isLost:"مش لاقيين صاحبها", isLostNote:"كروت في الملف رقمها القومي أو لوحتها مش في شيتاتنا", isSure:n => "تم تسليم التصريح لـ " + n + "؟", isUndo:"إلغاء التسليم؟", isDone:n => "اتسجل التسليم لـ " + n, isNone:"مفيش كروت", isBusy:"جارٍ التحميل…", isNo:"مش مسموح", isMiss:"مش موجود", isOut:"مش في الشيت", isTind:"مؤقت أفراد", isTveh:"مؤقت مركبات", hasTmpCard:"حاصل على كارت مؤقت", colCard:"الكارت", cardReg:"كارت عادي", cardTmp:"كارت مؤقت", cardNone:"مالوش كارت", canCardCol:"الكارت في البحث", canNotes2:"ملاحظات2", notes2:"ملاحظات2", isPart:"القسم", isWho:"الاسم / رقم السيارة", isWhat:"الوظيفة / النوع", isId:"الرقم القومي / تابعه", isCompany:"الشركة", isEnd:"نهاية التصريح", isPCode:"كود التصريح", idphInd:"صور البطاقة", idphVeh:"صور الرخصة", idphIndEnd:"البطاقة منتهية", idphVehEnd:"الرخصة منتهية", canPhoto:"صور البطايق والرخص", canNet:"سرعة النت", canMotion:"الشكل والموشن", canRecent:"آخر بحث", recentHead:"آخر بحث:", canPermit:"إجراءات التصريح", netOn:"متصل", netOff:"مش متصل", netSlow:"النت بطيء", isUp:"رفع كروت", isUpSent:"الملف اتبعت للقارئ", isBWait:"مستني القارئ", isBRead:"بيتقري", isBDone:(n, g, k) => "خلص: " + n + " كارت" + (g ? " · اتسلم " + g : "") + (k ? " · اتساب " + k : ""), isBFail:"ماتقراش", dkPermits:"كروت التصاريح", isS3:"الكروت بتتقري وبتتسجل", isDropHere:"افلت PDF الكروت هنا", isOne:"فردي", isMany:"متعدد", canGive:"تم تسليم التصريح", edBtn:"تعديل التصريح", edDate:"يوم/شهر/سنة", edSave:"حفظ", edCancel:"إلغاء", edBadDate:"اكتب التاريخ يوم/شهر/سنة أو اختار كلمة",
     edSaving:"جارٍ الحفظ", edSaved:"التعديل اتسجّل واترفع على الدرايف ✓", edSavedWait:"التعديل اتسجّل — لسه ما اترفعش على الدرايف", edNo:"مش مسموح", edFail:"التعديل ما اتسجّلش",
     edPill:"التصريح ده اتعدّل من السيستم — لسه ما اترفقش في الورك شيت", edApply:"إرفاق التعديلات", edNone:"مفيش تعديلات", edWho:"الاسم / رقم السيارة", edChange:"التعديل",
@@ -4624,6 +4650,7 @@ const I18N = {
     adUsers:"Users", adPinAt:"Password last changed", adAdmPinAt:"Admin password", adPinNever:"never changed", adOn:"On", adOff:"Off", adStop:"Switch off", adStart:"Switch on", adDel:"Delete for good", adDelSure:n => "Delete “" + n + "” for good? They will not be able to sign in again", adNewPin:"New password", adAdmPin:"The admin's password", adPinClash:"That password is already in use", adPinSaved:"Password changed ✓",
     adAdded:n => "“" + n + "” added ✓", adDeleted:"Deleted ✓", adFail:"It did not go through", adNameUsed:"That name is taken", adPinBad:n => "The password is " + n + " digits", adNameBad:"Type the name",
     adSealing:"Saving", canExport:"Export and print", canRenew:"The Renew button", canAseup:"Upload an ASE sheet", canReport:"The report", canCard:"Print a person's file", canEdit:"Change a permit",
+    navBrief:"Today", navFore:"Renewals ahead", bfSoon:"Permit ends within a week", bfIds:"ID card expired or near", bfCards:"Cards not handed over", bfWait:"Awaiting reply", bfWho:"Name / vehicle", bfLeft:"Left", bfSince:"Since", bfDays:n => n === 0 ? "today" : n + " days", flTitle:"Full file", flBtn:"Full file", flCard:"Card", flPermit:"Permit", flUntil:"valid until", flTemp:"Temporary permit", flPrinted:"Card printed", csCol:"Card picture", canFile:"Full file", canCardPic:"Card picture", clTitle:"Clean the sheet", clShow:"Show", clHide:"Hide", clRun:"Apply", clGoing:"Under way", clFail:"Not done", clSheet:"Sheet", clCol:"Column", clWhat:"Change", clCells:"Cells", clSp:"Extra spaces out", clDig:"Arabic digits to English", clSure:n => n + " cells will be changed in the sheet. Go on?", dkClean:"Cleaning the sheet", dkF_cl_per:v => v[0] + " cells changed in the work sheet", dkF_cl_emp:v => v[0] + " cells changed in the employees' sheet", dkF_cl_left:v => v[0] + " cells had changed since and were left",
     navEdits:"Edits", navIssued:"Cards", navCardsx:"Cards taken back", cxPulled:"Taken back", cxWaitNew:"Held until the new one is handed", cxDead:"Destroyed", cxWhy:"Why", cxWhyPull:"Taken back", cxWhyNew:c => "Replaced by a new card" + (c ? " (" + c + ")" : ""), cxWhyTmp:"Replaced by his own card", cxWithNew:"with the new one handed", cxNone:"No cards taken back or destroyed", isSwap:"Waiting for the new one", isOldHeld:"Old one still held", cxWhyQuit:"Resigned", cxEmpCode:"Employee code", cxLostWhy:"Why", hasPulled:"Card taken back", hasDead:"Card destroyed", hasLost:"Card lost", hasTPulled:"Temporary card taken back", hasTDead:"Temporary card destroyed", hasTLost:"Temporary card lost", cxLost:"Lost cards", cxLostIn:"Employee code, national ID or plate", cxLostAdd:"Record as lost", cxLostNo:"Not found in the system", cxLostAlready:"Already recorded as lost", cxLostDone:"Recorded as lost", cxWhyLost:"Lost", cxLostDel:"Undo", cxLostDelSure:"Undo recording this card as lost?", cxOldSure:"Destroy this old card? Its holder has not been handed the new one yet.", isGive:"Permit handed over", isPull:"Take the permit back", isPulled:"Taken back", isDead:"Destroyed", isKill:"Destroy", isReady:"Expired", isPullSure:"Take this permit back? It stays with you until it runs out.", isKillSure:"Destroy this card?", isKillEarly:"The card has not run out yet. Destroy it anyway?", hasCard:"Has a card", isUnpull:"Undo", isUnpullSure:"Undo taking the permit back? It goes back to «handed over».", isGiven:"Handed over", isNot:"Not handed over yet", isAll:"All cards", isCode:"Card code", isUntil:"Card valid until", isState:"Handed over", isLost:"Owner not found", isLostNote:"Cards in the file whose id or plate is not in our sheets", isSure:n => "Mark " + n + " as handed over?", isUndo:"Undo the handing over?", isDone:n => "Handed over: " + n, isNone:"No cards", isBusy:"Loading…", isNo:"Not allowed", isMiss:"Not found", isOut:"Not in the sheets", isTind:"Temporary people", isTveh:"Temporary vehicles", hasTmpCard:"Has a temporary card", colCard:"Card", cardReg:"Regular card", cardTmp:"Temporary card", cardNone:"No card", canCardCol:"Card in search", canNotes2:"Notes 2", notes2:"Notes 2", isPart:"Part", isWho:"Name / plate", isWhat:"Job / type", isId:"National ID / belongs to", isCompany:"Company", isEnd:"Permit ends", isPCode:"Permit code", idphInd:"ID card photos", idphVeh:"Licence photos", idphIndEnd:"ID card expired", idphVehEnd:"Licence expired", canPhoto:"ID and licence photos", canNet:"Internet speed", canMotion:"Look and motion", canRecent:"Last searches", recentHead:"Last searches:", canPermit:"Permit actions", netOn:"Online", netOff:"Offline", netSlow:"Slow connection", isUp:"Upload cards", isUpSent:"Sent to the reader", isBWait:"Waiting for the reader", isBRead:"Being read", isBDone:(n, g, k) => "Done: " + n + " cards" + (g ? " · handed " + g : "") + (k ? " · left out " + k : ""), isBFail:"Could not be read", dkPermits:"Permit cards", isS3:"Reading and recording the cards", isDropHere:"Drop the PDF of cards here", isOne:"One", isMany:"Many", canGive:"Permit handed over", edBtn:"Change the permit", edDate:"day/month/year", edSave:"Save", edCancel:"Cancel", edBadDate:"Type the date as day/month/year, or pick a word",
     edSaving:"Saving", edSaved:"The change is recorded and on the Drive sheet ✓", edSavedWait:"The change is recorded — not on the Drive sheet yet", edNo:"Not allowed", edFail:"The change was not recorded",
     edPill:"This permit was changed from the system — not in the work sheet yet", edApply:"Apply the edits", edNone:"No edits", edWho:"Name / plate", edChange:"The change",
@@ -4816,6 +4843,7 @@ const st = {
   ase: { text: "", res: null, cat: "" },
   spc: { by: "place", text: "", res: null, cat: "" },
   issued: { seg: "emp", cat: "", q: "", mode: "one" },
+  fore: { kind: "emp", at: "" }, file: "",                      // «توقع التجديدات»: whose, and the figure pressed · «الملف الكامل»: whose file
   cardsx: { cat: "", q: "" },                                                       // «المسحوبة والمعدومة»: the box pressed · what was typed                              // «الكروت»: employees, individuals or vehicles · the box pressed · what was typed                        // «المساعد»: what was asked, what was understood and brought                    // «بحث خاص»: what is asked by (place · letter · company), what was typed, and everyone it brought
   emp: { status: "active", dept: "", collar: "", q: "", sort: { k: "code", d: 1 } },   // who is here; the resigned are a chip away
   ind: { status: "all", company: "", mail: "", q: "", sort: { k: "row", d: 1 } },      // the permits' two lists stand as the sheet has them (see sortRows)
@@ -5386,6 +5414,7 @@ async function submitPin(){
     if(session !== mine) return;
     if(orb) orb.stop();
     pin.value = ""; paintBoxes(); pin.blur();
+    if(isAdmin()) st.view = "brief";                // his day, first (22 December 2026)
     $("gate").hidden = true;
     $("app").inert = false;
     gateLeft = Date.now();
@@ -5570,7 +5599,7 @@ function paintShell(){
   document.body.classList.toggle("noexp", !can("x-export"));
   document.body.classList.toggle("madm", isAdmin());              // the phone's layout is the admin's (see the styles)
   appOffer();
-  $("dr-print").hidden = !can("x-export") || !can("x-card");
+  $("dr-print").hidden = !can("x-export") || !can("x-card"); $("dr-file").hidden = !can("x-file");
   $("menu-btn").setAttribute("aria-label", t("menuAria"));
   readerLamp();
   cardsNav(); deskNav();
@@ -5593,7 +5622,7 @@ function paintShell(){
    puts exactly that on screen again. What is typed into the search page and
    its answers are not part of it: they stay as they are whichever way you go. */
 const trail = [];
-const where = () => JSON.stringify({ view: st.view, emp: st.emp, ind: st.ind, veh: st.veh, snd: st.snd, rnw: st.rnw });
+const where = () => JSON.stringify({ view: st.view, emp: st.emp, ind: st.ind, veh: st.veh, snd: st.snd, rnw: st.rnw, file: st.file });
 function leave(){
   const now = where();
   if(trail[trail.length - 1] !== now) trail.push(now);
@@ -5604,7 +5633,7 @@ function goBack(){
   if(!trail.length || !$("gate").hidden) return;
   const was = JSON.parse(trail.pop());
   if($("mt")) st.multi.text = $("mt").value;
-  st.view = was.view; st.emp = was.emp; st.ind = was.ind; st.veh = was.veh; st.snd = Object.assign({ kind: "per", q: "", open: null, tab: "ind" }, was.snd || st.snd);
+  st.view = was.view; st.file = was.file || ""; st.emp = was.emp; st.ind = was.ind; st.veh = was.veh; st.snd = Object.assign({ kind: "per", q: "", open: null, tab: "ind" }, was.snd || st.snd);
   st.rnw = Object.assign({ q: "", open: null, tab: "" }, was.rnw || st.rnw);
   closeDrawer();
   paintShell(); render();
@@ -5673,7 +5702,7 @@ function render(){
   if(st.view === "none") return page("", "");                         // nothing is in his menu at all
   const blank = !DATA.emp && !DATA.per && st.view !== "src" && st.view !== "cards" && st.view !== "ase" && st.view !== "adm" && st.view !== "log";      // the card reader, the users and the log need no sheet to work
   if(blank) return renderWelcome();
-  ({ home: renderHome, emp: () => renderList("emp"), ind: () => renderList("ind"), veh: () => renderList("veh"), tind: () => renderList("tind"), tveh: () => renderList("tveh"),
+  ({ brief: renderBrief, fore: renderFore, file: renderFile, home: renderHome, emp: () => renderList("emp"), ind: () => renderList("ind"), veh: () => renderList("veh"), tind: () => renderList("tind"), tveh: () => renderList("tveh"),
      check: renderChecks, src: renderSources, multi: renderMulti, esrch: renderEsrch, snd: renderSenders, rnw: renderRenew, today: renderToday, log: renderLog, cards: renderCards, ase: renderAse, spc: renderSpc, adm: renderAdm, cmp: renderCmp, rep: renderRep, edits: renderEdits, issued: renderIssued, cardsx: renderCardsx, live: renderLive }[st.view] || renderMulti)();
 }
 // where the rows of a table page have been scrolled to — kept across a repaint that is not the reader's doing
@@ -7701,7 +7730,10 @@ function renderChecks(){
         (c.sev === "info" && n ? '<span class="tag">' + t("infoOnly") + "</span>" : "") + "</summary><div data-body></div></details>";
     });
   });
-  page(pgHead(t("navCheck")), scrollPart(h));
+  CLEAN = isAdmin() && !ONLINE ? cleanPlan() : [];
+  page(pgHead(t("navCheck")), scrollPart('<section class="panel noprint" id="cleanv" hidden></section>' + h));
+  paintClean();
+  if(isAdmin() && !ONLINE) deskSync();
 }
 function fillCheck(el){
   const body = el.querySelector("[data-body]");
@@ -7971,19 +8003,19 @@ const isAdmin = () => !!session && session.role === "admin";        // both edit
    change reaches a window that is already open. No list at all means everything a user may see. The admin's own
    pages are never on anybody's list: they are his because he is the admin, and nobody else's menu, page or message
    says that there is one. This is what the page shows — the sheets a user's key reads are the same for all. */
-const PERM_PAGES = ["multi", "esrch", "spc", "ase", "home", "live", "emp", "ind", "veh", "tind", "snd", "rnw", "check", "cmp", "issued", "cardsx"];
+const PERM_PAGES = ["multi", "esrch", "spc", "ase", "brief", "home", "live", "emp", "ind", "veh", "tind", "snd", "rnw", "fore", "check", "cmp", "issued", "cardsx"];
 /* WHAT IS ADDED LATER IS A PERMISSION OF ITS OWN (asked for, 6 October 2026: «خلي اللي أنا حددته الصبح يظهر لمديري هو
    بس اللي يظهر لحد ما… أحدد لو عايز يظهرله حاجة تانية ولا لا»). A user whose pages were chosen has a list, and
    what is not on his list he does not have: so a new page, or a new thing on a page he has, is given a key of its
    own here — the report (x-report), a man's file on paper (x-card) — and is not his until the admin presses its
    chip. The red of a transfer letter on «ASE SEARCH» goes with the compare page (cmp), which is where it came from. */
 // what a user may do, as it is kept (the database checks some of these by name — x-edit, x-give, x-photo — so they stay as they are)
-const PERM_KEYS = ["x-export", "x-renew", "x-aseup", "x-report", "x-card", "x-edit", "x-give", "x-photo", "x-net", "x-motion", "x-recent", "x-cardcol", "x-notes2"];
+const PERM_KEYS = ["x-export", "x-renew", "x-aseup", "x-report", "x-card", "x-edit", "x-give", "x-photo", "x-net", "x-motion", "x-recent", "x-cardcol", "x-notes2", "x-file", "x-cardpic"];
 // …and as ADMIN shows it: five buttons, each turning a group of them on or off together (asked for, 2 November 2026: «راجع كل
 // الازرار الجديدة… لو متشابهه اجمعها مع بعض»). A list with any one of a group reads as having the whole group.
-const PERM_GROUP = { "x-export": ["x-export", "x-report", "x-card"], "x-permit": ["x-renew", "x-edit", "x-give"], "x-aseup": ["x-aseup"], "x-photo": ["x-photo"], "x-motion": ["x-motion", "x-net"], "x-recent": ["x-recent"], "x-cardcol": ["x-cardcol"], "x-notes2": ["x-notes2"] };
+const PERM_GROUP = { "x-export": ["x-export", "x-report", "x-card"], "x-permit": ["x-renew", "x-edit", "x-give"], "x-aseup": ["x-aseup"], "x-photo": ["x-photo"], "x-motion": ["x-motion", "x-net"], "x-recent": ["x-recent"], "x-cardcol": ["x-cardcol"], "x-notes2": ["x-notes2"], "x-file": ["x-file"], "x-cardpic": ["x-cardpic"] };
 const PERM_CAN = Object.keys(PERM_GROUP);
-const PERM_WORD = { "x-export": "canExport", "x-renew": "canRenew", "x-aseup": "canAseup", "x-report": "canReport", "x-card": "canCard", "x-edit": "canEdit", "x-give": "canGive", "x-photo": "canPhoto", "x-net": "canNet", "x-motion": "canMotion", "x-permit": "canPermit", "x-recent": "canRecent", "x-cardcol": "canCardCol", "x-notes2": "canNotes2" };
+const PERM_WORD = { "x-export": "canExport", "x-renew": "canRenew", "x-aseup": "canAseup", "x-report": "canReport", "x-card": "canCard", "x-edit": "canEdit", "x-give": "canGive", "x-photo": "canPhoto", "x-net": "canNet", "x-motion": "canMotion", "x-permit": "canPermit", "x-recent": "canRecent", "x-cardcol": "canCardCol", "x-notes2": "canNotes2", "x-file": "canFile", "x-cardpic": "canCardPic" };
 const ADMIN_VIEWS = { today: 1, log: 1, cards: 1, src: 1, adm: 1, edits: 1 };
 /* ALL THE MOTION, ONE CHIP (asked for, 23 October 2026: «خلى الموشن جيرافك كله فى زر واحد اضغط عليه يظهر لمديرى»): the welcome, the
    waiting, «لوحة المتابعة» assembling and the search box on the sign-in screen's motion are «x-motion». A list saved while they were four
@@ -7997,7 +8029,7 @@ const permsNorm = p => {
 };
 const perms = () => session && session.role !== "admin" && Array.isArray(session.pages) ? permsNorm(session.pages) : null;
 const can = k => { const mine = perms(); return !mine || mine.indexOf(k) >= 0; };
-const canSee = v => ADMIN_VIEWS[v] ? isAdmin() && !(v === "cards" && ONLINE) : (v === "rep" ? can("home") && can("x-report") : can(v === "tveh" ? "tind" : v));      // the temporary permits are one page: «tind»      // the report is the dashboard's, on paper
+const canSee = v => ADMIN_VIEWS[v] ? isAdmin() && !(v === "cards" && ONLINE) : (v === "rep" ? can("home") && can("x-report") : v === "file" ? can("x-file") : can(v === "tveh" ? "tind" : v));      // the temporary permits are one page: «tind»      // the report is the dashboard's, on paper
 const firstPage = () => PERM_PAGES.find(can) || "none";
 let permsTimer = null;
 /* What he sees is also remembered on the device, user by user: a sign-in the database cannot be reached for opens on
@@ -8358,7 +8390,7 @@ function renderLog(){
   paintLog();
   if(link()) logSync();
 }
-const VIEW_NAME = { multi: "navSearch", esrch: "navEsrch", home: "navHome", live: "navLive", emp: "navEmp", ind: "navInd", veh: "navVeh", tind: "navTmp", snd: "navSnd", rnw: "navRnw", check: "navCheck", src: "navSrc", today: "navToday", log: "navLog", cards: "navCards", ase: "navAse", spc: "navSpc", adm: "navAdm", cmp: "navCmp", rep: "repTitle", ask: "navAsk", edits: "navEdits", issued: "navIssued", cardsx: "navCardsx" };
+const VIEW_NAME = { multi: "navSearch", esrch: "navEsrch", home: "navHome", live: "navLive", emp: "navEmp", ind: "navInd", veh: "navVeh", tind: "navTmp", snd: "navSnd", rnw: "navRnw", check: "navCheck", src: "navSrc", today: "navToday", log: "navLog", cards: "navCards", ase: "navAse", spc: "navSpc", adm: "navAdm", cmp: "navCmp", rep: "repTitle", ask: "navAsk", edits: "navEdits", issued: "navIssued", cardsx: "navCardsx", brief: "navBrief", fore: "navFore", file: "flTitle" };
 const logOpen = new Set();                          // the lines that stand open
 /* «سجل النشاط» FOLDED (asked for, 23 October 2026: «سجل النشاط والأجهزة يظهر سهم لضغط عليه يعرض القايمه مش تفضل القايمه ثابته»):
    the devices and each visit show their heading only — who, where, when, how many lines — and an arrow; pressing the heading
@@ -9494,7 +9526,7 @@ if(st.desk === undefined) st.desk = "";
 // «تجديد بطايق الموظفين» (4 November 2026): this PC's copy only — the cards are in a folder of this PC's
 const DESK_KINDS = ["employees", "sheet", "ase"].concat(ONLINE ? [] : ["idph", "letters", "drive", "renew"]);      // «tidph» has no box of its own since 12 November 2026 («رفع الصور المؤقت والعادى يكونو فى مكان واحد»): the one Word file of photos goes to both (tools/photo_word.py)
       // «tidph»: the temporary permits' photos, a box of their own (9 November 2026)          // «نسخة من شيت الدرايف» (22 October 2026): this PC's copy only
-const DESK_TITLE = { employees: "dkEmp", renew: "dkRenew", sheet: "dkSheet", ase: "dkAse", edits: "dkEdits", idph: "dkIdph", tidph: "dkTidph", letters: "dkLetters", drive: "dkDrive" };
+const DESK_TITLE = { employees: "dkEmp", renew: "dkRenew", sheet: "dkSheet", ase: "dkAse", edits: "dkEdits", clean: "dkClean", idph: "dkIdph", tidph: "dkTidph", letters: "dkLetters", drive: "dkDrive" };
 // the steps an order goes through, by kind: sent · taken up · then its own
 const DESK_STEPS = { employees: ["dkA1", "dkA2", "dkE3", "dkE4", "dkE5"], sheet: ["dkA1", "dkA2", "dkS3", "dkS4"], ase: ["dkA1", "dkA2", "dkA3", "dkA4", "dkA5", "dkA6"], idph: ["dkA1", "dkA2", "dkP3"], tidph: ["dkA1", "dkA2", "dkP3"], letters: ["dkA1", "dkA2", "dkL3", "dkL4"], drive: ["dkA1", "dkA2", "dkD3"], renew: ["dkA1", "dkA2", "dkR3", "dkR4", "dkR5"] };
 const DESK_WITH_READER = ["need_check", "asked_check", "checked"];      // the card photos are being looked at by the reader
@@ -9518,6 +9550,7 @@ const DESK_FACT = { emp_same: ["ok", "dkF_emp_same"], emp_found: ["ok", "dkF_emp
   ph_unchecked: ["warn", "dkF_ph_unchecked"], ph_changed: ["warn", "dkF_ph_changed"], ph_differs: ["warn", "dkF_ph_differs"], ph_unclear: ["warn", "dkF_ph_unclear"],
   ph_other: ["aside", "dkF_ph_other"],
   sh_same: ["ok", "dkF_sh_same"], sh_up: ["ok", "dkF_sh_up"], sh_ids: ["aside", "dkF_sh_ids"], vf_ok: ["ok", "dkF_vf_ok"], vf_bad: ["bad", "dkF_vf_bad"], vf_none: ["bad", "dkF_vf_none"],
+  cl_per: ["ok", "dkF_cl_per"], cl_emp: ["ok", "dkF_cl_emp"], cl_left: ["warn", "dkF_cl_left"],
   ed_done: ["ok", "dkF_ed_done"], ed_bad: ["bad", "dkF_ed_bad"], ed_none: ["aside", "dkF_ed_none"],
   ip_tied: ["ok", "dkF_ip_tied"], ip_left: ["warn", "dkF_ip_left"], ip_upfail: ["warn", "dkF_ip_upfail"], ip_up: ["ok", "dkF_ip_up"], ip_held_day: ["warn", "dkF_ip_held_day"], ip_held_logo: ["warn", "dkF_ip_held_logo"], ip_known: ["aside", "dkF_ip_known"],
   lt_done: ["ok", "dkF_lt_done"], lt_same: ["ok", "dkF_lt_same"], lt_missing: ["aside", "dkF_lt_missing"],
@@ -9576,6 +9609,7 @@ async function deskCloud(){
   deskNav();
   if(st.view === "src" && $("desk")) paintDesk();
   if(st.view === "edits") paintEdits();
+  if(st.view === "check") paintClean();
   if(st.view === "src") aseAlertSync();
 }
 // is the reader on the work PC there? On that PC its own files say; online, the desk's last word to the database does
@@ -9620,6 +9654,7 @@ async function deskSync(){
   deskNav();
   if(st.view === "src" && $("desk")) paintDesk();
   if(st.view === "edits") paintEdits();
+  if(st.view === "check") paintClean();
   if(st.view === "src") aseAlertSync();
 }
 // the menu: how many things asked for here are on their way
@@ -11175,7 +11210,7 @@ function paintIssued(){
     return;
   }
   const mine = cat === "swap" ? rows.filter(issSwap) : cat === "lostc" ? rows.filter(r => issCat(r) === "lost") : ["given", "not", "pulled", "dead"].indexOf(cat) >= 0 ? rows.filter(r => issCat(r) === cat) : rows;
-  const cols = all ? ISS_ALL_COLS : seg === "out" ? ISS_OUT_COLS : issCols(veh), shown = mine.slice(0, SPC_SHOW), may = can("x-give");
+  const cols = withPic(all ? ISS_ALL_COLS : seg === "out" ? ISS_OUT_COLS : issCols(veh), all ? 2 : 1), shown = mine.slice(0, SPC_SHOW), may = can("x-give");
   /* the same list painted again (a card handed over, the list asked for anew): it stays where it was scrolled to —
      it went back to its top every time (19 October 2026: «لما أجي أسلم حد يطلع في أول الجدول») */
   const same = issPainted === [all ? "*" : seg, cat, st.issued.mode, st.issued.q].join("|"), at = box.querySelector(".tblwrap");
@@ -11590,6 +11625,297 @@ async function idPhotos(ref){
    password (see gateUsers: the new seal takes the place of the page's own). The admin's own name is never switched
    off, and has two passwords to change: his ordinary way in, and the admin's. */
 const ADM = { rows: [], at: 0, err: false, busy: "", pin: "", pinAdmin: false };
+/* ============================================================
+   THE NINE OF 22 DECEMBER 2026 (Khaled: «اعملهم كلهم… عايز فى رفع الكروت يبقا عندى صورة من الكارات فى سطر الشخص صورة صغيرة»):
+   «ملخص اليوم» (brief) · «توقع التجديدات» (fore) · «الملف الكامل» (file, x-file) · «تنظيف الشيت» on «فحص الداتا» (the admin's, on this
+   PC) · and the picture of each printed card in its row (x-cardpic). Each has a key of its own, shut for a user with a chosen list.
+   ============================================================ */
+const daysSince = ms => Math.max(0, Math.round((NCM.today0() - new Date(new Date(ms).setHours(0, 0, 0, 0))) / 864e5));
+const secTable = (id, title, tone, heads, rows) => '<section class="panel bsec" id="' + id + '"><div class="panel-h"><h3 class="panel-t">' + title + "</h3>" + pill(rows.length ? tone : "ok", rows.length) + "</div>" +
+  (rows.length ? '<div class="tblwrap"><table class="tbl plain"><thead><tr>' + heads.map(h => '<th class="nos">' + h + "</th>").join("") + "</tr></thead><tbody>" +
+    rows.slice(0, 200).map(r => "<tr" + (r.open ? ' data-open="' + esc(r.open) + '"' : ' style="cursor:default"') + ">" + r.cells.map((c, i) => '<td class="' + (i ? "nowrap" : "name") + '">' + c + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>"
+    : '<div class="empty bok">✓</div>') + "</section>";
+/* «ملخص اليوم»: what today asks for. A man who is one of ours on duty is said once — by his employee's row, not by his permits' row too. */
+const BRIEF_DAYS = 7;
+function briefData(){
+  const soon = [], ids = [], wait = [], cards = [], working = g => can("emp") && (g.emp || []).some(e => !e.resigned);
+  const add = (kind, open, name, d, dl) => { if(dl !== null && dl >= 0 && dl <= BRIEF_DAYS) soon.push({ open, dl, cells: [esc(name), pill("white", t(kind)), num(fmt(d)), pill(dl <= 2 ? "bad" : "warn", countdown(dl))] }); };
+  if(can("emp") && M.emp) M.emp.list.forEach(e => {
+    if(!e.resigned && e.pst === "ساري") add("navEmp", "emp:" + e.emp_code, e.full_name, e.pdate, e.dl);
+    const d = !e.resigned && can("x-photo") && NCM.parseStrict(e.id_card_expiry), left = d ? Math.round((d - NCM.today0()) / 864e5) : 99;
+    if(d && left <= 30) ids.push({ open: "emp:" + e.emp_code, left, cells: [esc(e.full_name), num(e.emp_code), num(fmt(d)), pill(left < 0 ? "bad" : "warn", left < 0 ? t("rvExpired") : countdown(left))] });
+  });
+  [["ind", "segPeople"], ["veh", "segVehicles"], ["tind", "isTind"], ["tveh", "isTveh"]].forEach(k => {
+    if(!M[k[0]] || !canSee(k[0])) return;
+    M[k[0]].list.forEach(g => {
+      const open = k[0] + ":" + g.key, name = g.name || g.plate;
+      if(g.p.date && !working(g)) add(k[1], open, name, g.p.date, g.p.dl);
+      if(g.p.cat === "pending"){ const n = g.cur.dayDate ? daysSince(+g.cur.dayDate) : -1; wait.push({ open, n, cells: [esc(name), pill("white", t(k[1])), g.cur.dayDate ? num(fmt(g.cur.dayDate)) : dimDash, n < 0 ? "" : pill(n > 14 ? "bad" : "warn", t("bfDays", n))] }); }
+    });
+  });
+  if(can("issued") && ISS.loaded && ISS.of === M) issBuild().rows.forEach(r => {
+    if(issCat(r) !== "not" || !+r.card.at) return;
+    const n = daysSince(+r.card.at);
+    cards.push({ open: issOpen(r), n, cells: [esc(r.out ? r.x.name || r.x.plate || "" : r.veh ? r.g.plate : r.g ? r.g.name : r.emps[0].full_name), pill("white", issSegName(r.seg)), "<b>" + esc(r.code) + "</b>", pill(n > 14 ? "bad" : "warn", t("bfDays", n))] });
+  });
+  soon.sort((a, b) => a.dl - b.dl); ids.sort((a, b) => a.left - b.left); wait.sort((a, b) => b.n - a.n); cards.sort((a, b) => b.n - a.n);
+  return { soon, ids, wait, cards };
+}
+const briefMark = b => [b.soon.length, b.ids.length, b.wait.length, b.cards.length, isAdmin() ? EDITS.list.filter(editLive).length : 0, ISS.loaded && ISS.of === M].join("|");
+let briefSig = "";
+function renderBrief(){
+  const b = briefData(), live = isAdmin() ? EDITS.list.filter(editLive).length : 0;
+  briefSig = briefMark(b);
+  const box = (id, label, n, tone) => '<button type="button" class="tile ' + (n ? tone : "ok") + '" data-bsec="' + id + '"><span class="tile-k">' + t(label) + '</span><span class="tile-v num">' + n + "</span></button>";
+  const tiles = [box("bf-soon", "bfSoon", b.soon.length, "bad")].concat(can("emp") && can("x-photo") ? [box("bf-ids", "bfIds", b.ids.length, "warn")] : [], can("issued") ? [box("bf-cards", "bfCards", b.cards.length, "warn")] : [],
+    [box("bf-wait", "bfWait", b.wait.length, "warn")], live ? ['<button type="button" class="tile warn" data-act="bf-edits"><span class="tile-k">' + t("navEdits") + '</span><span class="tile-v num">' + live + "</span></button>"] : []);
+  page(pgHead(t("navBrief"), '<div class="pg-acts noprint"><span class="count">' + esc(fmt(NCM.today0())) + "</span>" + (can("x-export") ? '<button class="btn sm" data-act="print">' + t("print") + "</button>" : "") + "</div>"),
+    scrollPart('<div class="tiles" style="--n:' + tiles.length + ';--half:2;margin-bottom:14px">' + tiles.join("") + '</div><div class="grid2 brief">' +
+      secTable("bf-soon", t("bfSoon"), "bad", [t("bfWho"), t("isPart"), t("colPermit"), t("bfLeft")], b.soon) +
+      (can("issued") ? secTable("bf-cards", t("bfCards"), "warn", [t("bfWho"), t("isPart"), t("isCode"), t("bfSince")], b.cards) : "") +
+      secTable("bf-wait", t("bfWait"), "warn", [t("bfWho"), t("isPart"), t("colSent"), t("bfSince")], b.wait) +
+      (can("emp") && can("x-photo") ? secTable("bf-ids", t("bfIds"), "warn", [t("bfWho"), t("codeLabel"), t("cdColExpiry"), t("bfLeft")], b.ids) : "") + "</div>"));
+  if(link() && !ISS.loaded && !ISS.busy) issuedSync();
+}
+// the cards' list and the edits come a moment after the page: drawn again only when a figure on it has changed
+setInterval(() => {
+  if(st.view !== "brief" || document.hidden || !M || (!DATA.emp && !DATA.per) || !$("gate").hidden || $("drawer").classList.contains("on")) return;
+  if(ISS.loaded && ISS.of !== M){ if(!ISS.busy) issIndex(); return; }
+  if(briefMark(briefData()) !== briefSig){ const s = out.querySelector(".pg-scroll"), y = s ? s.scrollTop : 0; renderBrief(); const n = out.querySelector(".pg-scroll"); if(n) n.scrollTop = y; }
+}, 1500);
+
+/* «توقع التجديدات»: the permits that run out in each of the coming twelve months, company by company — the very permits the months chart
+   counts (expiring). A figure pressed opens its list under the table, and the list goes out as a file. */
+const foreWho = (kind, r) => kind === "emp" ? r.letter_company : kind === "ind" ? r.cur.company : r.cur.owner;
+function foreData(){
+  const kind = st.fore.kind, now = NCM.today0(), by = new Map(), total = Array(12).fill(0);
+  expiring(kind).forEach(x => {
+    const i = (x[0].getFullYear() - now.getFullYear()) * 12 + x[0].getMonth() - now.getMonth();
+    if(x[0] < now || i < 0 || i > 11) return;
+    const name = normalize(foreWho(kind, x[1])), k = foldArabic(name);
+    if(!by.has(k)) by.set(k, { name: name || t("unspecified"), n: 0, m: Array.from({ length: 12 }, () => []) });
+    const c = by.get(k); c.n++; c.m[i].push(x); total[i]++;
+  });
+  const rows = [...by.values()].sort((a, b) => b.n - a.n), top = rows.slice(0, 14), rest = rows.slice(14);
+  if(rest.length) top.push({ name: t("otherCompanies"), n: rest.reduce((n, r) => n + r.n, 0), m: total.map((_, i) => [].concat(...rest.map(r => r.m[i]))) });
+  return { rows: top, total, months: total.map((_, i) => new Date(now.getFullYear(), now.getMonth() + i, 1)) };
+}
+const foreMonth = (d, long) => d.toLocaleDateString(isEN() ? "en-GB" : "ar-EG-u-nu-latn", long ? { month: "long", year: "numeric" } : { month: "short", year: "2-digit" });
+let forePicked = [];
+const foreOpen = r => st.fore.kind === "emp" ? "emp:" + r.emp_code : st.fore.kind + ":" + r.key;
+const foreCols = () => st.fore.kind === "emp" ? [["codeLabel", x => x[1].emp_code], ["colName", x => x[1].full_name], ["colJob", x => x[1].job_title], ["colNid", x => x[1].national_id], ["colPermit", x => fmt(x[0])]]
+  : st.fore.kind === "ind" ? [["colName", x => x[1].name], ["colJob", x => x[1].cur.job], ["colNid", x => x[1].nationalId], ["sender", x => x[1].cur.sender], ["colPermit", x => fmt(x[0])]]
+  : [["colPlate", x => x[1].plate], ["colType", x => x[1].cur.type], ["colOwner", x => x[1].cur.owner], ["colPermit", x => fmt(x[0])]];
+function renderFore(){
+  const kinds = [["emp", "segEmp"], ["ind", "segInd"], ["veh", "segVeh"]].filter(k => M[k[0]] && can(k[0]));
+  if(!kinds.length) return page(pgHead(t("navFore")), "");
+  if(!kinds.some(k => k[0] === st.fore.kind)) st.fore.kind = kinds[0][0];
+  const f = foreData(), max = Math.max(1, ...f.rows.map(r => Math.max(...r.m.map(x => x.length)))), peak = Math.max(1, ...f.total), at = st.fore.at;
+  const cell = (n, key) => !n ? "<td></td>" : '<td class="fc' + (at === key ? " on" : "") + '" style="--h:' + (8 + n / max * 52).toFixed(0) + '%"><button type="button" data-fore="' + key + '">' + num(n) + "</button></td>";
+  const p = at ? at.split(":").map(Number) : null, picked = (p ? (p[0] < 0 ? [].concat(...f.rows.map(r => r.m[p[1]])) : (f.rows[p[0]] || { m: [] }).m[p[1]] || []) : []).slice().sort((a, b) => a[0] - b[0]);
+  forePicked = picked;
+  const list = !picked.length ? "" : '<section class="panel" id="fore-list" style="margin-top:14px"><div class="panel-h"><h3 class="panel-t">' + esc((p[0] < 0 ? t("isAll") : f.rows[p[0]].name) + " — " + foreMonth(f.months[p[1]], true)) + '</h3><span class="count">' + t("rows", picked.length) + "</span>" +
+      (can("x-export") ? '<button class="btn sm primary noprint" data-act="fore-csv">' + t("exportFull") + "</button>" : "") + '</div><div class="tblwrap"><table class="tbl plain"><thead><tr><th class="nos">#</th>' + foreCols().map(c => '<th class="nos">' + t(c[0]) + "</th>").join("") + "</tr></thead><tbody>" +
+      picked.map((x, i) => '<tr data-open="' + esc(foreOpen(x[1])) + '"><td class="ix">' + (i + 1) + "</td>" + foreCols().map(c => "<td>" + esc(c[1](x)) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div></section>";
+  page(pgHead(t("navFore"), '<div class="pg-acts noprint"><div class="seg">' + kinds.map(k => '<button data-forek="' + k[0] + '" class="' + (k[0] === st.fore.kind ? "on" : "") + '">' + t(k[1]) + "</button>").join("") + "</div>" + (can("x-export") ? '<button class="btn sm" data-act="print">' + t("print") + "</button>" : "") + "</div>"),
+    scrollPart('<section class="panel"><div class="tblwrap"><table class="tbl plain fore"><thead><tr><th class="nos">' + t(st.fore.kind === "veh" ? "colOwner" : "colCompany") + '</th><th class="nos">' + t("colTotal") + "</th>" + f.months.map(m => '<th class="nos">' + esc(foreMonth(m)) + "</th>").join("") + "</tr></thead><tbody>" +
+      '<tr class="fore-sum"><td><b>' + t("isAll") + "</b></td><td><b>" + num(f.total.reduce((a, b) => a + b, 0)) + "</b></td>" + f.total.map((n, i) => !n ? "<td></td>" : '<td class="fc' + (at === "-1:" + i ? " on" : "") + '"><button type="button" data-fore="-1:' + i + '"><i style="height:' + (n / peak * 34 + 2).toFixed(0) + 'px"></i><b>' + num(n) + "</b></button></td>").join("") + "</tr>" +
+      f.rows.map((r, j) => "<tr><td>" + esc(r.name) + "</td><td><b>" + num(r.n) + "</b></td>" + r.m.map((x, i) => cell(x.length, j + ":" + i)).join("") + "</tr>").join("") + "</tbody></table></div></section>" + list));
+}
+async function exportFore(){
+  if(!can("x-export") || !forePicked.length) return;
+  const cols = foreCols();
+  await saveXLSX({ name: t("navFore"), rtl: !isEN(), header: [t("colSerial")].concat(cols.map(c => t(c[0]))), text: cols.map((c, i) => c[0] === "colNid" || c[0] === "colPlate" ? i + 1 : -1).filter(i => i >= 0),
+    rows: forePicked.map((x, n) => [n + 1].concat(cols.map(c => c[1](x)))) }, t("navFore"));
+  toast(t("exported", forePicked.length));
+}
+
+/* «الملف الكامل»: everything known of one man or one vehicle, in the order it happened — his permits and temporary permits, his letters,
+   his cards (printed · handed over · taken back · lost), what was changed from the system, his days with us — on one page that prints. */
+function fileOf(ref){
+  const i = ref.indexOf(":"), type = ref.slice(0, i), key = ref.slice(i + 1), veh = type === "veh" || type === "tveh", R = M[veh ? "veh" : "ind"], T = M[veh ? "tveh" : "tind"];
+  let e = [], g = null;
+  if(type === "emp"){ const x = M.emp && M.emp.byCode.get(key); if(!x) return null; e = [x]; g = x.per; }
+  else g = (R && R.groups.get(key)) || null;
+  const tg = (T && T.groups.get(g ? g.key : type === "emp" ? "ID:" + e[0].nid : key)) || null;
+  if(!e.length && !veh) e = (g || tg || {}).emp || [];
+  if(!g && !tg && !e.length) return null;
+  return { veh, e, g, tg, name: veh ? (g || tg).plate : e.length ? e[0].full_name : (g || tg).name, id: veh ? "" : e.length ? e[0].national_id : (g || tg).nationalId };
+}
+function fileEvents(f){
+  const ev = [], put = (d, tone, title, rows) => ev.push({ d: d && !isNaN(d) ? d : null, tone, title, rows: rows.filter(r => !isBlank(r[1])) });
+  const recs = (g, temp) => g && g.records.forEach(r => {
+    put(r.dayDate, r.p.cls, t(temp ? "flTemp" : "flPermit") + " — " + (r.p.date ? t("flUntil") + " " + r.p.main : permitText(r.p)), [[t("colJob"), r.job], [t("colType"), r.type], [t("colOwner"), r.owner], [t("sender"), r.sender], [t("colMail"), r.mail], [t("notes"), r.note]]);
+    if(!temp && !f.veh && !isBlank(r.letter)) put(NCM.parseStrict(r.ldate), "blue", t("letterNo") + " " + r.letter, [[t("companyName"), r.company], [t("aseNote"), r.anote]]);
+  });
+  recs(f.g, false); recs(f.tg, true);
+  f.e.forEach(e => {
+    put(NCM.parseStrict(e.hire_date), "ok", t("hireDate"), [[t("colJob"), e.job_title], [t("colDept"), e.department], [t("codeLabel"), e.emp_code]]);
+    if(!isBlank(e.letter_number) && !(f.g && f.g.records.some(r => r.letter === e.letter_number))) put(NCM.parseStrict(e.letter_date), "blue", t("letterNo") + " " + e.letter_number, [[t("colCompany"), e.letter_company], [t("letterNote"), e.letter_note]]);
+    if(e.resigned) put(NCM.parseStrict(e.resignation_end_date), "bad", t("resigned"), [[t("resignEnd"), NCM.parseStrict(e.resignation_end_date) ? "" : e.resignation_end_date]]);
+    if(e.pst === "ممنوع") put(null, "ban", e.permit_status, [[t("banReason"), e.ban_reason]]);
+  });
+  if(ISS.loaded && ISS.of === M && can("issued")){
+    const opens = f.e.map(e => "emp:" + e.emp_code).concat(f.g ? [(f.veh ? "veh:" : "ind:") + f.g.key] : [], f.tg ? [(f.veh ? "tveh:" : "tind:") + f.tg.key] : []);
+    const keys = [...new Set([].concat(...opens.map(o => issKeys(o).map(k => k[0] + ":" + k[1]))))];
+    const one = (c, old) => {
+      const tmp = /^t(ind|veh)$/.test(c.kind) ? " (" + t("tmpTag") + ")" : "", code = [t("isCode"), c.code];
+      if(!old && +c.at && c.code) put(new Date(+c.at), "mute", t("flPrinted") + tmp, [code, [t("isUntil"), c.until]]);
+      if(+c.given) put(new Date(+c.given), "ok", t("isGiven") + tmp, [code]);
+      if(+c.pulled && c.how !== "lost") put(new Date(+c.pulled), "bad", t("isPulled") + tmp, [code]);
+      if(+c.dead) put(new Date(+c.dead), "mute", t("isDead") + tmp, [code]);
+    };
+    keys.forEach(k => {
+      const c = ISS.byRef.get(k); if(c) one(c);
+      issOldOf(k).forEach(o => one(o, true));
+      (ISS.lost || []).filter(l => l.kind + ":" + l.ref === k).forEach(l => put(new Date(+l.at), "bad", t("cxLost"), [[t("isCode"), l.code], [t("cxWhy"), l.note]]));
+    });
+    f.shots = keys.map(k => ISS.byRef.get(k)).filter(c => c && c.code);
+  }
+  if(isAdmin() && f.g) EDITS.list.forEach(x => { const w = EDITS.who.get(x.id); if(w && w.open === (f.veh ? "veh:" : "ind:") + f.g.key) put(new Date(+x.at), "warn", t("edBtn"), [[t("edChange"), (x.old || t("edEmpty")) + " ← " + x.new], [t("edBy"), x.by]]); });
+  return ev.sort((a, b) => a.d && b.d ? b.d - a.d : a.d ? 1 : b.d ? -1 : 0);
+}
+function renderFile(){
+  const f = st.file && fileOf(st.file);
+  if(!f) return page(pgHead(t("flTitle")), "");
+  const ev = fileEvents(f), e = f.e[0];
+  const pills = (f.id ? '<span class="pill white">' + num(f.id) + "</span>" : "") + f.e.map(x => pill("link", t("empLink", x.emp_code)) + pill(x.st.k, stLabel(x))).join("") +
+    (f.g ? pill(f.g.p.cls, f.g.p.date ? t("colPermit") + " " + f.g.p.main : permitText(f.g.p)) : "") + (f.tg ? pill("warn", t("tmpTag")) : "");
+  page(pgHead(t("flTitle"), '<div class="pg-acts noprint"><button class="btn sm" data-open="' + esc(st.file) + '">' + t("flCard") + "</button>" + (can("x-export") ? '<button class="btn sm primary" data-act="print">' + t("print") + "</button>" : "") + "</div>"),
+    scrollPart('<section class="panel file"><div class="file-h"><h2>' + esc(f.name || "") + '</h2><div class="pills">' + pills + "</div>" +
+      '<div class="file-sh">' + (e && can("x-photo") ? [e.emp_code + ".jpg", e.emp_code + "_2.jpg"].map(x => '<figure class="shot"><img data-shot ' + (DISK ? 'src="' + esc(photoDir()) + encodeURIComponent(x) + '"' : 'data-eph="' + esc(x) + '"') + ' alt=""></figure>').join("") : "") +
+        (can("x-cardpic") ? (f.shots || []).map(c => cardShot(c, true)).join("") : "") + "</div></div>" +
+      '<ol class="tl">' + ev.map(x => '<li class="' + x.tone + '"><span class="tl-d num">' + (x.d ? num(fmt(x.d)) : "—") + '</span><div class="tl-b"><b>' + esc(x.title) + "</b>" +
+        (x.rows.length ? '<span class="tl-r">' + x.rows.map(r => "<span><em>" + esc(r[0]) + "</em> " + esc(r[1]) + "</span>").join("") + "</span>" : "") + "</div></li>").join("") + "</ol></section>"));
+}
+
+/* THE PICTURE OF EACH PRINTED CARD (tools/card_shots.py cuts them out of the uploaded PDF and ties each by the code printed on it). On this
+   PC: cards/card-shots.json and «صور الكروت»; online: the function card-shots, by the kind, the hash and the day the card runs out. A
+   picture is shown only for the very card it is of. */
+const CSHOT = { idx: null, at: 0, url: new Map(), ask: null };
+const csDay = u => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(u || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : ""; };
+const cardShot = (c, big) => !c || c.kind === "emp" || !c.code ? "" : '<button type="button" class="cshot' + (big ? " big" : "") + '" aria-label="' + t("csCol") + '" data-cs="' + esc(c.kind + ":" + c.ref) + '" data-csc="' + esc(c.code) + '" data-csd="' + csDay(c.until) + '"></button>';
+const ISS_PIC = { tk: "csCol", cls: "cs-col", h: r => cardShot(r.card), x: () => "" };
+const withPic = (cols, at) => can("x-cardpic") ? cols.slice(0, at).concat([ISS_PIC], cols.slice(at)) : cols;      // right after the name
+function csPut(el, src){
+  el.dataset.csok = "1";
+  if(!src) return el.classList.add("none");
+  const im = new Image(); im.alt = ""; im.decoding = "async";
+  im.onload = () => { el.replaceChildren(im); el.classList.add("ready"); }; im.onerror = () => el.classList.add("none");
+  im.src = src;
+}
+async function csFill(){
+  if(!can("x-cardpic")) return;
+  const els = [].slice.call(document.querySelectorAll("[data-cs]:not([data-csok])"));
+  if(!els.length) return;
+  els.forEach(el => { el.dataset.csok = "0"; });
+  if(DISK){
+    if(!CSHOT.idx || Date.now() - CSHOT.at > 60000){
+      if(!CSHOT.ask) CSHOT.ask = beside(CARDS_DIR + "card-shots.json").then(x => { try{ CSHOT.idx = JSON.parse(x || "{}"); }catch(e){ CSHOT.idx = CSHOT.idx || {}; } CSHOT.at = Date.now(); CSHOT.ask = null; });
+      await CSHOT.ask;
+    }
+    return els.forEach(el => { const x = CSHOT.idx[el.dataset.cs], at = el.dataset.cs.split(":"); csPut(el, x && x.code === el.dataset.csc ? ["صور الكروت", at[0], at[1] + ".jpg"].map(encodeURIComponent).join("/") + "?v=" + x.v : ""); });
+  }
+  const l = link(), key = el => el.dataset.cs + ":" + el.dataset.csd, now = Date.now(), need = [];
+  if(!l) return;
+  els.forEach(el => { const x = CSHOT.url.get(key(el)); if(!el.dataset.csd) csPut(el, ""); else if(x && now - x.at < 50 * 60000) csPut(el, x.u); else need.push(el); });
+  for(let i = 0; i < need.length; i += 100){
+    const part = need.slice(i, i + 100);
+    try{
+      const r = await fetch(l.db + "/functions/v1/card-shots", { method: "POST", cache: "no-store", headers: { apikey: l.k, Authorization: "Bearer " + l.k, "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sign", token: l.rt, name: l.u || "", asks: part.map(el => { const at = el.dataset.cs.split(":"); return { kind: at[0], ref: at[1], day: el.dataset.csd }; }) }) });
+      const got = await r.json();
+      part.forEach((el, n) => { const u = got && got.ok ? got.urls[n] : ""; if(got && got.ok) CSHOT.url.set(key(el), { at: now, u }); csPut(el, u); });
+    }catch(e){ part.forEach(el => csPut(el, "")); }
+  }
+}
+let csBusy = 0;
+new MutationObserver(() => { if(!csBusy && document.querySelector("[data-cs]:not([data-csok])")) csBusy = requestAnimationFrame(() => { csBusy = 0; csFill(); }); }).observe($("out"), { childList: true, subtree: true });
+
+/* «تنظيف الشيت» on «فحص الداتا» — the admin's, on this PC: what can be put right with no doubt (spaces too many, Arabic digits, one word
+   written in two spellings), proposed out of the very cells that were read. He leaves pressed what he agrees to and it is written into the
+   sheets by the desk (tools/clean_sheet.py: a copy, every cell compared, a backup). Names and ids are never given another spelling. */
+const cleanText = s => NCM.toLatinDigits(String(s)).replace(/\s+/g, " ").trim();
+function cleanPlan(){
+  const G = new Map(), put = (id, sheet, col, kind, e, from, to) => { if(!G.has(id)) G.set(id, { id, sheet, col, kind, from, to, edits: [] }); G.get(id).edits.push(e); };
+  const safe = v => v && !/^[=+\-@']/.test(v) && !/^[\d\s./\-]+$/.test(v);
+  // cols: a short name -> [its place in the row, its heading, what the tool knows it by]; unify: those one spelling is kept for
+  const run = (tab, sheet, rows, cols, unify) => {
+    const forms = new Map();
+    rows.forEach(r => unify.forEach(c => { const v = r.c[cols[c][0]]; if(typeof v !== "string" || !v.trim()) return; const w = cleanText(v), k = c + "|" + foldArabic(w); if(!forms.has(k)) forms.set(k, new Map()); const m = forms.get(k); m.set(w, (m.get(w) || 0) + 1); }));
+    const best = new Map([...forms].map(x => [x[0], [...x[1]].sort((a, b) => b[1] - a[1])[0][0]]));
+    rows.forEach(r => Object.keys(cols).forEach(c => {
+      const was = r.c[cols[c][0]];
+      if(typeof was !== "string" || !was) return;
+      const w = cleanText(was); if(!safe(w)) return;
+      const to = unify.indexOf(c) >= 0 ? best.get(c + "|" + foldArabic(w)) || w : w, e = { t: tab, r: r.n, c: cols[c][2], was, to };
+      if(to === was) return;
+      if(to !== w) put(tab + c + w + ">" + to, sheet, cols[c][1], "clOne", e, w, to);
+      else if(/[٠-٩]/.test(was)) put(tab + c + "#", sheet, cols[c][1], "clDig", e, "", "");
+      else put(tab + c, sheet, cols[c][1], "clSp", e, "", "");
+    }));
+  };
+  if(DATA.per && !(M.ind && M.ind.drift) && !(M.veh && M.veh.drift)){
+    const of = s => i => [i, normalize(s.header[i] || "").replace(/ـ/g, ""), i], I = DATA.per.sheets.ind, V = DATA.per.sheets.veh, C = of(I), D = of(V);
+    run("ind", t("navInd"), I.rows, { n: C(2), j: C(3), a: C(5), o: C(6), s: C(7), p: C(8) }, ["j", "s", "p"]);
+    run("veh", t("navVeh"), V.rows, { n: D(2), y: D(3), w: D(4), p: D(5) }, ["n", "y", "w", "p"]);
+  }
+  if(DATA.emp){
+    const H = DATA.emp.sheets.emp.header.map(h => normalize(h)), cols = {};
+    [["e", "الاسم بالإنجليزي"], ["a", "العنوان"], ["s", "حالة التصريح"], ["d", "القسم"], ["j", "الوظيفة"]].forEach(x => { const i = H.indexOf(x[1]); if(i >= 0) cols[x[0]] = [i, x[1], x[1]]; });
+    run("emp", t("navEmp"), DATA.emp.sheets.emp.rows, cols, ["s", "d", "j"].filter(k => cols[k]));
+  }
+  return [...G.values()].sort((a, b) => (a.kind === "clOne") - (b.kind === "clOne") || b.edits.length - a.edits.length);
+}
+let CLEAN = [], cleanOff = new Set(), cleanOpen = false;
+function cleanHTML(){
+  if(!isAdmin() || ONLINE) return "";
+  const o = deskNow("clean"), going = deskLive(o), n = CLEAN.reduce((s, g) => s + (cleanOff.has(g.id) ? 0 : g.edits.length), 0), all = CLEAN.reduce((s, g) => s + g.edits.length, 0);
+  const said = !o || (!going && Date.now() - (+o.finished_at || 0) > 864e5) ? "" : going ? pill("blue", t("clGoing")) : deskFacts(o).map(f => pill(DESK_FACT[f[0]][0] === "aside" ? "mute" : DESK_FACT[f[0]][0], t(DESK_FACT[f[0]][1], f.slice(1)))).join("") + (o.status === "done" ? "" : pill("bad", t(DESK_ERR[o.error] || "clFail")));
+  if(!all && !said) return "";
+  return '<div class="panel-h"><h3 class="panel-t">' + t("clTitle") + "</h3>" + pill(all ? "warn" : "ok", all) + '<span class="edits-state">' + said + '</span><button class="btn sm" data-act="clean-open">' + t(cleanOpen ? "clHide" : "clShow") + '</button><button class="btn sm primary" data-act="clean-run"' + (n && !going ? "" : " disabled") + ">" + t("clRun") + " " + num(n) + "</button></div>" +
+    (!cleanOpen ? "" : '<div class="tblwrap"><table class="tbl plain"><thead><tr><th class="nos"></th><th class="nos">' + [t("clSheet"), t("clCol"), t("clWhat"), t("clCells")].join('</th><th class="nos">') + "</th></tr></thead><tbody>" +
+      CLEAN.map((g, i) => '<tr data-clean="' + i + '"><td><input type="checkbox" tabindex="-1"' + (cleanOff.has(g.id) ? "" : " checked") + "></td><td>" + esc(g.sheet) + "</td><td>" + esc(g.col) + "</td><td>" + (g.kind === "clOne" ? esc(g.from) + " ← <b>" + esc(g.to) + "</b>" : t(g.kind)) + "</td><td>" + num(g.edits.length) + "</td></tr>").join("") + "</tbody></table></div>");
+}
+let cleanDrawn = "";
+function paintClean(){
+  const b = $("cleanv"); if(!b) return;
+  const h = cleanHTML(); b.hidden = !h;
+  if(h === cleanDrawn && b.innerHTML) return;
+  const w = b.querySelector(".tblwrap"), y = w ? w.scrollTop : 0;
+  b.innerHTML = cleanDrawn = h;
+  const z = b.querySelector(".tblwrap"); if(z) z.scrollTop = y;
+}
+function cleanRun(){
+  const edits = [].concat(...CLEAN.filter(g => !cleanOff.has(g.id)).map(g => g.edits));
+  if(!isAdmin() || ONLINE || !edits.length || deskLive(deskNow("clean")) || !confirm(t("clSure", edits.length))) return;
+  const id = cardsId(), name = DESK_ORDER + " [" + id + "] تنظيف.json";
+  cardsPut(new Blob([JSON.stringify(edits)], { type: "application/json" }), name);
+  DESK.sent.unshift({ id, kind: "clean", name, file: "", at: Date.now() });
+  deskKeep(); deskNav(); paintClean();
+  [3200, 9000, 30000, 60000, 90000, 120000, 180000].forEach(ms => setTimeout(deskSync, ms));
+}
+// whatever of the above was pressed (asked first by the page's one click handler); true: it was one of these
+function nineClick(tg){
+  const cs = tg.closest("[data-cs]");
+  if(cs){ const im = cs.querySelector("img"); if(im){ $("zoom-img").src = im.src; $("zoom").classList.add("on"); } return true; }
+  const sec = tg.closest("[data-bsec]");
+  if(sec){ const el = $(sec.dataset.bsec); if(el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return true; }
+  const fk = tg.closest("[data-forek]");
+  if(fk){ st.fore.kind = fk.dataset.forek; st.fore.at = ""; renderFore(); return true; }
+  const fc = tg.closest("[data-fore]");
+  if(fc){ st.fore.at = st.fore.at === fc.dataset.fore ? "" : fc.dataset.fore; renderFore(); const l = $("fore-list"); if(l) l.scrollIntoView({ block: "nearest" }); return true; }
+  const cl = tg.closest("tr[data-clean]");
+  if(cl){ const g = CLEAN[+cl.dataset.clean]; if(g){ if(cleanOff.has(g.id)) cleanOff.delete(g.id); else cleanOff.add(g.id); } paintClean(); return true; }
+  if(tg.closest("#dr-file")){ const ref = drawerRef; if(ref && can("x-file")){ leave(); st.file = ref; closeDrawer(); go("file"); } return true; }
+  const act = tg.closest("[data-act]"), a = act && act.dataset.act;
+  if(a === "clean-open"){ cleanOpen = !cleanOpen; paintClean(); return true; }
+  if(a === "clean-run"){ cleanRun(); return true; }
+  if(a === "fore-csv"){ exportFore(); return true; }
+  if(a === "bf-edits"){ leave(); go("edits"); return true; }
+  return false;
+}
+
 const admAll = () => PERM_PAGES.concat(PERM_KEYS);
 const admMe = () => (link() || {}).u || "";
 async function admSync(){
@@ -12023,6 +12349,7 @@ document.addEventListener("click", e => {
   }
   const issB = tg.closest("[data-iss-give]");
   if(issB) return issGive([issB.dataset.issGive], true);
+  if(nineClick(tg)) return;
   const issP = tg.closest("[data-iss-pull]");
   if(issP) return issPull(issP.dataset.issPull, "pull");
   const cxL = tg.closest("[data-cx-lostdel]");

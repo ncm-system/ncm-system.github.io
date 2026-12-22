@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-4lCllK2/z4lA3Zkm6q50q4eLs+bqYT7ZJTE1vDdkp5w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-CQq7qAGizP0g50hyAkcQSLofdSqnxNXgbUQ36NylgWY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4218,7 +4218,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "78901fa12f52";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "6a8044f0af0b";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -11713,12 +11713,12 @@ function renderFore(){
   const cell = (n, key) => !n ? "<td></td>" : '<td class="fc' + (at === key ? " on" : "") + '" style="--h:' + (8 + n / max * 52).toFixed(0) + '%"><button type="button" data-fore="' + key + '">' + num(n) + "</button></td>";
   const p = at ? at.split(":").map(Number) : null, picked = (p ? (p[0] < 0 ? [].concat(...f.rows.map(r => r.m[p[1]])) : (f.rows[p[0]] || { m: [] }).m[p[1]] || []) : []).slice().sort((a, b) => a[0] - b[0]);
   forePicked = picked;
-  const list = !picked.length ? "" : '<section class="panel" id="fore-list" style="margin-top:14px"><div class="panel-h"><h3 class="panel-t">' + esc((p[0] < 0 ? t("isAll") : f.rows[p[0]].name) + " — " + foreMonth(f.months[p[1]], true)) + '</h3><span class="count">' + t("rows", picked.length) + "</span>" +
+  const list = !picked.length ? "" : '<section class="panel" id="fore-list" style="margin-top:14px"><div class="panel-h"><h3 class="panel-t">' + esc((p[0] < 0 ? t("allCompanies") : f.rows[p[0]].name) + " — " + foreMonth(f.months[p[1]], true)) + '</h3><span class="count">' + t("rows", picked.length) + "</span>" +
       (can("x-export") ? '<button class="btn sm primary noprint" data-act="fore-csv">' + t("exportFull") + "</button>" : "") + '</div><div class="tblwrap"><table class="tbl plain"><thead><tr><th class="nos">#</th>' + foreCols().map(c => '<th class="nos">' + t(c[0]) + "</th>").join("") + "</tr></thead><tbody>" +
       picked.map((x, i) => '<tr data-open="' + esc(foreOpen(x[1])) + '"><td class="ix">' + (i + 1) + "</td>" + foreCols().map(c => "<td>" + esc(c[1](x)) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div></section>";
   page(pgHead(t("navFore"), '<div class="pg-acts noprint"><div class="seg">' + kinds.map(k => '<button data-forek="' + k[0] + '" class="' + (k[0] === st.fore.kind ? "on" : "") + '">' + t(k[1]) + "</button>").join("") + "</div>" + (can("x-export") ? '<button class="btn sm" data-act="print">' + t("print") + "</button>" : "") + "</div>"),
     scrollPart('<section class="panel"><div class="tblwrap"><table class="tbl plain fore"><thead><tr><th class="nos">' + t(st.fore.kind === "veh" ? "colOwner" : "colCompany") + '</th><th class="nos">' + t("colTotal") + "</th>" + f.months.map(m => '<th class="nos">' + esc(foreMonth(m)) + "</th>").join("") + "</tr></thead><tbody>" +
-      '<tr class="fore-sum"><td><b>' + t("isAll") + "</b></td><td><b>" + num(f.total.reduce((a, b) => a + b, 0)) + "</b></td>" + f.total.map((n, i) => !n ? "<td></td>" : '<td class="fc' + (at === "-1:" + i ? " on" : "") + '"><button type="button" data-fore="-1:' + i + '"><i style="height:' + (n / peak * 34 + 2).toFixed(0) + 'px"></i><b>' + num(n) + "</b></button></td>").join("") + "</tr>" +
+      '<tr class="fore-sum"><td><b>' + t("allCompanies") + "</b></td><td><b>" + num(f.total.reduce((a, b) => a + b, 0)) + "</b></td>" + f.total.map((n, i) => !n ? "<td></td>" : '<td class="fc' + (at === "-1:" + i ? " on" : "") + '"><button type="button" data-fore="-1:' + i + '"><i style="height:' + (n / peak * 34 + 2).toFixed(0) + 'px"></i><b>' + num(n) + "</b></button></td>").join("") + "</tr>" +
       f.rows.map((r, j) => "<tr><td>" + esc(r.name) + "</td><td><b>" + num(r.n) + "</b></td>" + r.m.map((x, i) => cell(x.length, j + ":" + i)).join("") + "</tr>").join("") + "</tbody></table></div></section>" + list));
 }
 async function exportFore(){

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZKzdQspMr0Gnk2cdxcaRYUu0wifX/jxmZncE/N3bypQ=' 'sha256-oQuWttZ0AiPHErhSYxvW4XQWRxHQHAkjJuvv61vADJM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-LHMUDuULvGpFGLL65aOpWFAKD0Zi/7pZfo+8lUUFuo8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -3397,8 +3397,17 @@ const EMP_COLS = {
   // Khaled's own second notes column (17 December 2026: «عمود… اسمة ملاحظات 2… محتاجه يظهر… فى التطبيق وفى السيستم») — a permission of its own (x-notes2)
   "ملاحظات2":"notes2"
 };
+/* «حالة التصريح» as the sheet's words mean it (Khaled, 22 December 2026: «لما بحط فى شيت الموظفين منع… مش بيظهر فى لوحات المتابعة»
+   → «عدلها فى السيستم والتطبيق»): any word with «منع» in it (منع موبيل · منع هيئة …) is «ممنوع», and «سارى» is «ساري». The cell itself
+   is shown and exported as written. */
+function empPst(raw){
+  const f = foldArabic(raw || "");
+  if(/منع|ممنوع/.test(f)) return "ممنوع";
+  if(f === "ساري") return "ساري";
+  return raw || "";
+}
 function empStatus(e){
-  const raw = e.permit_status, dl = e.dl;
+  const raw = e.pst, dl = e.dl;
   if(raw === "ممنوع") return { k:"ban", label:"ممنوع", code:"BANNED" };
   if(e.resigned){
     if(raw === "ساري" && dl !== null && dl >= 0) return { k:"ok", label:"ساري", code:"VERIFIED" };
@@ -3435,8 +3444,9 @@ function buildEmployees(p){
     e.foreign  = !(e.national_id.length === 14 && /^[0-9]+$/.test(e.national_id));
     e.pdate    = parseStrict(e.permit_date);
     e.dl       = e.pdate ? daysTo(e.pdate) : null;
+    e.pst      = empPst(e.permit_status);
     e.st       = empStatus(e);
-    e.works    = !e.resigned && e.permit_status !== "ممنوع";     // worksHere() in the app
+    e.works    = !e.resigned && e.pst !== "ممنوع";     // worksHere() in the app
     e.nid      = digitsOnly(e.national_id);
     e.hay      = [foldArabic(e.full_name), e.full_name_en.toLowerCase().replace(/\s+/g, ""), e.emp_code,
                   e.nid, foldArabic(e.job_title), foldArabic(e.department), digitsOnly(e.phone),
@@ -3611,7 +3621,7 @@ function runChecks(M){
     add("e-dates", "الموظفين", "warn", "تاريخ مش مقري", "خانة تاريخ فيها حاجة مش بصيغة يوم/شهر/سنة",
       base.concat(["الخانة", "المكتوب"]), badDates);
     add("e-ban", "الموظفين", "warn", "ممنوع من غير سبب", "الحالة «ممنوع» وخانة سبب المنع فاضية",
-      base, E.filter(e => e.permit_status === "ممنوع" && !e.ban_reason).map(e => row(e, [])));
+      base, E.filter(e => e.pst === "ممنوع" && !e.ban_reason).map(e => row(e, [])));
   }
 
   if(emp && ind){
@@ -3632,11 +3642,11 @@ function runChecks(M){
        .map(e => row(e, [fmt(e.pdate), link(e).p.main])));
     add("x-ban1", "بين الشيتين", "bad", "منع في شيت التصاريح ومش «ممنوع» في شيت الموظفين",
       "آخر تصريح للراجل «منع» وهو لسه على رأس العمل بحالة تانية", base.concat(["المكتوب في التصاريح", "حالته في الموظفين"]),
-      E.filter(e => { const g = link(e); return !e.resigned && g && g.p.cat === "ban" && e.permit_status !== "ممنوع"; })
+      E.filter(e => { const g = link(e); return !e.resigned && g && g.p.cat === "ban" && e.pst !== "ممنوع"; })
        .map(e => row(e, [link(e).p.main, e.permit_status || "فاضي"])));
     add("x-ban2", "بين الشيتين", "warn", "«ممنوع» في شيت الموظفين وآخر تصريح مش منع",
       "ممكن يكون المنع اتشال من شيت واحد بس", base.concat(["سبب المنع", "آخر تصريح"]),
-      E.filter(e => { const g = link(e); return e.permit_status === "ممنوع" && g && g.p.cat !== "ban"; })
+      E.filter(e => { const g = link(e); return e.pst === "ممنوع" && g && g.p.cat !== "ban"; })
        .map(e => row(e, [e.ban_reason || "—", link(e).p.main])));
   }
 
@@ -4183,7 +4193,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "246cbb3e3726";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "a059ca5bfa30";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -5711,7 +5721,7 @@ const EMP_PICK = {
   // get a chip each — the second is a permit that exists and a date that is missing
   nopermit: e => !e.resigned && (e.st.code === "NO PERMIT" || e.st.code === "UNKNOWN"),
   nodate:   e => !e.resigned && e.st.code === "NO DATE",
-  banned:   e => !e.resigned && e.permit_status === "ممنوع",
+  banned:   e => !e.resigned && e.pst === "ممنوع",
   resigned: e => e.resigned,
   foreign:  e => e.works && e.foreign
 };
@@ -5742,7 +5752,7 @@ function barsHTML(pairs, unit, opens){
    The columns of the chart and the list a column opens are both made from
    this, so a column and its list are always the same permits. */
 function expiring(kind){
-  if(kind === "emp") return M.emp ? M.emp.list.filter(e => !e.resigned && e.pdate && e.permit_status === "ساري").map(e => [e.pdate, e]) : [];
+  if(kind === "emp") return M.emp ? M.emp.list.filter(e => !e.resigned && e.pdate && e.pst === "ساري").map(e => [e.pdate, e]) : [];
   const src = kind === "ind" ? M.ind : M.veh;
   return src ? src.list.filter(g => g.p.date).map(g => [g.p.date, g]) : [];
 }
@@ -5937,7 +5947,7 @@ function renderHome(){
        '<div id="monthlist">' + monthListHTML() + "</div>";
 
   if(M.emp){
-    const soon = M.emp.list.filter(e => !e.resigned && e.permit_status === "ساري" && e.dl !== null && e.dl <= 60)
+    const soon = M.emp.list.filter(e => !e.resigned && e.pst === "ساري" && e.dl !== null && e.dl <= 60)
                            .sort((a, b) => a.dl - b.dl).slice(0, 12);
     h += '<section class="panel" style="margin-top:14px"><div class="panel-h"><h3 class="panel-t">' + t("soonTitle") + "</h3></div>";
     h += soon.length ? boxTable("emp", soon) : '<div class="empty"><h3>' + t("noSoon") + "</h3></div>";
@@ -6052,7 +6062,7 @@ function renderLive(){
   const key = '<span class="lv-key">' + [["#1565c0", "segEmp", M.emp], ["#2f9a47", "segInd", M.ind], ["#8b96a1", "segVeh", M.veh]].filter(x => x[2]).map(x => '<span><i style="background:' + x[0] + '"></i>' + esc(t(x[1])) + "</span>").join("") + "</span>";
   const monthsTile = lvTile(i++, "w4 mo2", 4, 2, esc(t("monthsTitle")) + " " + key, '<div class="lv-cols">' + cols + '</div><div class="lv-mon">' + months.map(m => "<span>" + esc(m.d.toLocaleDateString(lang0, { month: "short" })) + "</span>").join("") + "</div>");
   // who ends soonest
-  const soon = M.emp ? E.filter(e => !e.resigned && e.permit_status === "ساري" && e.dl !== null && e.dl >= 0 && e.dl <= 60).sort((a, b) => a.dl - b.dl).slice(0, 10) : [];
+  const soon = M.emp ? E.filter(e => !e.resigned && e.pst === "ساري" && e.dl !== null && e.dl >= 0 && e.dl <= 60).sort((a, b) => a.dl - b.dl).slice(0, 10) : [];
   h += monthsTile;
   h += lvTile(i++, "w2 mo2", 2, 2, esc(t("soonTitle")), soon.length ? '<div class="lv-soon">' + soon.map((e, k) => '<button type="button" style="--k:' + k + '" data-open="emp:' + esc(e.emp_code) + '"><b>' + esc(e.full_name) + "</b><small>" + esc(dash(e.department)) + '</small><span class="lv-dl' + (e.dl <= 14 ? " hot" : "") + '">' + esc(countdown(e.dl)) + "</span></button>").join("") + "</div>"
     : '<div class="lv-none">' + esc(t("noSoon")) + "</div>");
@@ -6166,7 +6176,7 @@ const LISTS = {
       { k:"lnote", tk:"letterNote", h:r => r.letter_note ? esc(r.letter_note) : dimDash, sv:r => sortText(r.letter_note), x:r => r.letter_note },
       { k:"phone", tk:"phone", h:r => r.phone ? num(fmtPhone(r.phone)) : dimDash, sv:r => digitsOnly(r.phone), x:r => r.phone, cls:"nowrap" },
       { k:"hire", tk:"hireDate", h:r => dateCell(r.hire_date), sv:r => dateSort(r.hire_date), x:r => r.hire_date, cls:"nowrap" },
-      { k:"ban", tk:"banReason", h:r => r.ban_reason ? esc(r.ban_reason) : dimDash, sv:r => sortText(r.ban_reason), x:r => r.ban_reason, cls:"txt", only:r => r.permit_status === "ممنوع" },
+      { k:"ban", tk:"banReason", h:r => r.ban_reason ? esc(r.ban_reason) : dimDash, sv:r => sortText(r.ban_reason), x:r => r.ban_reason, cls:"txt", only:r => r.pst === "ممنوع" },
       { k:"rend", tk:"resignEnd", h:r => dateCell(r.resignation_end_date), sv:r => dateSort(r.resignation_end_date), x:r => r.resignation_end_date, cls:"nowrap", only:r => r.resigned },
       { k:"notes", tk:"notes", h:r => empNote(r) ? esc(empNote(r)) : dimDash, sv:r => sortText(empNote(r)), x:r => empNote(r) },
       { k:"notes2", tk:"notes2", h:r => can("x-notes2") && r.notes2 ? esc(r.notes2) : dimDash, sv:r => sortText(r.notes2), x:r => can("x-notes2") ? r.notes2 : "" }
@@ -7015,7 +7025,7 @@ const XTONE = { ok: "ok", warn: "warn", bad: "bad", ban: "bad", mute: "mute" };
    (جنائى، نهائى، or bare), or an employee whose permit status is «ممنوع».
    In every exported sheet such a row is red from end to end. */
 const permitBan = g => !!g && g.p.cat === "ban";
-const empBan = e => !!e && e.permit_status === "ممنوع";
+const empBan = e => !!e && e.pst === "ممنوع";
 const xcell = (c, r) => c.tone ? { v: c.x(r), tone: XTONE[c.tone(r)] || "" } : c.x(r);
 const today = () => stamp(Date.now()).slice(0, 10);
 async function saveXLSX(sheet, name){

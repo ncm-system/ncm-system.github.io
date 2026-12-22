@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-ID2EdVoSjIX3Yl8kM4C4hZqEqGtZYQeF1cVXBiTjr8E='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-4lCllK2/z4lA3Zkm6q50q4eLs+bqYT7ZJTE1vDdkp5w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4218,7 +4218,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "95f3649d4681";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "78901fa12f52";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -11665,8 +11665,8 @@ let briefSig = "";
 function renderBrief(){
   const b = briefData(), live = isAdmin() ? EDITS.list.filter(editLive).length : 0;
   briefSig = briefMark(b);
-  const box = (id, label, n, tone) => '<button type="button" class="tile ' + (n ? tone : "ok") + '" data-bsec="' + id + '"><span class="tile-k">' + t(label) + '</span><span class="tile-v num">' + n + "</span></button>";
-  const tiles = [box("bf-soon", "bfSoon", b.soon.length, "bad")].concat(can("emp") && can("x-photo") ? [box("bf-ids", "bfIds", b.ids.length, "warn")] : [], can("issued") ? [box("bf-cards", "bfCards", b.cards.length, "warn")] : [],
+  const box = (id, label, n, tone) => '<button type="button" class="tile ' + (n === "…" ? "" : n ? tone : "ok") + '" data-bsec="' + id + '"><span class="tile-k">' + t(label) + '</span><span class="tile-v num">' + n + "</span></button>";
+  const tiles = [box("bf-soon", "bfSoon", b.soon.length, "bad")].concat(can("emp") && can("x-photo") ? [box("bf-ids", "bfIds", b.ids.length, "warn")] : [], can("issued") ? [box("bf-cards", "bfCards", ISS.loaded && ISS.of === M ? b.cards.length : "…", "warn")] : [],
     [box("bf-wait", "bfWait", b.wait.length, "warn")], live ? ['<button type="button" class="tile warn" data-act="bf-edits"><span class="tile-k">' + t("navEdits") + '</span><span class="tile-v num">' + live + "</span></button>"] : []);
   page(pgHead(t("navBrief"), '<div class="pg-acts noprint"><span class="count">' + esc(fmt(NCM.today0())) + "</span>" + (can("x-export") ? '<button class="btn sm" data-act="print">' + t("print") + "</button>" : "") + "</div>"),
     scrollPart('<div class="tiles" style="--n:' + tiles.length + ';--half:2;margin-bottom:14px">' + tiles.join("") + '</div><div class="grid2 brief">' +

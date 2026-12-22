@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-WTINVgoWliTtCCcnYAQ8ION/dWUf4qmNyDlPrFAXFkk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-4YwWM+pMin+EqScyeONzXh9eWVp7joL8Foj6qpfDEBk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4218,7 +4218,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "baaefd886678";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "5774000676a2";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -11816,18 +11816,27 @@ async function csFill(){
     }
     return els.forEach(el => { const x = CSHOT.idx[el.dataset.cs], at = el.dataset.cs.split(":"); csPut(el, x && x.code === el.dataset.csc ? ["صور الكروت", at[0], at[1] + ".jpg"].map(encodeURIComponent).join("/") + "?v=" + x.v : ""); });
   }
-  const l = link(), key = el => el.dataset.cs + ":" + el.dataset.csd, now = Date.now(), need = [];
+  const l = link(), t1 = el => !el.classList.contains("big"), key = el => el.dataset.cs + ":" + el.dataset.csd + (t1(el) ? ":t" : ""), now = Date.now(), need = [];
   if(!l) return;
   els.forEach(el => { const x = CSHOT.url.get(key(el)); if(!el.dataset.csd) csPut(el, ""); else if(x && now - x.at < 50 * 60000) csPut(el, x.u); else need.push(el); });
-  for(let i = 0; i < need.length; i += 100){
-    const part = need.slice(i, i + 100);
+  // the rows' small ones come inside the answer, sixteen at a time and three asks at once; a whole one (the person's file) by a link
+  const parts = [], few = need.filter(t1), whole = need.filter(el => !t1(el));
+  for(let i = 0; i < few.length; i += 16) parts.push(few.slice(i, i + 16));
+  if(whole.length) parts.push(whole.slice(0, 100));
+  const lane = async () => { for(let part; (part = parts.shift()); ){
+    if(!part[0].isConnected){ part.forEach(el => { delete el.dataset.csok; }); continue; }          // the table went meanwhile
     try{
-      const r = await fetch(l.db + "/functions/v1/card-shots", { method: "POST", cache: "no-store", headers: { apikey: l.k, Authorization: "Bearer " + l.k, "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "sign", token: l.rt, name: l.u || "", asks: part.map(el => { const at = el.dataset.cs.split(":"); return { kind: at[0], ref: at[1], day: el.dataset.csd }; }) }) });
-      const got = await r.json();
+      const got = await csSign(part.map(el => csAsk(el, t1(el))), t1(part[0]) ? "small" : "sign");
       part.forEach((el, n) => { const u = got && got.ok ? got.urls[n] : ""; if(got && got.ok) CSHOT.url.set(key(el), { at: now, u }); csPut(el, u); });
     }catch(e){ part.forEach(el => csPut(el, "")); }
-  }
+  } };
+  await Promise.all([lane(), lane(), lane()]);
+}
+const csAsk = (el, small) => { const at = el.dataset.cs.split(":"); return { kind: at[0], ref: at[1], day: el.dataset.csd, t: small }; };       // t: the small one, a few kilobytes
+async function csSign(asks, how = "sign"){
+  const l = link(), r = await fetch(l.db + "/functions/v1/card-shots", { method: "POST", cache: "no-store", headers: { apikey: l.k, Authorization: "Bearer " + l.k, "Content-Type": "application/json" },
+    body: JSON.stringify({ action: how, token: l.rt, name: l.u || "", asks }) });
+  return r.json();
 }
 let csBusy = 0;
 new MutationObserver(() => { if(!csBusy && document.querySelector("[data-cs]:not([data-csok])")) csBusy = requestAnimationFrame(() => { csBusy = 0; csFill(); }); }).observe($("out"), { childList: true, subtree: true });
@@ -11898,7 +11907,11 @@ function cleanRun(){
 // whatever of the above was pressed (asked first by the page's one click handler); true: it was one of these
 function nineClick(tg){
   const cs = tg.closest("[data-cs]");
-  if(cs){ const im = cs.querySelector("img"); if(im){ $("zoom-img").src = im.src; $("zoom").classList.add("on"); } return true; }
+  if(cs){ const im = cs.querySelector("img"); if(!im) return true;
+    const z = $("zoom-img"); z.src = im.src; $("zoom").classList.add("on");
+    // online the row holds the small one: the whole picture takes its place as it comes
+    if(!DISK && !cs.classList.contains("big")) csSign([csAsk(cs, false)]).then(o => { const u = o && o.ok && o.urls[0]; if(!u) return; const b = new Image(); b.onload = () => { if(z.src === im.src) z.src = u; }; b.src = u; }).catch(() => {});
+    return true; }
   const sec = tg.closest("[data-bsec]");
   if(sec){ const el = $(sec.dataset.bsec); if(el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return true; }
   const fk = tg.closest("[data-forek]");

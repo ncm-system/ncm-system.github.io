@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-jimie4bBZB3JLYCN2okB+Kyv1xP/YT429dLV8Vusu+A='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-ryATwBl7q6CdJ4MUMAfoXcYlH/kQGgetZGVyI33xF4w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -573,6 +573,7 @@ html.dark .rv-f .rv-in.field{color:var(--text);}
 .rv-go.busy{pointer-events:none;}
 .rv-go.busy svg{animation:spin 1s linear infinite;}
 /* asked before the export (2 November 2026): people with vehicles, or alone */
+.cards-drop .desk-two{margin-inline-start:10px;}
 .rv-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;animation:rvAskIn .25s ease-out both;}
 .rv-ask > b{font-size:17px;font-weight:900;color:var(--text);margin-inline-end:4px;}
 .rv-ask .rv-x{width:46px;padding:0;font-size:18px;}
@@ -4218,7 +4219,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "2df76a0fe8da";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "9c5bb63ec797";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -4480,7 +4481,7 @@ const I18N = {
     todayBy:"اتضاف", todayDel:"شيل من القايمة", todayMissing:"مش موجود في الشيتات على الجهاز ده", todayNone:"مفيش حد في تجديد اليوم",
     todayRead:x => "آخر قراية " + x, todayOffline:"تعذر الاتصال بقاعدة البيانات",
     navCards:"قارئ البطاقات", cdDrop:"اسحب ملف البطايق هنا",
-    cdPick:"اختيار ملف", cdFixed:"اقرا الورد الثابت", cdDropHere:"افلت ملف البطايق هنا", cdBadType:"الملف لازم يكون وورد \u200E.docx أو PDF", cdEmptyFile:"الملف ده فاضي", cdSent:"اتبعت للقارئ ✓",
+    cdPick:"اختيار ملف", cdFixed:"اقرا الورد الثابت", cdBoth:"اقرا الاتنين — إكسيل واحد", cdDropHere:"افلت ملف البطايق هنا", cdBadType:"الملف لازم يكون وورد \u200E.docx أو PDF", cdEmptyFile:"الملف ده فاضي", cdSent:"اتبعت للقارئ ✓",
     cdOn:"القارئ صاحي ومستني", cdBusy:"القارئ بيقرا", cdOff:"القارئ واقف",
     cdS1:"اتبعت", cdS2:"القارئ استلم", cdS3:"تطليع الصور", cdS4:"قراية البطايق", cdS5:"كتابة الإكسيل", cdImages:n => n + " صورة", cdRead:n => "اتقرا " + n, cdTry:n => "محاولة " + n,
     cdLost:"الملف ما وصلش فولدر التصدير", cdDismiss:"شيل", cdUnread:n => "«" + n + "» مش بيتقري",
@@ -4631,7 +4632,7 @@ const I18N = {
     todayBy:"Added", todayDel:"Take off the list", todayMissing:"Not in the sheets on this device", todayNone:"Nobody in today's renewals",
     todayRead:x => "Last read " + x, todayOffline:"Cannot reach the database",
     navCards:"Card reader", cdDrop:"Drop the cards file here",
-    cdPick:"Choose a file", cdFixed:"Read the fixed Word file", cdDropHere:"Drop the cards file here", cdBadType:"The file must be Word \u200E.docx or PDF", cdEmptyFile:"This file is empty", cdSent:"Sent to the reader ✓",
+    cdPick:"Choose a file", cdFixed:"Read the fixed Word file", cdBoth:"Read both — one workbook", cdDropHere:"Drop the cards file here", cdBadType:"The file must be Word \u200E.docx or PDF", cdEmptyFile:"This file is empty", cdSent:"Sent to the reader ✓",
     cdOn:"Reader awake and waiting", cdBusy:"Reader is reading", cdOff:"Reader is not running",
     cdS1:"Sent", cdS2:"Taken by the reader", cdS3:"Extracting photos", cdS4:"Reading the cards", cdS5:"Writing the sheet", cdImages:n => "\u200E" + n + (n === 1 ? " photo" : " photos"), cdRead:n => "\u200E" + n + " read", cdTry:n => "attempt " + n,
     cdLost:"The file did not reach the export folder", cdDismiss:"Dismiss", cdUnread:n => "«" + n + "» could not be read",
@@ -8796,6 +8797,20 @@ async function cardsFixed(want){
   cardsNav();
   if(st.view === "cards" && $("cards")) paintCards();
   [3200, 9000].forEach(ms => setTimeout(cardsSync, ms));
+  return id;
+}
+// both fixed Word files, one press: the people's and then the vehicles', into one workbook
+let cardsTwo = false;
+async function cardsBoth(){
+  if(cardsTwo) return;
+  cardsTwo = true;
+  try{
+    const ind = await cardsFixed("ind");
+    if(!ind) return;
+    await new Promise(r => setTimeout(r, 1500));               // two downloads at once: the browser asks about the second
+    const veh = await cardsFixed("veh");
+    if(veh){ RV.two = { at: Date.now(), ind, veh }; rvKeep(); }
+  }finally{ cardsTwo = false; }
 }
 function renderCards(){
   if(ONLINE || !isAdmin()){ st.view = "multi"; paintShell(); return renderMulti(); }      // the page is the admin's, on this PC
@@ -8807,6 +8822,7 @@ function renderCards(){
         "<h2>" + t(cardsKind === "veh" ? "cdDropVeh" : "cdDrop") + "</h2>" +
         '<span class="seg cards-kind">' + [["ind", "cdKindInd"], ["veh", "cdKindVeh"]].map(k => '<button type="button" data-ck="' + k[0] + '" class="' + (cardsKind === k[0] ? "on" : "") + '">' + t(k[1]) + "</button>").join("") + "</span>" +
         '<span class="desk-two"><button class="btn primary" data-act="cards-fixed">' + t("cdFixed") + "</button>" +
+        '<button class="btn primary" data-act="cards-both">' + t("cdBoth") + "</button>" +
         '<button class="btn" data-act="cards-pick">' + t("cdPick") + "</button></span>" +
       "</div>" +
       '<div id="cards"></div>' +
@@ -9082,8 +9098,8 @@ function rvVehKnown(plate){
   const k = foldArabic(String(plate || "").replace(/\s+/g, " ").trim());
   return k && M.veh ? M.veh.list.find(g => g.key === k) || null : null;
 }          // empty, these are missing; the rest may be empty on a card with no back
-let RV = { at: {}, ed: {}, sent: {} };
-try{ const k = JSON.parse(localStorage.getItem(RV_KEY) || "{}"); if(k && typeof k === "object") ["at", "ed", "sent"].forEach(x => { if(k[x] && typeof k[x] === "object") RV[x] = k[x]; }); }catch(e){}
+let RV = { at: {}, ed: {}, sent: {}, two: null };
+try{ const k = JSON.parse(localStorage.getItem(RV_KEY) || "{}"); if(k && typeof k === "object") ["at", "ed", "sent"].forEach(x => { if(k[x] && typeof k[x] === "object") RV[x] = k[x]; }); if(k && k.two && typeof k.two === "object") RV.two = k.two; }catch(e){}
 const rvKeep = () => { try{ localStorage.setItem(RV_KEY, JSON.stringify(RV)); }catch(e){} };
 const rvJob = id => CARD.jobs.find(j => j.id === id && j.status === "review" && Array.isArray(j.draft) && j.draft.length);
 const rvLat = v => String(v || "").replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776);
@@ -9230,9 +9246,23 @@ function rvFit(){
   sec.style.height = Math.max(460, Math.floor(sc.clientHeight - top - 30)) + "px";      // its own margin under it and the scroll part's padding
 }
 window.addEventListener("resize", () => { if(st.view === "cards") rvFit(); });
+/* the people's file and the vehicles' that go into one workbook (23 December 2026: «عايز الاتنين يتقرو مع بعض ويطلعو فى اكسيل واحد»): read
+   together («اقرا الاتنين»), or the second one read because of an «أيوه». The other one of this file, or "" — and with one there is
+   nothing left to ask. One of the two that never arrived, or fell, gives its place to the next file of its kind. */
+function rvMate(j){
+  const two = RV.two, k = x => x === "veh" ? "veh" : "ind", mine = k(j.kind), other = mine === "veh" ? "ind" : "veh";
+  if(!two) return "";
+  if(two[mine] !== j.id){
+    const was = CARD.jobs.find(x => x.id === two[mine]), mate = CARD.jobs.find(x => x.id === two[other]);
+    if((was && was.status !== "failed") || CARD.sent.some(x => x.id === two[mine] && !x.lost) || !mate || mate.status === "failed" || Date.now() - two.at > 864e5) return "";
+    two[mine] = j.id; rvKeep();
+  }
+  return two[other] || "";
+}
 function rvAsk(id, on){
   const j = rvJob(id);
   if(!j || rvBusy(j) || ONLINE || !isAdmin()) return;
+  if(on && rvMate(j)) return rvExport(id, true);
   RV_ASK = on ? id : "";
   const sec = document.querySelector('[data-rv="' + CSS.escape(id) + '"]'), btn = sec && sec.querySelector(".rv-go, .rv-ask");
   if(btn) btn.outerHTML = rvGoBtn(j);
@@ -9243,15 +9273,19 @@ function rvExport(id, pair){
   const j = rvJob(id);
   if(!j || rvBusy(j) || ONLINE || !isAdmin()) return;
   RV_ASK = "";
+  const mate = pair ? rvMate(j) : "";
   const rows = j.draft.map((r, i) => { const o = {}; rvF(j).forEach(f => { o[f[0]] = f[0] === "birth" ? rvBirth(j, i) : rvVal(j, i, f[0]); }); return o; });
-  cardsPut(new Blob([JSON.stringify({ v: 1, rows, pair: !!pair })], { type: "application/json" }), CARDS_PREFIX + " [" + cardsId() + "] تصدير [" + id + "].json");
+  cardsPut(new Blob([JSON.stringify({ v: 1, rows, pair: !!pair, mate })], { type: "application/json" }), CARDS_PREFIX + " [" + cardsId() + "] تصدير [" + id + "].json");
   RV.sent[id] = Date.now(); rvKeep();
   const sec = document.querySelector('[data-rv="' + CSS.escape(id) + '"]'), btn = sec && sec.querySelector(".rv-go, .rv-ask");
   if(btn) btn.outerHTML = rvGoBtn(j);
   [3000, 7000, 12000, 20000].forEach(ms => setTimeout(cardsSync, ms));
   /* «أيوه — في نفس الإكسيل» reads the other kind's fixed Word file at once (8 December 2026: «لما اجى اقرا بطايق واخلص وقوله اه فى عربيات مش
      بيقراها لوحدة»): the export goes first, then the other file is handed to the reader as «اقرا الورد الثابت» would — its export finds this one's file */
-  if(pair) setTimeout(() => cardsFixed(j.kind === "veh" ? "ind" : "veh"), 1500);
+  if(pair && !mate) setTimeout(async () => {
+    const veh = j.kind === "veh", next = await cardsFixed(veh ? "ind" : "veh");
+    if(next){ RV.two = { at: Date.now(), ind: veh ? next : id, veh: veh ? id : next }; rvKeep(); }
+  }, 1500);
 }
 // what is kept for a file no longer waiting to be reviewed is let go
 function rvForget(){
@@ -12400,6 +12434,7 @@ document.addEventListener("click", e => {
     if(a === "pick") return pick();
     if(a === "cards-pick") return $("cards-pick").click();
     if(a === "cards-fixed") return cardsFixed();
+    if(a === "cards-both") return cardsBoth();
     if(a === "cards-clear") return cardsClear();
     if(a === "cards-cancel" || a === "iss-cancel") return cardsCancel(act.dataset.id);
     if(a === "desk-cancel") return deskCancel(act.dataset.id);

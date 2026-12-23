@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-CQq7qAGizP0g50hyAkcQSLofdSqnxNXgbUQ36NylgWY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-jimie4bBZB3JLYCN2okB+Kyv1xP/YT429dLV8Vusu+A='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4218,7 +4218,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "6a8044f0af0b";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "2df76a0fe8da";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -11793,14 +11793,14 @@ function renderFile(){
    picture is shown only for the very card it is of. */
 const CSHOT = { idx: null, at: 0, url: new Map(), ask: null };
 const csDay = u => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(u || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : ""; };
-const cardShot = (c, big) => !c || c.kind === "emp" || !c.code ? "" : '<button type="button" class="cshot' + (big ? " big" : "") + '" aria-label="' + t("csCol") + '" data-cs="' + esc(c.kind + ":" + c.ref) + '" data-csc="' + esc(c.code) + '" data-csd="' + csDay(c.until) + '"></button>';
+const cardShot = (c, big) => !c || c.kind === "emp" || !c.code ? "" : '<button type="button" class="cshot' + (big ? " big" : "") + '" aria-label="' + t("csCol") + '" data-cs="' + esc(c.kind + ":" + c.ref) + '" data-csc="' + esc(c.code) + '" data-csd="' + csDay(c.until) + '"' + (Date.now() - (c.at < 1e11 ? c.at * 1000 : c.at) < 864e5 ? " data-csn" : "") + '></button>';
 const ISS_PIC = { tk: "csCol", cls: "cs-col", h: r => cardShot(r.card), x: () => "" };
 const withPic = (cols, at) => can("x-cardpic") ? cols.slice(0, at).concat([ISS_PIC], cols.slice(at)) : cols;      // right after the name
 function csPut(el, src){
   el.dataset.csok = "1";
   if(!src) return el.classList.add("none");
   const im = new Image(); im.alt = ""; im.decoding = "async";
-  im.onload = () => { el.replaceChildren(im); el.classList.add("ready"); }; im.onerror = () => el.classList.add("none");
+  im.onload = () => { el.replaceChildren(im); el.classList.remove("none"); el.classList.add("ready"); }; im.onerror = () => el.classList.add("none");
   im.src = src;
 }
 async function csFill(){
@@ -11809,7 +11809,7 @@ async function csFill(){
   if(!els.length) return;
   els.forEach(el => { el.dataset.csok = "0"; });
   if(DISK){
-    if(!CSHOT.idx || Date.now() - CSHOT.at > 60000){
+    if(!CSHOT.idx || Date.now() - CSHOT.at > 15000){
       if(!CSHOT.ask) CSHOT.ask = beside(CARDS_DIR + "card-shots.json").then(x => { try{ CSHOT.idx = JSON.parse(x || "{}"); }catch(e){ CSHOT.idx = CSHOT.idx || {}; } CSHOT.at = Date.now(); CSHOT.ask = null; });
       await CSHOT.ask;
     }
@@ -11817,7 +11817,7 @@ async function csFill(){
   }
   const l = link(), t1 = el => !el.classList.contains("big"), key = el => el.dataset.cs + ":" + el.dataset.csd + (t1(el) ? ":t" : ""), now = Date.now(), need = [];
   if(!l) return;
-  els.forEach(el => { const x = CSHOT.url.get(key(el)); if(!el.dataset.csd) csPut(el, ""); else if(x && now - x.at < 50 * 60000) csPut(el, x.u); else need.push(el); });
+  els.forEach(el => { const x = CSHOT.url.get(key(el)); if(!el.dataset.csd) csPut(el, ""); else if(x && now - x.at < (x.u ? 50 * 60000 : 15000)) csPut(el, x.u); else need.push(el); });
   // the rows' small ones come inside the answer, sixteen at a time and three asks at once; a whole one (the person's file) by a link
   const parts = [], few = need.filter(t1), whole = need.filter(el => !t1(el));
   for(let i = 0; i < few.length; i += 16) parts.push(few.slice(i, i + 16));
@@ -11827,7 +11827,7 @@ async function csFill(){
     try{
       const got = await csSign(part.map(el => csAsk(el, t1(el))), t1(part[0]) ? "small" : "sign");
       part.forEach((el, n) => { const u = got && got.ok ? got.urls[n] : ""; if(got && got.ok) CSHOT.url.set(key(el), { at: now, u }); csPut(el, u); });
-    }catch(e){ part.forEach(el => csPut(el, "")); }
+    }catch(e){ part.forEach(el => { el.dataset.csn = ""; csPut(el, ""); }); }          // the line dropped: asked for again
   } };
   await Promise.all([lane(), lane(), lane()]);
 }
@@ -11838,6 +11838,14 @@ async function csSign(asks, how = "sign"){
   return r.json();
 }
 let csBusy = 0;
+// a card of the last day whose picture was still being cut out when its row was drawn: asked for again until it is there
+setInterval(() => {
+  if(document.hidden) return;
+  const els = document.querySelectorAll(".cshot.none[data-csn]");
+  if(!els.length) return;
+  els.forEach(el => { delete el.dataset.csok; });
+  csFill();
+}, 20000);
 new MutationObserver(() => { if(!csBusy && document.querySelector("[data-cs]:not([data-csok])")) csBusy = requestAnimationFrame(() => { csBusy = 0; csFill(); }); }).observe($("out"), { childList: true, subtree: true });
 
 /* «تنظيف الشيت» on «فحص الداتا» — the admin's, on this PC: what can be put right with no doubt (spaces too many, Arabic digits, one word

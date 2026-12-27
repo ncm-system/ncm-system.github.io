@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-ez8Uo3aRgHtffqD1Guv1J5rHcWMpUyG//GQNw9CvoJI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-Z62vOhkCs1ti558duwfvS4hqu9ntUiUwQHfjssuMJ10='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4219,7 +4219,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "a0070c580e6a";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "621e93512bc2";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -10881,7 +10881,10 @@ function issStateOf(keys){
   return best;
 }
 function issHolds(open){
-  const held = c => !!c && !!c.given && !c.pulled && !c.dead, own = issCards(open), tk = issTmpRef(open);
+  const held = c => !!c && !!c.given && !c.pulled && !c.dead, all = issCards(open), tk = issTmpRef(open);
+  // his printed card lost, taken back or destroyed: his row by code (the handing over of 18 October) is that same card, not another one he holds
+  const gone = all.some(c => c.kind === "ind" && (c.pulled || c.dead || (ISS.lost || []).some(l => l.kind === "ind" && l.ref === c.ref)));
+  const own = gone ? all.filter(c => c.kind !== "emp") : all;
   // the old card a new one replaced is still his until the new one is handed over (13 November 2026)
   const old = issKeys(open).some(k => issOldOf(k[0] + ":" + k[1]).some(held) && k[0] !== "tind" && k[0] !== "tveh");
   return { reg: old || own.some(c => c.kind !== "tind" && c.kind !== "tveh" && held(c)),
@@ -11409,8 +11412,17 @@ function cardsxWho(q){
   const raw = normalize(q || "").trim();
   if(!raw) return null;
   const d = raw.replace(/\s+/g, "");
-  if(/^\d{1,6}$/.test(d) && M.emp && M.emp.byCode.get(d)) return { kind: "emp", key: d };
+  /* AN EMPLOYEE: BY THE CARD «الكروت» SHOWS HIM BY (27 December 2026) — his printed card (his national id), or a temporary one, and his code
+     only when he has neither: put down by the code with a card printed, the loss went on a row that is not shown (issBuildRest) */
+  const cardOf = (nid, code) => {
+    const has = (kind, key) => { const x = key && ISS.h && ISS.of === M && ISS.h[kind].get(key); return !!x && ISS.byRef.has(kind + ":" + x); };
+    return has("ind", nid) ? { kind: "ind", key: nid } : has("tind", nid) ? { kind: "tind", key: nid } : has("emp", code) ? { kind: "emp", key: code } : null;
+  };
+  const e = /^\d{1,6}$/.test(d) && M.emp && M.emp.byCode.get(d);
+  if(e) return cardOf(e.foreign ? "" : e.nid, e.emp_code) || { kind: "emp", key: e.emp_code };
   if(/^\d{14}$/.test(d)){
+    const mine = M.emp && (M.emp.byNid.get(d) || [])[0], card = cardOf(d, mine && mine.emp_code);
+    if(card) return card;
     if((M.ind && M.ind.byNid.get(d)) || (M.emp && (M.emp.byNid.get(d) || []).length)) return { kind: "ind", key: d };
     if(M.tind && M.tind.byNid && M.tind.byNid.get(d)) return { kind: "tind", key: d };
     return null;

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-Z62vOhkCs1ti558duwfvS4hqu9ntUiUwQHfjssuMJ10='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-aki1eYnzZpmIlzINJoohjm6K8MliHnZR6Cfk0eMO5CQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4219,7 +4219,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "621e93512bc2";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "9c8058df5369";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -10872,8 +10872,10 @@ const issOldOf = k => (ISS.oldBy && ISS.oldBy.get(k)) || [];
 function issStateOf(keys){
   const rank = { lost: 3, pulled: 2, dead: 1 };
   let best = "";
+  const printed = keys.some(k => k.indexOf("ind:") === 0 && (ISS.byRef.get(k) || {}).given);        // his printed card speaks for him, not his row by code
   keys.forEach(k => {
     let st = "";
+    if(printed && k.indexOf("emp:") === 0) return;
     if((ISS.lost || []).some(l => l.kind + ":" + l.ref === k)) st = "lost";
     else { const c = ISS.byRef.get(k); if(c && c.dead) st = "dead"; else if(c && c.pulled) st = c.how === "lost" ? "lost" : "pulled"; }
     if((rank[st] || 0) > (rank[best] || 0)) best = st;
@@ -11034,7 +11036,8 @@ function issRowFor(c){
     // a lost card is not «مسحوب» (13 November 2026: «ولمفقود ميظهرش فى مسحوب»): it is «مفقود», wherever it is shown
     // — the card that was lost, not a new one printed for him since (it waits to be handed over, and handing it over takes him off «مفقود»)
     const lostAs = (ISS.lost || []).find(l => l.kind === c.kind && l.ref === c.ref);
-    r.lost = !r.dead && !c.old && (c.how === "lost" || (lostAs && !(+c.at > +lostAs.at))) ? (+(lostAs || {}).at || r.pulled || 1) : 0;
+    // nor a new one still here while it was his old one that was lost (27 December 2026)
+    r.lost = !r.dead && !c.old && !(!c.given && issOldOf(c.kind + ":" + c.ref).some(o => o.given)) && (c.how === "lost" || (lostAs && !(+c.at > +lostAs.at))) ? (+(lostAs || {}).at || r.pulled || 1) : 0;
     if(r.lost) r.pulled = 0;
     // an employee put down by his code: «الكارت ساري حتى» is his permit's own date, «تاريخ التصريح» in the employees' sheet (asked for the same day)
     if(r.seg === "emp" && !r.until){ const e = r.emps[0]; r.until = e.pdate ? fmt(e.pdate) : (e.permit_date || ""); }
@@ -11322,8 +11325,13 @@ function cardsxRows(){
     if(r.pulled) out.push(Object.assign(r, { cx: "pulled", why: r.quit ? "quit" : "pull" }));
   });
   (ISS.lost || []).forEach(l => {
-    const cur = ISS.byRef.get(l.kind + ":" + l.ref) || {};
-    const r = issRowFor(Object.assign({}, cur, { kind: l.kind, ref: l.ref, code: l.code || cur.code || "", until: cur.until || "", given: null, pulled: null, dead: null, old: true }));
+    const now = ISS.byRef.get(l.kind + ":" + l.ref) || {}, was = !now.given && issOldOf(l.kind + ":" + l.ref).filter(o => o.given).pop();
+    const cur = was ? Object.assign({}, now, { code: was.code, until: was.until }) : now;
+    if(l.kind === "emp"){                                                  // put down by his code, and his printed card handed over since: over
+      const code = ISS.back.emp.get(l.ref), e = code && M.emp && M.emp.byCode.get(code), x = e && !e.foreign && ISS.h.ind.get(e.nid), c = x && ISS.byRef.get("ind:" + x);
+      if(c && +c.given > +l.at) return;
+    }
+    const r = issRowFor(Object.assign({}, cur, { kind: l.kind, ref: l.ref, code: (was ? was.code : l.code) || cur.code || "", until: cur.until || "", given: null, pulled: null, dead: null, old: true }));
     if(!r) return;
     r.lostCard = l; r.cx = "lost"; r.why = "lost"; r.lostAt = +l.at || 0;
     out.push(r);
@@ -11415,8 +11423,10 @@ function cardsxWho(q){
   /* AN EMPLOYEE: BY THE CARD «الكروت» SHOWS HIM BY (27 December 2026) — his printed card (his national id), or a temporary one, and his code
      only when he has neither: put down by the code with a card printed, the loss went on a row that is not shown (issBuildRest) */
   const cardOf = (nid, code) => {
-    const has = (kind, key) => { const x = key && ISS.h && ISS.of === M && ISS.h[kind].get(key); return !!x && ISS.byRef.has(kind + ":" + x); };
-    return has("ind", nid) ? { kind: "ind", key: nid } : has("tind", nid) ? { kind: "tind", key: nid } : has("emp", code) ? { kind: "emp", key: code } : null;
+    const mine = [["ind", nid], ["tind", nid], ["emp", code]].map(([kind, key]) => { const x = key && ISS.h && ISS.of === M && ISS.h[kind].get(key), c = x && ISS.byRef.get(kind + ":" + x); return c ? { kind, key, c } : null; }).filter(Boolean);
+    // the one in his hand is the one he lost — not a new one printed for him that is still here, waiting to be handed over
+    const up = c => !!c.given && !c.pulled && !c.dead, it = mine.find(m => up(m.c) || issOldOf(m.kind + ":" + m.c.ref).some(up)) || mine[0];
+    return it ? { kind: it.kind, key: it.key } : null;
   };
   const e = /^\d{1,6}$/.test(d) && M.emp && M.emp.byCode.get(d);
   if(e) return cardOf(e.foreign ? "" : e.nid, e.emp_code) || { kind: "emp", key: e.emp_code };
@@ -11442,6 +11452,10 @@ async function cardsxLostAdd(){
   try{
     const ref = await issHash(who.kind, who.key);
     const why = $("cx-lostwhy") ? $("cx-lostwhy").value.trim() : "";
+    // his old card, a new one waiting here for him: it is the old one that is lost, so he holds it no longer (nor does the app say he does)
+    const key = who.kind + ":" + ref, cur = ISS.byRef.get(key);
+    if(cur && !cur.given && !(ISS.lost || []).some(l => l.kind + ":" + l.ref === key))
+      for(const o of issOldOf(key).filter(o => o.given && !o.pulled && !o.dead)) await dbCall("system_card_old", { p_id: +o.id, p_do: "dead" });
     const r = await dbCall("system_card_lost", { p_name: link().u || "", p_kind: who.kind, p_ref: ref, p_do: "add", p_note: why });
     msg.innerHTML = pill(r && r.already ? "warn" : "ok", t(r && r.already ? "cxLostAlready" : "cxLostDone"));
     if(!(r && r.already)){ box.value = ""; if($("cx-lostwhy")) $("cx-lostwhy").value = ""; }
@@ -11451,7 +11465,12 @@ async function cardsxLostAdd(){
 async function cardsxLostDel(key){
   if(!isAdmin() || !link() || !confirm(t("cxLostDelSure"))) return;
   const i = key.indexOf(":");
-  try{ await dbCall("system_card_lost", { p_name: link().u || "", p_kind: key.slice(0, i), p_ref: key.slice(i + 1), p_do: "del" }); }
+  const l = (ISS.lost || []).find(l => l.kind + ":" + l.ref === key);
+  try{
+    await dbCall("system_card_lost", { p_name: link().u || "", p_kind: key.slice(0, i), p_ref: key.slice(i + 1), p_do: "del" });
+    // the old card put out of his hand with it (cardsxLostAdd) is his again
+    if(l) for(const o of issOldOf(key).filter(o => o.given && o.how === "hand" && Math.abs(+o.dead - +l.at) < 60000)) await dbCall("system_card_old", { p_id: +o.id, p_do: "undead" });
+  }
   catch(e){ toast(t("noConn"), true); }
   await issuedSync();
 }

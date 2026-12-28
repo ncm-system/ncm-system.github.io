@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-N6hL1MTR4qJY6bo00ujWianaWlKp7xfetgCcEGXEM8M='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-nd0bp4u5mzDm1vaE4dJzR8Ky90UUSLH5uhp887Scwis='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -387,10 +387,10 @@ html.dark .side-user:has(#user-role:not(:empty)) .su-card{background:linear-grad
   box-shadow:0 24px 60px rgba(21,101,192,.16),0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(21,101,192,.08);animation:gIn .9s cubic-bezier(.2,.8,.2,1) both;}
 html.dark #gate .gate-card{background:linear-gradient(155deg,rgba(26,39,53,.5),rgba(21,32,44,.22));border-color:rgba(120,170,240,.22);}
 /* clear glass (22 October 2026: «خلى صندوق الدخول زجاجى شفاف عشان يبان الكلام الى تحته»): what is in it is glass too, just enough to read */
-#gate .upick-btn,#gate .pinboxes i{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
-#gate .upick-btn:hover,#gate .pinboxes i.on{background:rgba(255,255,255,.72);}
-html.dark #gate .upick-btn,html.dark #gate .pinboxes i{background:rgba(26,39,53,.55);}
-html.dark #gate .upick-btn:hover,html.dark #gate .pinboxes i.on{background:rgba(26,39,53,.78);}
+#gate .pinboxes i{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+#gate .pinboxes i.on{background:rgba(255,255,255,.72);}
+html.dark #gate .pinboxes i{background:rgba(26,39,53,.55);}
+html.dark #gate .pinboxes i.on{background:rgba(26,39,53,.78);}
 #gate .gate-card > .edge{inset:-2px;border-radius:28px;}
 html.mo-rest .gmo,html.mo-rest .gmo *,html.mo-rest .gmo *::before,html.mo-rest .gmo *::after,html.mo-rest .su-card::before,html.mo-rest .su-shine::after,
 html.mo-rest .su-card > .edge > i,html.mo-rest .su-out > .edge > i,html.mo-rest .multi-box > .edge > i{animation-play-state:paused !important;}
@@ -604,62 +604,18 @@ html.dark .rv-card figcaption{background:rgba(21,32,44,.88);color:var(--blue-dee
 .gate-card .cbrand .tagline{font-size:12.5px;margin-top:12px;}
 .gate-card .cbrand .hr{width:58px;margin:14px auto 12px;}
 .gate-card .cbrand .appname{font-size:25px;}
-.gate-card .upick-btn{min-height:68px;border-radius:18px;}
-.gate-card .uav{width:46px;height:46px;font-size:18px;}
-.gate-card .uname{font-size:19px;}
-.gate-card .uname.ph{font-size:17.5px;}
-.gate-card .uopt .uav{width:40px;height:40px;font-size:16px;}
-.gate-card .uopt .uname{font-size:18px;}
-.gate-card .uopt{padding:9px 36px;}
 .gate-card .credit{padding-top:14px;}
 @media (max-width:520px){
   .gate-card{padding:32px 20px 24px;border-radius:22px;}
   .gate-card .cbrand .ncm{font-size:42px;}
 }
-/* The user box: the chosen user on its face, the others in a small list that
-   opens over the PIN boxes — so opening it moves nothing. Always LTR: the
-   names are Latin, and the box must look the same in both languages. */
-.upick{position:relative;}
-.upick-btn{
-  position:relative;width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:11px;padding:8px 38px;direction:ltr;cursor:pointer;
-  border:1.5px solid var(--line-2);border-radius:16px;background:var(--panel-2);font:inherit;
-  transition:border-color .16s,background .16s,box-shadow .16s;
-}
-.upick-btn:hover{border-color:var(--blue);background:var(--panel);}
-.upick.open .upick-btn,.upick-btn:focus-visible{border-color:var(--blue);background:var(--panel);box-shadow:0 0 0 3px rgba(21,101,192,.13);outline:none;}
+/* a user's initials in a circle (ADMIN) */
 .uav{
   flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.05em;color:#fff;
   background:linear-gradient(135deg,var(--blue-soft),var(--blue-deep));box-shadow:0 2px 6px rgba(14,76,147,.25);
 }
 .uav.g{background:linear-gradient(135deg,#5cba59,#3b8d39);box-shadow:0 2px 6px rgba(59,141,57,.25);}
-.uav[hidden]{display:none;}
-.uname{
-  min-width:0;font-family:var(--cond);font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--text);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-/* nobody chosen yet: the box says what it is for. Arabic must not be letter-spaced — it breaks the joins. */
-.uname.ph{font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:0;color:var(--blue);}
-/* the arrow and the tick sit on the edge, out of the flow, so the name is centred on the box and not on what is left of it */
-.uchev{position:absolute;right:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--blue);transition:transform .18s;}
-.upick.open .uchev{transform:rotate(180deg);}
-.upick-list{
-  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;display:flex;flex-direction:column;gap:2px;padding:6px;
-  border:1px solid var(--line-2);border-radius:16px;background:var(--panel);box-shadow:0 14px 32px rgba(14,76,147,.20);
-  animation:upick-in .14s ease-out;
-}
-.upick-list[hidden]{display:none;}
-@keyframes upick-in{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
-.uopt{
-  position:relative;display:flex;align-items:center;justify-content:center;gap:11px;padding:7px 34px;border:0;border-radius:12px;background:none;
-  direction:ltr;cursor:pointer;font:inherit;
-}
-.uopt .uav{width:34px;height:34px;font-size:14px;}
-.uopt .uname{font-size:16px;}
-.uopt:hover,.uopt:focus-visible{background:var(--tint);outline:none;}
-.uopt.on .uname{color:var(--blue);}
-.ucheck{position:absolute;right:10px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--blue);visibility:hidden;}
-.uopt.on .ucheck{visibility:visible;}
 #pin{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;}
 /* One box per digit. Forced LTR: a number is written left to right in both
    languages, so the first digit typed has to land in the leftmost box. */
@@ -710,7 +666,7 @@ html.dark .rv-card figcaption{background:rgba(21,32,44,.88);color:var(--blue-dee
 .gate-err.busy{color:var(--muted);}
 /* opened from a bare link: no box of users, no PIN boxes — one line saying where it opens from */
 .gate-note{margin:10px 0 4px;font-size:16.5px;font-weight:800;line-height:1.9;color:var(--muted);}
-.upick[hidden],.pinboxes[hidden]{display:none;}
+.pinboxes[hidden]{display:none;}
 /* ---------- the admin's pages, the «تجديد» button, the box that connects this PC's own copy ---------- */
 .nav button[hidden]{display:none;}
 .urole:empty{display:none;}
@@ -1319,9 +1275,6 @@ html.dark #admv .chip.on{background:rgba(96,165,250,.14);border-color:rgba(96,16
 @media (max-width:1100px){ .adm-top{grid-template-columns:1fr;} }
 /* «بحث خاص»: what is asked by (a place, a letter, a company), and one line to type it in */
 .spc-seg{align-self:center;}
-/* «المساعد»: what it understood, as chips under the box — and what it could make nothing of, struck out */
-.ask-said{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:4px;}
-.ask-x{text-decoration:line-through;opacity:.75;}
 /* the boxes over a list that are pressed to show their own rows alone */
 .sumbtn{font-family:inherit;cursor:pointer;transition:box-shadow .15s,opacity .15s,transform .12s;}
 .sumbtn:hover{box-shadow:0 3px 10px rgba(14,76,147,.18);}
@@ -3031,7 +2984,6 @@ em.nb{font-style:normal;}
 <input type="file" id="ase-pick" accept=".xlsx" hidden>
 <input type="file" id="ase-up" accept=".xlsx" hidden>
 <input type="file" id="idph-pick" accept=".docx,.docm" multiple hidden>
-<input type="file" id="tidph-pick" accept=".docx,.docm" multiple hidden>
 
 <!-- ============================================================
      CORE — no DOM in here. Reads an .xlsx with nothing but the
@@ -4151,7 +4103,7 @@ return { EXPIRY_WINDOW, normalize, digitsOnly, foldArabic, toLatinDigits, fmt, t
 <script>
 (() => {
 "use strict";
-const { normalize, digitsOnly, foldArabic, fmt, EXPIRY_WINDOW } = NCM;
+const { normalize, digitsOnly, foldArabic, fmt } = NCM;
 
 /* ============================================================
    WHERE THE DATA LIVES
@@ -4226,7 +4178,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "bf719f65edfe";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "c3cf8d45d5fd";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -4477,9 +4429,9 @@ const I18N = {
     noNewSave:"الشيتات زي ما هي — مفيش حفظ جديد من آخر تحميل", needXlsx:"الملفات لازم تكون إكسيل \u200E.xlsx",
     errNotOurs:(n, tabs) => "«" + n + "» مش شيت التصاريح ولا شيت الموظفين — التابات اللي فيه: " + tabs,
     errNotXlsx:n => "«" + n + "» مش ملف إكسيل xlsx سليم",
-    lostMini:"— مش في مكانه", lostPill:"الملف مش في مكانه", fileLabel:"الملف",
+    lostPill:"الملف مش في مكانه", fileLabel:"الملف",
     navRnw:"كشف التجديد", rnwWindow:n => "خلال " + n + " يوم", daysLeft:"المتبقي (يوم)", navSnd:"تصدير بيانات", sndPermits:"تصاريح", allEmployees:"كل الموظفين", colIndOk:"أفراد ساري", colIndBan:"أفراد منع", colVehOk:"مركبات ساري", colVehBan:"مركبات منع", colTotal:"الإجمالي", colSerial:"م",
-    pinAria:"الرقم السري", userAria:"المستخدم", chooseUser:"اختر اسم المستخدم", back:"رجوع", checking:"جارٍ التحقق", signOut:"خروج",
+    pinAria:"الرقم السري", back:"رجوع", checking:"جارٍ التحقق", signOut:"خروج",
     wrongLeft:n => "رمز غير صحيح — باقي " + (n === 1 ? "محاولة واحدة" : "محاولتين") + " والجهاز يتقفل", blockedNote:"الجهاز ده مقفول",
     roleAdmin:"أدمن", roleViewer:"مشاهد", connectT:"الرقم السري", connectBtn:"اتصال", connectBad:"الرقم غلط", cancel:"إلغاء",
     navToday:"تجديد اليوم", renew:"تجديد", renewOn:"في تجديد اليوم ✓", renewAdded:"اتضاف لتجديد اليوم ✓", renewUndone:"اتشال من تجديد اليوم",
@@ -4508,7 +4460,7 @@ const I18N = {
     adAdded:n => "«" + n + "» اتضاف ✓", adDeleted:"اتحذف ✓", adFail:"العملية ما تمتش", adNameUsed:"الاسم ده موجود", adPinBad:n => "الباسورد لازم " + n + " أرقام", adNameBad:"اكتب الاسم",
     adSealing:"جارٍ الحفظ", canExport:"تصدير وطباعة", canRenew:"زرار التجديد", canAseup:"رفع شيت ASE", canReport:"التقرير", canCard:"طباعة ملف الشخص", canEdit:"تعديل التصريح",
     navBrief:"ملخص اليوم", navFore:"توقع التجديدات", bfSoon:"تصريحه هينتهي خلال أسبوع", bfIds:"بطاقته منتهية أو قربت", bfCards:"كروت لسه ماتسلمتش", bfWait:"في انتظار الرد", bfWho:"الاسم / السيارة", bfLeft:"فاضل", bfSince:"من", bfDays:n => n === 0 ? "النهارده" : n + " يوم", flTitle:"الملف الكامل", flBtn:"الملف الكامل", flCard:"الكارت", flPermit:"تصريح", flUntil:"ساري حتى", flTemp:"تصريح مؤقت", flPrinted:"كارت اتطبع", csCol:"صورة الكارت", canFile:"الملف الكامل", canCardPic:"صورة الكارت", canGiveAll:"تسليم الكل", clTitle:"تنظيف الشيت", clShow:"عرض", clHide:"إخفاء", clRun:"نفّذ المختار", clGoing:"بيتنفّذ", clFail:"ماتمّش", clSheet:"الشيت", clCol:"العمود", clWhat:"التعديل", clCells:"الخانات", clSp:"شيل المسافات الزيادة", clDig:"الأرقام العربي تبقى إنجليزي", clSure:n => "هيتعدّل " + n + " خانة في الشيت. نكمل؟", dkClean:"تنظيف الشيت", dkF_cl_per:v => "اتعدّل " + v[0] + " خانة في الورك شيت", dkF_cl_emp:v => "اتعدّل " + v[0] + " خانة في شيت الموظفين", dkF_cl_left:v => v[0] + " خانة اتغيّرت من ساعتها واتسابت",
-    navEdits:"تعديلات", navIssued:"الكروت", navCardsx:"الكروت المسحوبة", cxPulled:"مسحوب", cxWaitNew:"معاه لحد تسليم الجديد", cxDead:"اتعدم", cxWhy:"السبب", cxWhyPull:"اتسحب", cxWhyNew:c => "اتبدّل بكارت جديد" + (c ? " (" + c + ")" : ""), cxWhyTmp:"اتبدّل بالكارت العادي", cxWithNew:"مع تسليم الجديد", cxNone:"مفيش كروت مسحوبة ولا معدومة", isSwap:"مستني تسليم الجديد", isOldHeld:"القديم لسه معاه", cxWhyQuit:"استقال", cxEmpCode:"كود الموظف", cxLostWhy:"السبب", hasPulled:"كارت مسحوب", hasDead:"كارت اتعدم", hasLost:"كارت مفقود", hasTPulled:"كارت مؤقت مسحوب", hasTDead:"كارت مؤقت اتعدم", hasTLost:"كارت مؤقت مفقود", cxLost:"كروت مفقودة", cxLostIn:"الكود أو الرقم القومي أو رقم اللوحة", cxLostAdd:"تسجيل مفقود", cxLostNo:"مش لاقيه في السيستم", cxLostAlready:"متسجل مفقود قبل كده", cxLostDone:"اتسجل مفقود", cxWhyLost:"ضاع", cxLostDel:"إلغاء", cxLostDelSure:"إلغاء تسجيل الكارت ده مفقود؟", cxOldSure:"إعدام الكارت القديم ده؟ صاحبه لسه ماستلمش الجديد.", isGive:"تم تسليم التصريح", isPull:"سحب التصريح", isPulled:"مسحوب", isDead:"اتعدم", isKill:"إعدام", isReady:"انتهى", isPullSure:"سحب التصريح ده؟ هيفضل عندك لحد ما ينتهي.", isKillSure:"إعدام الكارت ده؟", isKillEarly:"الكارت لسه مانتهاش. إعدامه برضو؟", hasCard:"حاصل على كارت", isUnpull:"إلغاء السحب", isUnpullSure:"إلغاء سحب التصريح؟ هيرجع «تم التسليم».", isGiven:"تم التسليم", isNot:"لسه ماتسلمش", isAll:"كل الكروت", isCode:"كود الكارت", isUntil:"الكارت ساري حتى", isState:"التسليم", isLost:"مش لاقيين صاحبها", isLostNote:"كروت في الملف رقمها القومي أو لوحتها مش في شيتاتنا", isSure:n => "تم تسليم التصريح لـ " + n + "؟", isGiveAll:"تسليم الكل", isAllMany:"جاب أكتر من واحد", isAllQuit:n => "مستقيل هيتساب: " + n, isAllBan:n => "تصريحه منع أو كارته منتهي هيتساب: " + n, isAllTmp:n => "مؤقت هيتساب (العادي معاه): " + n, isUndo:"إلغاء التسليم؟", isDone:n => "اتسجل التسليم لـ " + n, isNone:"مفيش كروت", isBusy:"جارٍ التحميل…", isNo:"مش مسموح", isMiss:"مش موجود", isOut:"مش في الشيت", isTind:"مؤقت أفراد", isTveh:"مؤقت مركبات", hasTmpCard:"حاصل على كارت مؤقت", colCard:"الكارت", cardReg:"كارت عادي", cardTmp:"كارت مؤقت", cardNone:"مالوش كارت", cardWait:"كارت لسه ماتسلمش", cardTWait:"كارت مؤقت لسه ماتسلمش", canCardCol:"الكارت في البحث", canNotes2:"ملاحظات2", notes2:"ملاحظات2", isPart:"القسم", isWho:"الاسم / رقم السيارة", isWhat:"الوظيفة / النوع", isId:"الرقم القومي / تابعه", isCompany:"الشركة", isEnd:"نهاية التصريح", isPCode:"كود التصريح", idphInd:"صور البطاقة", idphVeh:"صور الرخصة", idphIndEnd:"البطاقة منتهية", idphVehEnd:"الرخصة منتهية", canPhoto:"صور البطايق والرخص", canNet:"سرعة النت", canMotion:"الشكل والموشن", canRecent:"آخر بحث", recentHead:"آخر بحث:", canPermit:"إجراءات التصريح", netOn:"متصل", netOff:"مش متصل", netSlow:"النت بطيء", isUp:"رفع كروت", isUpSent:"الملف اتبعت للقارئ", isBWait:"مستني القارئ", isBRead:"بيتقري", isBDone:(n, g, k) => "خلص: " + n + " كارت" + (g ? " · اتسلم " + g : "") + (k ? " · اتساب " + k : ""), isBFail:"ماتقراش", dkPermits:"كروت التصاريح", isS3:"الكروت بتتقري وبتتسجل", isDropHere:"افلت PDF الكروت هنا", isOne:"فردي", isMany:"متعدد", canGive:"تم تسليم التصريح", edBtn:"تعديل التصريح", edDate:"يوم/شهر/سنة", edSave:"حفظ", edCancel:"إلغاء", edBadDate:"اكتب التاريخ يوم/شهر/سنة أو اختار كلمة",
+    navEdits:"تعديلات", navIssued:"الكروت", navCardsx:"الكروت المسحوبة", cxPulled:"مسحوب", cxWaitNew:"معاه لحد تسليم الجديد", cxDead:"اتعدم", cxWhy:"السبب", cxWhyPull:"اتسحب", cxWhyNew:c => "اتبدّل بكارت جديد" + (c ? " (" + c + ")" : ""), cxWhyTmp:"اتبدّل بالكارت العادي", cxWithNew:"مع تسليم الجديد", cxNone:"مفيش كروت مسحوبة ولا معدومة", isSwap:"مستني تسليم الجديد", isOldHeld:"القديم لسه معاه", cxWhyQuit:"استقال", cxEmpCode:"كود الموظف", cxLostWhy:"السبب", hasPulled:"كارت مسحوب", hasDead:"كارت اتعدم", hasLost:"كارت مفقود", hasTPulled:"كارت مؤقت مسحوب", hasTDead:"كارت مؤقت اتعدم", hasTLost:"كارت مؤقت مفقود", cxLost:"كروت مفقودة", cxLostIn:"الكود أو الرقم القومي أو رقم اللوحة", cxLostAdd:"تسجيل مفقود", cxLostNo:"مش لاقيه في السيستم", cxLostAlready:"متسجل مفقود قبل كده", cxLostDone:"اتسجل مفقود", cxLostDel:"إلغاء", cxLostDelSure:"إلغاء تسجيل الكارت ده مفقود؟", cxOldSure:"إعدام الكارت القديم ده؟ صاحبه لسه ماستلمش الجديد.", isGive:"تم تسليم التصريح", isPull:"سحب التصريح", isPulled:"مسحوب", isDead:"اتعدم", isKill:"إعدام", isReady:"انتهى", isPullSure:"سحب التصريح ده؟ هيفضل عندك لحد ما ينتهي.", isKillSure:"إعدام الكارت ده؟", isKillEarly:"الكارت لسه مانتهاش. إعدامه برضو؟", hasCard:"حاصل على كارت", isUnpull:"إلغاء السحب", isUnpullSure:"إلغاء سحب التصريح؟ هيرجع «تم التسليم».", isGiven:"تم التسليم", isNot:"لسه ماتسلمش", isAll:"كل الكروت", isCode:"كود الكارت", isUntil:"الكارت ساري حتى", isState:"التسليم", isLost:"مش لاقيين صاحبها", isLostNote:"كروت في الملف رقمها القومي أو لوحتها مش في شيتاتنا", isSure:n => "تم تسليم التصريح لـ " + n + "؟", isGiveAll:"تسليم الكل", isAllMany:"جاب أكتر من واحد", isAllQuit:n => "مستقيل هيتساب: " + n, isAllBan:n => "تصريحه منع أو كارته منتهي هيتساب: " + n, isAllTmp:n => "مؤقت هيتساب (العادي معاه): " + n, isUndo:"إلغاء التسليم؟", isDone:n => "اتسجل التسليم لـ " + n, isNone:"مفيش كروت", isBusy:"جارٍ التحميل…", isNo:"مش مسموح", isMiss:"مش موجود", isOut:"مش في الشيت", isTind:"مؤقت أفراد", isTveh:"مؤقت مركبات", hasTmpCard:"حاصل على كارت مؤقت", colCard:"الكارت", cardReg:"كارت عادي", cardTmp:"كارت مؤقت", cardNone:"مالوش كارت", cardWait:"كارت لسه ماتسلمش", cardTWait:"كارت مؤقت لسه ماتسلمش", canCardCol:"الكارت في البحث", canNotes2:"ملاحظات2", notes2:"ملاحظات2", isPart:"القسم", isWho:"الاسم / رقم السيارة", isWhat:"الوظيفة / النوع", isId:"الرقم القومي / تابعه", isCompany:"الشركة", isEnd:"نهاية التصريح", isPCode:"كود التصريح", idphInd:"صور البطاقة", idphVeh:"صور الرخصة", idphIndEnd:"البطاقة منتهية", idphVehEnd:"الرخصة منتهية", canPhoto:"صور البطايق والرخص", canNet:"سرعة النت", canMotion:"الشكل والموشن", canRecent:"آخر بحث", recentHead:"آخر بحث:", canPermit:"إجراءات التصريح", netOn:"متصل", netOff:"مش متصل", netSlow:"النت بطيء", isUp:"رفع كروت", isUpSent:"الملف اتبعت للقارئ", isBWait:"مستني القارئ", isBRead:"بيتقري", isBDone:(n, g, k) => "خلص: " + n + " كارت" + (g ? " · اتسلم " + g : "") + (k ? " · اتساب " + k : ""), isBFail:"ماتقراش", dkPermits:"كروت التصاريح", isS3:"الكروت بتتقري وبتتسجل", isDropHere:"افلت PDF الكروت هنا", isOne:"فردي", isMany:"متعدد", canGive:"تم تسليم التصريح", edBtn:"تعديل التصريح", edDate:"يوم/شهر/سنة", edSave:"حفظ", edCancel:"إلغاء", edBadDate:"اكتب التاريخ يوم/شهر/سنة أو اختار كلمة",
     edSaving:"جارٍ الحفظ", edSaved:"التعديل اتسجّل واترفع على الدرايف ✓", edSavedWait:"التعديل اتسجّل — لسه ما اترفعش على الدرايف", edNo:"مش مسموح", edFail:"التعديل ما اتسجّلش",
     edPill:"التصريح ده اتعدّل من السيستم — لسه ما اترفقش في الورك شيت", edApply:"إرفاق التعديلات", edNone:"مفيش تعديلات", edWho:"الاسم / رقم السيارة", edChange:"التعديل",
     edBy:"اللي عدّل", edDrive:"الدرايف", edSheet:"الورك شيت", edDriveDone:"اترفع", edDriveFail:"ما اترفعش", edDriveWait:"مستني", edApplied:"اترفق", edPending:"مستني الإرفاق",
@@ -4516,7 +4468,6 @@ const I18N = {
     edApplyFail:"الإرفاق ما تمّش", edEmpty:"فاضي", dkEdits:"إرفاق التعديلات", dkF_ed_done:v => "اترفق " + v[0] + " تعديل في الورك شيت", dkF_ed_bad:v => v[0] + " تعديل ما اترفقش — راجعه",
     dkF_ed_none:"مفيش تعديلات مستنية", dkEEdWait:"فيه تعديلات لسه ما اترفقتش — أرفقها الأول من صفحة «تعديلات»", dkEEdList:"قايمة التعديلات ما اتقرتش",
     appInstall:"تثبيت التطبيق على الموبايل",
-    navAsk:"المساعد", askGo:"اسأل", csvAsk:"المساعد", askNeedsAse:"محتاج نسخة ASE",
     navSpc:"بحث خاص", spPlace:"محافظة / مدينة", spLetter:"رقم الخطاب", spCompany:"الشركة",
     spHintPlace:"المحافظة أو المدينة اللي في العنوان", spHintLetter:"رقم الخطاب — أو الأرقام اللي بعد آخر /", spHintCompany:"اسم الشركة",
     spNone:"مفيش حد", spMore:n => "و " + n + " كمان — كلهم في ملف الإكسيل", spOld:"من طلب سابق", csvSpecial:"بحث-خاص",
@@ -4526,7 +4477,7 @@ const I18N = {
     asId:"الرقم القومي", asName:"الاسم", asStatus:"الحالة", asOrg:"الشركة", asPos:"الوظيفة", asArea:"منطقة الدخول", asCit:"الجنسية",
     asLDate:"تاريخ الخطاب", asLNo:"رقم الخطاب", asConfirm:"التأكيد", asOwner:"رقم خطاب المالك", asNote:"ملاحظة",
     dkTitle:"التحديث", dkSources:"مصادر البيانات", dkEmp:"قاعدة بيانات الموظفين والصور", dkSheet:"work sheet على الدرايف", dkAse:"ASE Data", dkLetters:"خطابات الموظفين من ASE", dkDrive:"نسخة من شيت الدرايف", dkDriveRun:"تنزيل", dkD3:"التنزيل", dkF_dr_done:v => "اتنزلت: " + v[0] + " صف أفراد · " + v[1] + " صف مركبات", dkF_dr_file:v => "FOR WORK\\نسخ من الدرايف — " + v[0], dkEDrive:"الشيت ما اتنزلش من الدرايف", dkEDriveBad:"اللي نزل من الدرايف مش الشيت (التابين مش فيه)", dkL3:"ASE ← شيت الموظفين", dkL4:"قاعدة البيانات", dkF_lt_done:v => "اتحدّث خطاب " + v[0] + " موظف (" + v[1] + " خانة)", dkF_lt_same:"خطابات الموظفين مطابقة لـ ASE", dkF_lt_missing:v => v[0] + " موظف مش موجود في ASE", dkEEmpChanged:"شيت الموظفين اتحفظ أثناء التحديث — ماتغيّرش", dkEAseCols:"أعمدة ASE Data اتغيّرت", dkEEmpCols:"أعمدة شيت الموظفين اتغيّرت",
-    dkRun:"تحديث", dkAsePick:"رفع ملف ASE", dkLast:"آخر تحديث", aaNew:"اترفع ملف ASE جديد على السيستم", aaRows:n => n + " صف", aaGet:"تنزيل الملف الأصلي", aaNoFile:"الملف الأصلي مش محفوظ — اترفع قبل ما حفظه يبدأ", aaGetFail:"الملف ماتنزلش", dkIdph:"صور البطايق والرخص", dkTidph:"صور البطايق والرخص المؤقتة", dkIdphPick:"رفع ورد الصور", dkP3:"الصور بتتقري وبتتربط بالناس", dkIdphBusy:"فيه ورد صور بيتضاف دلوقتي", dkBehind:n => "+" + n + " مستني", needDocx:"اختار ملف ورد (.docx)", dkENotWord:"الملف مش ورد صور (مفيش فيه جدول صور)", dkF_ip_tied:v => "اتربط " + v[0] + " من " + v[1] + " صف بأصحابهم", dkF_ip_left:v => v[0] + " صف ماتربطش بحد في الشيت" + (v[1] ? " — صفوف الورد رقم: " + v[1] + " (الرقم القومي أو اللوحة ماتقراش من الصورة، أو صاحبها مش في الشيت في يوم الإرسال)" : ""), dkF_ip_upfail:v => v[0] + " صورة ما اترفعتش على الأونلاين (النت) — هتترفع لوحدها مع الرفع الجاي", dkF_ip_up:v => "اترفع " + v[0] + " صورة أونلاين", dkF_ip_held_day:v => v[0] + " صورة رخصة ما اترفعتش — تاريخها مش من أيام إرسال العربية في الشيت (Mail Day)، فممكن تكون رخصة عربية تانية", dkF_ip_held_logo:v => v[0] + " صورة ما اترفعتش — مش رخصة ولا بطاقة (لوجو)", dkF_ip_known:"الملف ده كان متضاف قبل كده", dkDropHere:"افلت ملف ASE هنا", dkAseBusy:"فيه ملف ASE بيتحدّث دلوقتي",
+    dkRun:"تحديث", dkAsePick:"رفع ملف ASE", dkLast:"آخر تحديث", aaNew:"اترفع ملف ASE جديد على السيستم", aaRows:n => n + " صف", aaGet:"تنزيل الملف الأصلي", aaNoFile:"الملف الأصلي مش محفوظ — اترفع قبل ما حفظه يبدأ", aaGetFail:"الملف ماتنزلش", dkIdph:"صور البطايق والرخص", dkIdphPick:"رفع ورد الصور", dkP3:"الصور بتتقري وبتتربط بالناس", dkBehind:n => "+" + n + " مستني", needDocx:"اختار ملف ورد (.docx)", dkENotWord:"الملف مش ورد صور (مفيش فيه جدول صور)", dkF_ip_tied:v => "اتربط " + v[0] + " من " + v[1] + " صف بأصحابهم", dkF_ip_left:v => v[0] + " صف ماتربطش بحد في الشيت" + (v[1] ? " — صفوف الورد رقم: " + v[1] + " (الرقم القومي أو اللوحة ماتقراش من الصورة، أو صاحبها مش في الشيت في يوم الإرسال)" : ""), dkF_ip_upfail:v => v[0] + " صورة ما اترفعتش على الأونلاين (النت) — هتترفع لوحدها مع الرفع الجاي", dkF_ip_up:v => "اترفع " + v[0] + " صورة أونلاين", dkF_ip_held_day:v => v[0] + " صورة رخصة ما اترفعتش — تاريخها مش من أيام إرسال العربية في الشيت (Mail Day)، فممكن تكون رخصة عربية تانية", dkF_ip_held_logo:v => v[0] + " صورة ما اترفعتش — مش رخصة ولا بطاقة (لوجو)", dkF_ip_known:"الملف ده كان متضاف قبل كده", dkDropHere:"افلت ملف ASE هنا", dkAseBusy:"فيه ملف ASE بيتحدّث دلوقتي",
     dkQueued:"مستني القارئ", dkRunning:"شغّال", dkDone:"تم", dkDoneWarn:"تم — فيه ملاحظات", dkDoneBad:"تم — فيه مشكلة", dkFailed:"ماتمّش", dkBusy:"القارئ مشغول", dkLost:"الطلب ما وصلش فولدر التصدير",
     dkA1:"اتبعت", dkA2:"استلام", dkA3:"إكسيل", dkA4:"فحص", dkA5:"تبديل", dkA6:"نسخة البحث", dkAseSys:"ASE من السيستم", dkFromSys:"نسخة ASE SEARCH",
     dkESame:"work sheet فيه نفس نسخة ASE SEARCH بالفعل", dkENoCopy:"مفيش شيت ASE مرفوع على ASE SEARCH", dkECopyBusy:"فيه ملف بيترفع على ASE SEARCH دلوقتي", dkECopyFail:"نسخة ASE SEARCH ما اتقرتش", dkCopyOk:"نسخة ASE SEARCH اتحدّثت بنفس الملف", dkCopyNo:"نسخة ASE SEARCH ما اتحدّثتش — ارفع الملف من صفحة ASE SEARCH", dkE3:"الداتا", dkE4:"مراجعة الصور", dkE5:"رفع الصور", dkS3:"الرفع", dkS4:"الفحص",
@@ -4567,10 +4518,10 @@ const I18N = {
     lgEveryone:"كل المستخدمين", lgRefresh:"تحديث", lgNone:"مفيش نشاط متسجّل", lgMore:"الأقدم", lgUntil:"لحد",
     idleOut:"اتقفل لعدم الاستخدام", iconOnly:"السيستم بيفتح من الأيقونة بتاعته بس",
     sessionEnded:"الدخول اتلغى — ادخل تاني", srcSheet:"شيت جوجل", srcDb:"قاعدة البيانات", srcBucket:"من قاعدة البيانات",
-    connected:"متصل", noConn:"تعذر الاتصال", noConnMini:"— تعذر الاتصال", retry:"إعادة المحاولة", lastRead:"آخر قراية", fallbackPill:"قراية بديلة", fallbackMini:"— قراية ناقصة · المنع ممكن ميظهرش",
-    miniPer:"التصاريح", miniEmp:"الموظفين", notYet:"— لسه", pickFiles:"اختيار الملفات",
+    connected:"متصل", noConn:"تعذر الاتصال", retry:"إعادة المحاولة", lastRead:"آخر قراية",
+    pickFiles:"اختيار الملفات",
     openList:"فتح القائمة ←",
-    tActive:"الموظفون الموجودون", dhTitle:"نظرة عامة — كل التصاريح", dhOk:"سارية", dhSoon:"قرب الانتهاء", dhGone:"منتهية", dhBan:"ممنوع", dhOf:(p, n) => "من " + n, tResigned:"الاستقالات", tExpiring:"تصاريح قرب الانتهاء", tExpired:"تصاريح منتهية",
+    tActive:"الموظفون الموجودون", dhTitle:"نظرة عامة — كل التصاريح", dhOk:"سارية", dhSoon:"قرب الانتهاء", dhGone:"منتهية", dhBan:"ممنوع", dhOf:(p, n) => "من " + n, tResigned:"الاستقالات",
     tBanned:"الممنوعون", tForeign:"الأجانب", people:"أشخاص", vehicles:"مركبات",
     cOk:"ساري", cSoon:"قرب الانتهاء", cExpired:"منتهي", cBan:"منع", cRenew:"تجديد", cTemp:"مؤقت",
     cPending:"في انتظار الرد", cUndet:"غير محدد", permitUndet:"غير محدد موقفه حتى الآن",
@@ -4628,9 +4579,9 @@ const I18N = {
     noNewSave:"Sheets unchanged — nothing saved since the last load", needXlsx:"Files must be Excel .xlsx",
     errNotOurs:(n, tabs) => "“" + n + "” is neither the permits sheet nor the employees sheet — its tabs: " + tabs,
     errNotXlsx:n => "“" + n + "” is not a valid Excel .xlsx file",
-    lostMini:"— not found", lostPill:"File not where it should be", fileLabel:"File",
+    lostPill:"File not where it should be", fileLabel:"File",
     navRnw:"Renewals", rnwWindow:n => "Within " + n + " days", daysLeft:"Days left", navSnd:"Data export", sndPermits:"Permits", allEmployees:"All employees", colIndOk:"People valid", colIndBan:"People banned", colVehOk:"Vehicles valid", colVehBan:"Vehicles banned", colTotal:"Total", colSerial:"#",
-    pinAria:"PIN", userAria:"User", chooseUser:"Select user name", back:"Back", checking:"Checking", signOut:"Sign out",
+    pinAria:"PIN", back:"Back", checking:"Checking", signOut:"Sign out",
     wrongLeft:n => "Incorrect PIN — " + n + (n === 1 ? " try" : " tries") + " left before this device is locked", blockedNote:"This device is locked",
     roleAdmin:"Admin", roleViewer:"Viewer", connectT:"PIN", connectBtn:"Connect", connectBad:"Wrong PIN", cancel:"Cancel",
     navToday:"Today's renewals", renew:"Renew", renewOn:"In today's renewals ✓", renewAdded:"Added to today's renewals ✓", renewUndone:"Taken off today's renewals",
@@ -4659,7 +4610,7 @@ const I18N = {
     adAdded:n => "“" + n + "” added ✓", adDeleted:"Deleted ✓", adFail:"It did not go through", adNameUsed:"That name is taken", adPinBad:n => "The password is " + n + " digits", adNameBad:"Type the name",
     adSealing:"Saving", canExport:"Export and print", canRenew:"The Renew button", canAseup:"Upload an ASE sheet", canReport:"The report", canCard:"Print a person's file", canEdit:"Change a permit",
     navBrief:"Today", navFore:"Renewals ahead", bfSoon:"Permit ends within a week", bfIds:"ID card expired or near", bfCards:"Cards not handed over", bfWait:"Awaiting reply", bfWho:"Name / vehicle", bfLeft:"Left", bfSince:"Since", bfDays:n => n === 0 ? "today" : n + " days", flTitle:"Full file", flBtn:"Full file", flCard:"Card", flPermit:"Permit", flUntil:"valid until", flTemp:"Temporary permit", flPrinted:"Card printed", csCol:"Card picture", canFile:"Full file", canCardPic:"Card picture", canGiveAll:"Hand over all", clTitle:"Clean the sheet", clShow:"Show", clHide:"Hide", clRun:"Apply", clGoing:"Under way", clFail:"Not done", clSheet:"Sheet", clCol:"Column", clWhat:"Change", clCells:"Cells", clSp:"Extra spaces out", clDig:"Arabic digits to English", clSure:n => n + " cells will be changed in the sheet. Go on?", dkClean:"Cleaning the sheet", dkF_cl_per:v => v[0] + " cells changed in the work sheet", dkF_cl_emp:v => v[0] + " cells changed in the employees' sheet", dkF_cl_left:v => v[0] + " cells had changed since and were left",
-    navEdits:"Edits", navIssued:"Cards", navCardsx:"Cards taken back", cxPulled:"Taken back", cxWaitNew:"Held until the new one is handed", cxDead:"Destroyed", cxWhy:"Why", cxWhyPull:"Taken back", cxWhyNew:c => "Replaced by a new card" + (c ? " (" + c + ")" : ""), cxWhyTmp:"Replaced by his own card", cxWithNew:"with the new one handed", cxNone:"No cards taken back or destroyed", isSwap:"Waiting for the new one", isOldHeld:"Old one still held", cxWhyQuit:"Resigned", cxEmpCode:"Employee code", cxLostWhy:"Why", hasPulled:"Card taken back", hasDead:"Card destroyed", hasLost:"Card lost", hasTPulled:"Temporary card taken back", hasTDead:"Temporary card destroyed", hasTLost:"Temporary card lost", cxLost:"Lost cards", cxLostIn:"Employee code, national ID or plate", cxLostAdd:"Record as lost", cxLostNo:"Not found in the system", cxLostAlready:"Already recorded as lost", cxLostDone:"Recorded as lost", cxWhyLost:"Lost", cxLostDel:"Undo", cxLostDelSure:"Undo recording this card as lost?", cxOldSure:"Destroy this old card? Its holder has not been handed the new one yet.", isGive:"Permit handed over", isPull:"Take the permit back", isPulled:"Taken back", isDead:"Destroyed", isKill:"Destroy", isReady:"Expired", isPullSure:"Take this permit back? It stays with you until it runs out.", isKillSure:"Destroy this card?", isKillEarly:"The card has not run out yet. Destroy it anyway?", hasCard:"Has a card", isUnpull:"Undo", isUnpullSure:"Undo taking the permit back? It goes back to «handed over».", isGiven:"Handed over", isNot:"Not handed over yet", isAll:"All cards", isCode:"Card code", isUntil:"Card valid until", isState:"Handed over", isLost:"Owner not found", isLostNote:"Cards in the file whose id or plate is not in our sheets", isSure:n => "Mark " + n + " as handed over?", isGiveAll:"Hand over all", isAllMany:"More than one found", isAllQuit:n => "Resigned, left out: " + n, isAllBan:n => "Banned, or his card ran out — left out: " + n, isAllTmp:n => "Temporary left out (his own card is here): " + n, isUndo:"Undo the handing over?", isDone:n => "Handed over: " + n, isNone:"No cards", isBusy:"Loading…", isNo:"Not allowed", isMiss:"Not found", isOut:"Not in the sheets", isTind:"Temporary people", isTveh:"Temporary vehicles", hasTmpCard:"Has a temporary card", colCard:"Card", cardReg:"Regular card", cardTmp:"Temporary card", cardNone:"No card", cardWait:"Card not handed over yet", cardTWait:"Temporary card not handed over yet", canCardCol:"Card in search", canNotes2:"Notes 2", notes2:"Notes 2", isPart:"Part", isWho:"Name / plate", isWhat:"Job / type", isId:"National ID / belongs to", isCompany:"Company", isEnd:"Permit ends", isPCode:"Permit code", idphInd:"ID card photos", idphVeh:"Licence photos", idphIndEnd:"ID card expired", idphVehEnd:"Licence expired", canPhoto:"ID and licence photos", canNet:"Internet speed", canMotion:"Look and motion", canRecent:"Last searches", recentHead:"Last searches:", canPermit:"Permit actions", netOn:"Online", netOff:"Offline", netSlow:"Slow connection", isUp:"Upload cards", isUpSent:"Sent to the reader", isBWait:"Waiting for the reader", isBRead:"Being read", isBDone:(n, g, k) => "Done: " + n + " cards" + (g ? " · handed " + g : "") + (k ? " · left out " + k : ""), isBFail:"Could not be read", dkPermits:"Permit cards", isS3:"Reading and recording the cards", isDropHere:"Drop the PDF of cards here", isOne:"One", isMany:"Many", canGive:"Permit handed over", edBtn:"Change the permit", edDate:"day/month/year", edSave:"Save", edCancel:"Cancel", edBadDate:"Type the date as day/month/year, or pick a word",
+    navEdits:"Edits", navIssued:"Cards", navCardsx:"Cards taken back", cxPulled:"Taken back", cxWaitNew:"Held until the new one is handed", cxDead:"Destroyed", cxWhy:"Why", cxWhyPull:"Taken back", cxWhyNew:c => "Replaced by a new card" + (c ? " (" + c + ")" : ""), cxWhyTmp:"Replaced by his own card", cxWithNew:"with the new one handed", cxNone:"No cards taken back or destroyed", isSwap:"Waiting for the new one", isOldHeld:"Old one still held", cxWhyQuit:"Resigned", cxEmpCode:"Employee code", cxLostWhy:"Why", hasPulled:"Card taken back", hasDead:"Card destroyed", hasLost:"Card lost", hasTPulled:"Temporary card taken back", hasTDead:"Temporary card destroyed", hasTLost:"Temporary card lost", cxLost:"Lost cards", cxLostIn:"Employee code, national ID or plate", cxLostAdd:"Record as lost", cxLostNo:"Not found in the system", cxLostAlready:"Already recorded as lost", cxLostDone:"Recorded as lost", cxLostDel:"Undo", cxLostDelSure:"Undo recording this card as lost?", cxOldSure:"Destroy this old card? Its holder has not been handed the new one yet.", isGive:"Permit handed over", isPull:"Take the permit back", isPulled:"Taken back", isDead:"Destroyed", isKill:"Destroy", isReady:"Expired", isPullSure:"Take this permit back? It stays with you until it runs out.", isKillSure:"Destroy this card?", isKillEarly:"The card has not run out yet. Destroy it anyway?", hasCard:"Has a card", isUnpull:"Undo", isUnpullSure:"Undo taking the permit back? It goes back to «handed over».", isGiven:"Handed over", isNot:"Not handed over yet", isAll:"All cards", isCode:"Card code", isUntil:"Card valid until", isState:"Handed over", isLost:"Owner not found", isLostNote:"Cards in the file whose id or plate is not in our sheets", isSure:n => "Mark " + n + " as handed over?", isGiveAll:"Hand over all", isAllMany:"More than one found", isAllQuit:n => "Resigned, left out: " + n, isAllBan:n => "Banned, or his card ran out — left out: " + n, isAllTmp:n => "Temporary left out (his own card is here): " + n, isUndo:"Undo the handing over?", isDone:n => "Handed over: " + n, isNone:"No cards", isBusy:"Loading…", isNo:"Not allowed", isMiss:"Not found", isOut:"Not in the sheets", isTind:"Temporary people", isTveh:"Temporary vehicles", hasTmpCard:"Has a temporary card", colCard:"Card", cardReg:"Regular card", cardTmp:"Temporary card", cardNone:"No card", cardWait:"Card not handed over yet", cardTWait:"Temporary card not handed over yet", canCardCol:"Card in search", canNotes2:"Notes 2", notes2:"Notes 2", isPart:"Part", isWho:"Name / plate", isWhat:"Job / type", isId:"National ID / belongs to", isCompany:"Company", isEnd:"Permit ends", isPCode:"Permit code", idphInd:"ID card photos", idphVeh:"Licence photos", idphIndEnd:"ID card expired", idphVehEnd:"Licence expired", canPhoto:"ID and licence photos", canNet:"Internet speed", canMotion:"Look and motion", canRecent:"Last searches", recentHead:"Last searches:", canPermit:"Permit actions", netOn:"Online", netOff:"Offline", netSlow:"Slow connection", isUp:"Upload cards", isUpSent:"Sent to the reader", isBWait:"Waiting for the reader", isBRead:"Being read", isBDone:(n, g, k) => "Done: " + n + " cards" + (g ? " · handed " + g : "") + (k ? " · left out " + k : ""), isBFail:"Could not be read", dkPermits:"Permit cards", isS3:"Reading and recording the cards", isDropHere:"Drop the PDF of cards here", isOne:"One", isMany:"Many", canGive:"Permit handed over", edBtn:"Change the permit", edDate:"day/month/year", edSave:"Save", edCancel:"Cancel", edBadDate:"Type the date as day/month/year, or pick a word",
     edSaving:"Saving", edSaved:"The change is recorded and on the Drive sheet ✓", edSavedWait:"The change is recorded — not on the Drive sheet yet", edNo:"Not allowed", edFail:"The change was not recorded",
     edPill:"This permit was changed from the system — not in the work sheet yet", edApply:"Apply the edits", edNone:"No edits", edWho:"Name / plate", edChange:"The change",
     edBy:"Changed by", edDrive:"Drive", edSheet:"Work sheet", edDriveDone:"Sent", edDriveFail:"Not sent", edDriveWait:"Waiting", edApplied:"Applied", edPending:"Waiting to be applied",
@@ -4667,7 +4618,6 @@ const I18N = {
     edApplyFail:"The edits were not applied", edEmpty:"empty", dkEdits:"Applying the edits", dkF_ed_done:v => v[0] + " edits written into the work sheet", dkF_ed_bad:v => v[0] + " edits were not written — look at them",
     dkF_ed_none:"No edits waiting", dkEEdWait:"There are edits not applied yet — apply them first, from «Edits»", dkEEdList:"The list of edits could not be read",
     appInstall:"Install the app on this phone",
-    navAsk:"Assistant", askGo:"Ask", csvAsk:"Assistant", askNeedsAse:"Needs the ASE copy",
     navSpc:"Special search", spPlace:"Governorate / city", spLetter:"Letter number", spCompany:"Company",
     spHintPlace:"The governorate or city in the address", spHintLetter:"The letter number — or the digits after its last /", spHintCompany:"The company's name",
     spNone:"Nobody", spMore:n => "and " + n + " more — all of them are in the Excel file", spOld:"From an earlier request", csvSpecial:"Special-search",
@@ -4677,7 +4627,7 @@ const I18N = {
     asId:"National ID", asName:"Name", asStatus:"Status", asOrg:"Organization", asPos:"Position", asArea:"Access area", asCit:"Citizenship",
     asLDate:"Letter date", asLNo:"Letter number", asConfirm:"Confirm", asOwner:"Owner letter number", asNote:"Note",
     dkTitle:"Updates", dkSources:"Data sources", dkEmp:"Employees database and photos", dkSheet:"Work sheet on the Drive", dkAse:"ASE Data", dkLetters:"Employees' letters from ASE", dkDrive:"A copy of the Drive sheet", dkDriveRun:"Download", dkD3:"Download", dkF_dr_done:v => "Downloaded: " + v[0] + " individuals · " + v[1] + " vehicles", dkF_dr_file:v => "FOR WORK\\نسخ من الدرايف — " + v[0], dkEDrive:"The sheet could not be downloaded from Drive", dkEDriveBad:"What came from Drive is not the sheet (its two tabs are not in it)", dkL3:"ASE → employees sheet", dkL4:"Database", dkF_lt_done:v => v[0] + " employees' letters updated (" + v[1] + " cells)", dkF_lt_same:"The employees' letters match ASE", dkF_lt_missing:v => v[0] + " employees not in ASE", dkEEmpChanged:"The employees sheet was saved meanwhile — left as it was", dkEAseCols:"The ASE Data columns changed", dkEEmpCols:"The employees sheet columns changed",
-    dkRun:"Update", dkAsePick:"Upload ASE file", dkLast:"Last update", aaNew:"A new ASE export was uploaded on the system", aaRows:n => n + " rows", aaGet:"Download the original file", aaNoFile:"The original file was not kept — it was uploaded before keeping began", aaGetFail:"The file did not come down", dkIdph:"ID card and licence photos", dkTidph:"Temporary ID card and licence photos", dkIdphPick:"Upload a Word file of photos", dkP3:"Reading the photos and tying them to people", dkIdphBusy:"A Word file of photos is being added right now", dkBehind:n => "+" + n + " waiting", needDocx:"Pick a Word file (.docx)", dkENotWord:"Not a Word file of photos (no table of photos in it)", dkF_ip_tied:v => v[0] + " of " + v[1] + " rows tied to their owners", dkF_ip_left:v => v[0] + " rows tied to nobody in the sheet" + (v[1] ? " — rows of the Word file: " + v[1] + " (the id or plate could not be read off the photo, or its owner is not in the sheet on that day)" : ""), dkF_ip_upfail:v => v[0] + " photos did not go up online (the network) — they go with the next upload", dkF_ip_up:v => v[0] + " photos put online", dkF_ip_held_day:v => v[0] + " licence photos held back — their day is not one the vehicle was sent on (Mail Day), so they may be another vehicle's", dkF_ip_held_logo:v => v[0] + " photos held back — not a licence or a card (a logo)", dkF_ip_known:"This file had been added before", dkDropHere:"Drop the ASE file here", dkAseBusy:"An ASE file is being applied right now",
+    dkRun:"Update", dkAsePick:"Upload ASE file", dkLast:"Last update", aaNew:"A new ASE export was uploaded on the system", aaRows:n => n + " rows", aaGet:"Download the original file", aaNoFile:"The original file was not kept — it was uploaded before keeping began", aaGetFail:"The file did not come down", dkIdph:"ID card and licence photos", dkIdphPick:"Upload a Word file of photos", dkP3:"Reading the photos and tying them to people", dkBehind:n => "+" + n + " waiting", needDocx:"Pick a Word file (.docx)", dkENotWord:"Not a Word file of photos (no table of photos in it)", dkF_ip_tied:v => v[0] + " of " + v[1] + " rows tied to their owners", dkF_ip_left:v => v[0] + " rows tied to nobody in the sheet" + (v[1] ? " — rows of the Word file: " + v[1] + " (the id or plate could not be read off the photo, or its owner is not in the sheet on that day)" : ""), dkF_ip_upfail:v => v[0] + " photos did not go up online (the network) — they go with the next upload", dkF_ip_up:v => v[0] + " photos put online", dkF_ip_held_day:v => v[0] + " licence photos held back — their day is not one the vehicle was sent on (Mail Day), so they may be another vehicle's", dkF_ip_held_logo:v => v[0] + " photos held back — not a licence or a card (a logo)", dkF_ip_known:"This file had been added before", dkDropHere:"Drop the ASE file here", dkAseBusy:"An ASE file is being applied right now",
     dkQueued:"Waiting for the reader", dkRunning:"Running", dkDone:"Done", dkDoneWarn:"Done — with notes", dkDoneBad:"Done — with a problem", dkFailed:"Not done", dkBusy:"Reader busy", dkLost:"The request did not reach the export folder",
     dkA1:"Sent", dkA2:"Received", dkA3:"Excel", dkA4:"Checking", dkA5:"Replacing", dkA6:"Search copy", dkAseSys:"ASE from the system", dkFromSys:"The ASE SEARCH copy",
     dkESame:"The work sheet already holds the ASE SEARCH copy", dkENoCopy:"No ASE sheet has been uploaded on ASE SEARCH", dkECopyBusy:"A file is being uploaded on ASE SEARCH right now", dkECopyFail:"The ASE SEARCH copy could not be read", dkCopyOk:"The ASE SEARCH copy was updated with the same file", dkCopyNo:"The ASE SEARCH copy was not updated — upload the file on the ASE SEARCH page", dkE3:"Data", dkE4:"Checking photos", dkE5:"Uploading photos", dkS3:"Upload", dkS4:"Check",
@@ -4718,10 +4668,10 @@ const I18N = {
     lgEveryone:"All users", lgRefresh:"Refresh", lgNone:"No activity recorded", lgMore:"Older", lgUntil:"until",
     idleOut:"Locked after inactivity", iconOnly:"This system opens from its own icon only",
     sessionEnded:"Signed out — sign in again", srcSheet:"Google Sheet", srcDb:"Database", srcBucket:"From the database",
-    connected:"Connected", noConn:"Cannot connect", noConnMini:"— no connection", retry:"Try again", lastRead:"Last read", fallbackPill:"Fallback read", fallbackMini:"— partial read · bans may be missing",
-    miniPer:"Permits", miniEmp:"Employees", notYet:"— not yet", pickFiles:"Choose files",
+    connected:"Connected", noConn:"Cannot connect", retry:"Try again", lastRead:"Last read",
+    pickFiles:"Choose files",
     openList:"Open list ←",
-    tActive:"Active employees", dhTitle:"At a glance — every permit", dhOk:"Valid", dhSoon:"Ending soon", dhGone:"Ended", dhBan:"Barred", dhOf:(p, n) => "of " + n, tResigned:"Resignations", tExpiring:"Expiring permits", tExpired:"Expired permits",
+    tActive:"Active employees", dhTitle:"At a glance — every permit", dhOk:"Valid", dhSoon:"Ending soon", dhGone:"Ended", dhBan:"Barred", dhOf:(p, n) => "of " + n, tResigned:"Resignations",
     tBanned:"Banned", tForeign:"Foreign staff", people:"People", vehicles:"Vehicles",
     cOk:"Valid", cSoon:"Expiring soon", cExpired:"Expired", cBan:"Banned", cRenew:"Renewal", cTemp:"Temporary",
     cPending:"Awaiting response", cUndet:"Undetermined", permitUndet:"Status not yet determined",
@@ -5166,11 +5116,7 @@ function parseCSV(text){
   if(cell !== "" || row.length){ row.push(cell); rows.push(row); }
   return rows;
 }
-/* The permits, exactly the way the app fetches them: the sheet's CSV export,
-   tab by tab. The export wants a tab's gid, and every upload replaces the tabs
-   and so changes the gids — they are looked up by NAME on each read. Only if
-   that fails is gviz used: it blanks text cells in a column that is mostly
-   dates, so a read that came that way is marked as a fallback. */
+/* The permits, tab by tab and by the tab's name, exactly the way the app reads them. */
 async function cloudPermits(key, at){
   /* THE SHEET THROUGH app-gate (12 November 2026, «اقوى امان ممكن»): with the signed-in user's own token — the sheet's address is in no page
      and in no seal any more, so it can be moved where nobody has seen it. A tab that is not there (the temporary ones) answers null. */
@@ -5185,7 +5131,6 @@ async function cloudPermits(key, at){
     if(!isRows(o.csv)){ if(need) throw new Error("the sheet answered with no rows"); return ""; }
     return o.csv;
   };
-  const fallback = false;
   const texts = await Promise.all([gate(CLOUD.tabs.ind, true), gate(CLOUD.tabs.veh, true)]);
   // the temporary permits: only when Drive has their tabs — a sheet without them is no fault, and no reason to stop the rest
   const temps = await Promise.all([gate(CLOUD.tabs.tind, false).catch(() => ""), gate(CLOUD.tabs.tveh, false).catch(() => "")]);
@@ -5194,7 +5139,7 @@ async function cloudPermits(key, at){
     return { header: (rows[0] || []).slice(0, maxCol),
              rows: rows.slice(1).map((c, i) => ({ n: i + 2, c: c.slice(0, maxCol) })).filter(r => r.c.some(v => v !== "")) };
   };
-  return { kind: "per", cloud: true, fallback, fileName: "Google Sheet", lastModified: Date.now(), loadedAt: Date.now(),
+  return { kind: "per", cloud: true, fileName: "Google Sheet", lastModified: Date.now(), loadedAt: Date.now(),
            size: texts[0].length + texts[1].length, sheets: Object.assign({ ind: shape(texts[0], 16), veh: shape(texts[1], 8) },
              temps[0] ? { tind: shape(temps[0], 16) } : {}, temps[1] ? { tveh: shape(temps[1], 8) } : {}) };
 }
@@ -5240,8 +5185,6 @@ async function cloudSync(first){
     try{
       const payload = await job[1](key, at);
       if(gen !== cloudGen) return;           // signed out while this was on its way: none of it is kept
-      // a read that could only be had the poor way — it blanks the text cells of the permit column, the bans among them — never replaces a complete one
-      if(payload.fallback && DATA[kind] && !DATA[kind].fallback) throw new Error("only the fallback read answered; the complete read on screen is kept");
       if(net[kind] !== true){ net[kind] = true; moved = true; }
       const f = fingerprint(JSON.stringify(payload.sheets));
       if(f !== sig[kind]){ sig[kind] = f; DATA[kind] = payload; fresh.push(kind); }
@@ -6283,7 +6226,7 @@ function tmpList(kind){
   // no letter number and nothing of ASE: a temporary permit has none («التصاريح المؤقته لا بتاخد رقم خطاب ولا اى بيانات من ase»); nor
   // the notes and MAIL TYPE, which Khaled took out of the two sheets the same day
   const NO_ASE = ["letter", "company", "ldate", "anote", "note", "mail"];
-  const L = LISTS[kind], view = "t" + kind, cols = L.cols.filter(c => NO_ASE.indexOf(c.k) < 0), uniq = a => [...new Set(a.filter(Boolean))].sort();
+  const L = LISTS[kind], view = "t" + kind, cols = L.cols.filter(c => NO_ASE.indexOf(c.k) < 0);
   cols.splice(cols.findIndex(c => c.k === "permit") + 1, 0, { k: "dur", tk: "colDur", cls: "nowrap",
     h: r => { const d = tmpDays(r); return d === null ? dimDash : tmpOver(r) ? pill("warn", t("durDays", d)) : esc(t("durDays", d)); },
     sv: r => { const d = tmpDays(r); return d === null ? Infinity : d; }, x: r => { const d = tmpDays(r); return d === null ? "" : d; }, tone: r => tmpOver(r) ? "warn" : "" });
@@ -7187,7 +7130,7 @@ function histHTML(){
   return mine.map(o => {
     const x = o[0], terms = x.t.split("\n");
     return '<button type="button" class="hist-row" data-hist="' + o[1] + '">' +
-      (x.m === "ase" || x.m === "ask" ? "" : x.m === "spc" ? pill("white", t(SPC_WORD[x.by] || SPC_WORD.place)) : pill(x.m === "veh" ? "link" : "white", t(x.m === "veh" ? "segVehicles" : "segPeople"))) +
+      (x.m === "ase" ? "" : x.m === "spc" ? pill("white", t(SPC_WORD[x.by] || SPC_WORD.place)) : pill(x.m === "veh" ? "link" : "white", t(x.m === "veh" ? "segVehicles" : "segPeople"))) +
       '<span class="hist-t">' + esc(terms.slice(0, 2).join(" · ")) + (terms.length > 2 ? " <b>+" + (terms.length - 2) + "</b>" : "") + "</span>" +
       '<span class="hist-at num">' + esc(stamp(x.at)) + "</span></button>";
   }).join("") + '<button type="button" class="hist-clear" data-act="hist-clear">' + t("histClear") + "</button>";
@@ -7771,7 +7714,7 @@ function renderSources(){
   if(!DISK){
     const cloudCard = (p, kind, title, where, lines) =>
       '<section class="panel"><div class="panel-h"><h3 class="panel-t">' + title + "</h3>" +
-        (net[kind] === false ? pill("bad", t("noConn")) : p && p.fallback ? pill("warn", t("fallbackPill")) : p ? pill("ok", t("connected")) : pill("mute", t("notYetPill"))) + "</div>" +
+        (net[kind] === false ? pill("bad", t("noConn")) : p ? pill("ok", t("connected")) : pill("mute", t("notYetPill"))) + "</div>" +
       '<div class="panel-b"><dl class="rows">' + rowHTML(t("place"), where) + (p
         ? '<div class="row"><dt>' + t("lastRead") + '</dt><dd class="num">' + stamp(p.loadedAt) + "</dd></div>" +
           lines.map(l => '<div class="row"><dt>' + l[0] + '</dt><dd class="num">' + l[1] + "</dd></div>").join("")
@@ -8402,7 +8345,7 @@ function renderLog(){
   paintLog();
   if(link()) logSync();
 }
-const VIEW_NAME = { multi: "navSearch", esrch: "navEsrch", home: "navHome", live: "navLive", emp: "navEmp", ind: "navInd", veh: "navVeh", tind: "navTmp", snd: "navSnd", rnw: "navRnw", check: "navCheck", src: "navSrc", today: "navToday", log: "navLog", cards: "navCards", ase: "navAse", spc: "navSpc", adm: "navAdm", cmp: "navCmp", rep: "repTitle", ask: "navAsk", edits: "navEdits", issued: "navIssued", cardsx: "navCardsx", brief: "navBrief", fore: "navFore", file: "flTitle" };
+const VIEW_NAME = { multi: "navSearch", esrch: "navEsrch", home: "navHome", live: "navLive", emp: "navEmp", ind: "navInd", veh: "navVeh", tind: "navTmp", snd: "navSnd", rnw: "navRnw", check: "navCheck", src: "navSrc", today: "navToday", log: "navLog", cards: "navCards", ase: "navAse", spc: "navSpc", adm: "navAdm", cmp: "navCmp", rep: "repTitle", edits: "navEdits", issued: "navIssued", cardsx: "navCardsx", brief: "navBrief", fore: "navFore", file: "flTitle" };
 const logOpen = new Set();                          // the lines that stand open
 /* «سجل النشاط» FOLDED (asked for, 23 October 2026: «سجل النشاط والأجهزة يظهر سهم لضغط عليه يعرض القايمه مش تفضل القايمه ثابته»):
    the devices and each visit show their heading only — who, where, when, how many lines — and an arrow; pressing the heading
@@ -8491,7 +8434,6 @@ function logRun(id){
   leave();
   if(d.m === "ase"){ st.ase.text = q; go("ase"); return aseGo(); }
   if(d.m === "spc"){ st.spc.by = SPC_BY.indexOf(d.by) < 0 ? "place" : d.by; st.spc.text = q; go("spc"); return goSpc(); }
-  if(d.m === "ask") return;
   if(d.m === "emp"){ st.esrch.text = q; go("esrch"); return goEsrch(); }
   st.multi.mode = d.m === "veh" ? "veh" : "ind"; st.multi.text = q;
   go("multi"); goMulti();
@@ -8515,7 +8457,7 @@ function logLine(r){
     case "unblocked": return [pill("ok", t("lgUnblocked")), esc(t("lgByAdmin"))];
     case "devdel": return [pill("bad", t("lgDevDel")), esc(t("lgByAdmin"))];
     case "page": return [pill("white", t("lgPage")), pageName(d.v) + (d.o ? " — " + esc(d.o) : "")];
-    case "search": return [pill("link", t("lgSearch")), esc(d.m === "ase" ? t("navAse") : d.m === "ask" ? t("navAsk") : d.m === "spc" ? t("navSpc") : d.m === "emp" ? t("navEsrch") : t(d.m === "veh" ? "segVeh" : "segInd")) + " · " + esc(t("lgLines", +d.n || 0, +d.f || 0))];
+    case "search": return [pill("link", t("lgSearch")), esc(d.m === "ase" ? t("navAse") : d.m === "spc" ? t("navSpc") : d.m === "emp" ? t("navEsrch") : t(d.m === "veh" ? "segVeh" : "segInd")) + " · " + esc(t("lgLines", +d.n || 0, +d.f || 0))];
     case "ase": return [pill("warn", t("asUp")), esc(t("asRows", (+d.n || 0).toLocaleString("en-US")))];
     case "card": return [pill("white", t("lgCard")), whose()];
     case "export": return [pill("warn", t("lgExport")), esc(dash(d.f))];
@@ -8886,13 +8828,13 @@ const MO_ICON = {
 const moIcon = k => '<span class="mo-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + MO_ICON[k] + "</svg></span>";
 const moFlow = (from, to) => '<div class="mo-flow" aria-hidden="true">' + moIcon(from) + '<span class="mo-wire"><i></i><i></i><i></i></span>' + moIcon(to) + "</div>";
 // an order of «الشيتات» on its way: from where to where, and which of its steps it is at
-const MO_WAY = { employees: ["sheet", "db"], renew: ["photo", "db"], sheet: ["sheet", "cloud"], ase: ["sheet", "sheet"], idph: ["word", "photo"], tidph: ["word", "photo"], letters: ["sheet", "db"], drive: ["cloud", "sheet"], permits: ["photo", "db"], reader: ["word", "sheet"], readerVeh: ["word", "sheet"] };
+const MO_WAY = { employees: ["sheet", "db"], renew: ["photo", "db"], sheet: ["sheet", "cloud"], ase: ["sheet", "sheet"], idph: ["word", "photo"], letters: ["sheet", "db"], drive: ["cloud", "sheet"], permits: ["photo", "db"], reader: ["word", "sheet"], readerVeh: ["word", "sheet"] };
 // «الشيتات» on its way: the showreel, in its own box (see «THE SHOWREEL» in the styles). «since» is when the order started:
 // the reel is set back by that, so a box drawn again goes on where it was.
-const REEL_WORD = { employees: "EMPLOYEES", renew: "ID RENEWAL", sheet: "WORK SHEET", ase: "ASE DATA", idph: "ID PHOTOS", tidph: "TEMP PHOTOS", letters: "LETTERS", drive: "DRIVE COPY", permits: "PERMIT CARDS", reader: "ID CARDS", readerVeh: "LICENCES" };
+const REEL_WORD = { employees: "EMPLOYEES", renew: "ID RENEWAL", sheet: "WORK SHEET", ase: "ASE DATA", idph: "ID PHOTOS", letters: "LETTERS", drive: "DRIVE COPY", permits: "PERMIT CARDS", reader: "ID CARDS", readerVeh: "LICENCES" };
 // how far it has got: [lowest, highest, since, how long it usually takes] -> a figure that creeps up within its step and never
 // reaches the next step's (nor 100%) before the order does
-const REEL_TAU = { employees: 40, renew: 60, sheet: 120, ase: 90, idph: 240, tidph: 240, letters: 40, drive: 40, permits: 120, reader: 150, readerVeh: 150 };
+const REEL_TAU = { employees: 40, renew: 60, sheet: 120, ase: 90, idph: 240, letters: 40, drive: 40, permits: 120, reader: 150, readerVeh: 150 };
 function reelPct(p){
   const [lo, hi, since, tau] = p;
   if(lo >= 100) return 100;
@@ -9562,18 +9504,18 @@ function cardsTick(){
    file names — never a person's name or number.
    ============================================================ */
 const DESK_KEY = "ncm_system_desk";
-const DESK_ORDER = "أمر السيستم", DESK_ASE = "وارد ASE", DESK_IDPH = "وارد صور البطايق", DESK_TIDPH = "وارد صور المؤقتة";          // the desk knows a thing of ours by these names
+const DESK_ORDER = "أمر السيستم", DESK_ASE = "وارد ASE", DESK_IDPH = "وارد صور البطايق";          // the desk knows a thing of ours by these names
 const DESK_WORD = { employees: "موظفين", sheet: "شيت", ase: "ASE", edits: "تعديلات", letters: "خطابات", drive: "درايف", renew: "بطايق" };
 const DESK_FROM_SYSTEM = "@system";          // an ASE order with no file: the copy on ASE SEARCH is what goes into the work sheet
 // «رفع ورد الصور» (asked for, 19 October 2026): this PC's copy only — the file is read where the photos are
 // «خطابات الموظفين من ASE» (asked for, 21 October 2026): this PC's copy only — the employees' sheet and ASE Data are here
 if(st.desk === undefined) st.desk = "";
 // «تجديد بطايق الموظفين» (4 November 2026): this PC's copy only — the cards are in a folder of this PC's
-const DESK_KINDS = ["employees", "sheet", "ase"].concat(ONLINE ? [] : ["idph", "letters", "drive", "renew"]);      // «tidph» has no box of its own since 12 November 2026 («رفع الصور المؤقت والعادى يكونو فى مكان واحد»): the one Word file of photos goes to both (tools/photo_word.py)
-      // «tidph»: the temporary permits' photos, a box of their own (9 November 2026)          // «نسخة من شيت الدرايف» (22 October 2026): this PC's copy only
-const DESK_TITLE = { employees: "dkEmp", renew: "dkRenew", sheet: "dkSheet", ase: "dkAse", edits: "dkEdits", clean: "dkClean", idph: "dkIdph", tidph: "dkTidph", letters: "dkLetters", drive: "dkDrive" };
+const DESK_KINDS = ["employees", "sheet", "ase"].concat(ONLINE ? [] : ["idph", "letters", "drive", "renew"]);      // «idph»: one Word file of photos goes to both, the permits and the temporary ones («رفع الصور المؤقت والعادى يكونو فى مكان واحد»)
+      // «نسخة من شيت الدرايف» (22 October 2026): this PC's copy only
+const DESK_TITLE = { employees: "dkEmp", renew: "dkRenew", sheet: "dkSheet", ase: "dkAse", edits: "dkEdits", clean: "dkClean", idph: "dkIdph", letters: "dkLetters", drive: "dkDrive" };
 // the steps an order goes through, by kind: sent · taken up · then its own
-const DESK_STEPS = { employees: ["dkA1", "dkA2", "dkE3", "dkE4", "dkE5"], sheet: ["dkA1", "dkA2", "dkS3", "dkS4"], ase: ["dkA1", "dkA2", "dkA3", "dkA4", "dkA5", "dkA6"], idph: ["dkA1", "dkA2", "dkP3"], tidph: ["dkA1", "dkA2", "dkP3"], letters: ["dkA1", "dkA2", "dkL3", "dkL4"], drive: ["dkA1", "dkA2", "dkD3"], renew: ["dkA1", "dkA2", "dkR3", "dkR4", "dkR5"] };
+const DESK_STEPS = { employees: ["dkA1", "dkA2", "dkE3", "dkE4", "dkE5"], sheet: ["dkA1", "dkA2", "dkS3", "dkS4"], ase: ["dkA1", "dkA2", "dkA3", "dkA4", "dkA5", "dkA6"], idph: ["dkA1", "dkA2", "dkP3"], letters: ["dkA1", "dkA2", "dkL3", "dkL4"], drive: ["dkA1", "dkA2", "dkD3"], renew: ["dkA1", "dkA2", "dkR3", "dkR4", "dkR5"] };
 const DESK_WITH_READER = ["need_check", "asked_check", "checked"];      // the card photos are being looked at by the reader
 // why an order was not done, in the desk's word for it -> ours
 const DESK_ERR = { already_running: "dkEBusy", interrupted: "dkECut", cancelled: "dkECancelled", took_too_long: "dkELong", program_missing: "dkEProgram",
@@ -9767,20 +9709,19 @@ function deskAse(file){
   deskKeep(); deskNav(); paintDesk();
   [4200, 11000].forEach(ms => setTimeout(deskSync, ms));
 }
-// «رفع ورد الصور»: the file, as it is, put down where the desk takes it from — «tidph» for the temporary permits' box (9 November 2026)
+// «رفع ورد الصور»: the file, as it is, put down where the desk takes it from
 /* Several Word files at once (12 November 2026: «ممكن اضيف اكتر من ملف ويتقرو واحد ورا التانى»): each goes down as an order of its
    own, a moment apart, and the desk takes them one after the other in the order they came — one already being added is no bar. */
-function deskIdph(files, kind){
-  kind = kind === "tidph" ? "tidph" : "idph";
+function deskIdph(files){
   files = [].concat(files || []).filter(Boolean);
   if(!isAdmin() || !files.length || ONLINE) return;
   const ok = files.filter(f => /\.(docx|docm)$/i.test(f.name) && f.size);
   if(!ok.length) return toast(t(files.some(f => /\.(docx|docm)$/i.test(f.name)) ? "cdEmptyFile" : "needDocx"), true);
   ok.forEach((file, i) => setTimeout(() => {
     const id = cardsId(), clean = file.name.replace(/[\/:*?"<>|\u0000-\u001f]/g, "-").replace(/\s+/g, " ").trim();
-    const name = (kind === "tidph" ? DESK_TIDPH : DESK_IDPH) + " [" + id + "] " + clean;
+    const name = DESK_IDPH + " [" + id + "] " + clean;
     cardsPut(file, name);
-    DESK.sent.unshift({ id, kind, file: clean, name, at: Date.now() });
+    DESK.sent.unshift({ id, kind: "idph", file: clean, name, at: Date.now() });
     deskKeep(); deskNav(); paintDesk();
     if(i === ok.length - 1) [4200, 11000].forEach(ms => setTimeout(deskSync, ms));
   }, i * 1200));
@@ -9791,7 +9732,7 @@ const deskCount = n => esc(Number(n || 0).toLocaleString("en-US"));
 function deskStep(o){
   if(o.status !== "running" || o.step === "queued" || o.step === "expected") return 1;
   if(o.kind === "sheet") return o.step === "verify" ? 3 : 2;
-  if(o.kind === "idph" || o.kind === "tidph") return 2;
+  if(o.kind === "idph") return 2;
   if(o.kind === "letters") return o.step === "sync" ? 3 : 2;
   if(o.kind === "drive") return 2;
   if(o.kind === "employees") return o.step === "photos" ? 4 : DESK_WITH_READER.indexOf(o.step) !== -1 ? 3 : 2;
@@ -9806,8 +9747,8 @@ const deskLastHTML = at => { if(!at) return ""; const d = new Date(at), p = n =>
    احترافى»): each box a card of its own size in an even grid — an icon in its colour, its name, when it was last brought up to date,
    a line of what it last came to (data, never guidance), and its button at the foot; above them, the boxes counted — all · on their way
    · done · wanting a look — each a button that shows those boxes only. Opened, a box is a head across the page and its stage under it. */
-const DESK_ICON = { employees: "db", sheet: "up", ase: "sheet", idph: "photo", tidph: "photo", letters: "word", drive: "down", renew: "swap", permits: "check" };
-const DESK_HUE = { employees: "var(--mo-b)", sheet: "var(--mo-b)", ase: "var(--mo-g)", idph: "var(--mo-amber)", tidph: "var(--mo-amber)", letters: "var(--mo-g)", drive: "var(--mo-g)", renew: "var(--mo-amber)", permits: "var(--mo-g)" };
+const DESK_ICON = { employees: "db", sheet: "up", ase: "sheet", idph: "photo", letters: "word", drive: "down", renew: "swap", permits: "check" };
+const DESK_HUE = { employees: "var(--mo-b)", sheet: "var(--mo-b)", ase: "var(--mo-g)", idph: "var(--mo-amber)", letters: "var(--mo-g)", drive: "var(--mo-g)", renew: "var(--mo-amber)", permits: "var(--mo-g)" };
 const deskIcon = kind => '<span class="desk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (WF_ICON[DESK_ICON[kind]] || "") + "</svg></span>";
 // what a box last came to, in a line: the step it is at · why it stopped · the weightiest thing its end said
 function deskHead(kind, o){
@@ -9830,12 +9771,12 @@ function deskSumPaint(){
   el.classList.toggle("off", box.classList.contains("one"));
 }
 function deskCardHTML(kind){
-  const o = deskNow(kind), live = deskLive(o), ase = kind === "ase", idph = kind === "idph" || kind === "tidph";
+  const o = deskNow(kind), live = deskLive(o), ase = kind === "ase", idph = kind === "idph";
   // ASE has two ways in: a file from this PC, or the copy that is on ASE SEARCH (what the manager loaded there)
   const btn = ase
     ? '<span class="desk-two"><button class="btn primary sm" data-act="desk-ase"' + (live ? " disabled" : "") + ">" + t("dkAsePick") + "</button>" +
       '<button class="btn sm" data-act="desk-run" data-kind="ase"' + (live ? " disabled" : "") + ">" + t("dkAseSys") + "</button></span>"
-    : idph ? '<button class="btn primary sm" data-act="desk-idph" data-kind="' + kind + '">' + t("dkIdphPick") + "</button>"
+    : idph ? '<button class="btn primary sm" data-act="desk-idph">' + t("dkIdphPick") + "</button>"
     : '<button class="btn primary sm" data-act="desk-run" data-kind="' + kind + '"' + (live ? " disabled" : "") + ">" + t(kind === "drive" ? "dkDriveRun" : kind === "renew" ? "dkRenewRun" : "dkRun") + "</button>";
   const name = o && (ase || idph) ? '<b class="desk-file">' + (o.file === DESK_FROM_SYSTEM ? esc(t("dkFromSys")) : fileName(o.file)) + "</b>" : "";
   const end = (tone, word) => '<span class="desk-end">' + (o.status === "done" ? '<span class="pct-done num">100%</span>' : "") + pill(tone, t(word)) + '<span class="logwhen">' + deskWhen(o.finished_at) + "</span></span>";
@@ -10867,8 +10808,6 @@ function hasCardPaint(){
 /* …and in the tables too, for everyone, the admin with them (asked for, 6 November 2026: «اكيد طبعا عايز» — to «في الجداول كمان؟ وليك
    إنت كمان؟»): beside the name (or the plate) of every row of a man or a vehicle with a card handed over and not taken back. On the screen
    only — the files and the paper are as they were. Not on «الكروت», which says it in its own column. */
-const issHeldBy = open => issCards(open).some(c => c.given && !c.pulled && !c.dead) ||
-  issKeys(open).some(k => issOldOf(k[0] + ":" + k[1]).some(c => c.given && !c.pulled && !c.dead));
 /* «حاصل على كارت مؤقت» (asked for, 10 November 2026: «لو حد حصل على كارت مؤقت يتكتبلى حاصل على كارت مؤقت… بنعمل المؤقت ده لحد ما يطلع العادى…
    بعد كده بنسحبه وبنديلة العادى»): a temporary permit's card handed over and not taken back is said apart from his own card — on the card
    of the man or the vehicle (his own or his temporary one) and beside him in the tables. His own card is «حاصل على كارت» as before. */
@@ -12405,7 +12344,6 @@ $("cards-pick").addEventListener("change", e => { const f = e.target.files[0]; e
 $("iss-pick").addEventListener("change", e => { const fs = [].slice.call(e.target.files); e.target.value = ""; issUpload(fs); });
 $("ase-pick").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; deskAse(f); });
 $("idph-pick").addEventListener("change", e => { const fs = [].slice.call(e.target.files); e.target.value = ""; deskIdph(fs); });
-$("tidph-pick").addEventListener("change", e => { const fs = [].slice.call(e.target.files); e.target.value = ""; deskIdph(fs, "tidph"); });
 $("ase-up").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; aseUpload(f); });
 $("pick").addEventListener("change", e => {
   const items = [].map.call(e.target.files, f => ({ file: f, handle: null }));
@@ -12530,7 +12468,7 @@ document.addEventListener("click", e => {
     if(a === "desk-run") return deskAsk(act.dataset.kind);
     if(a === "ase-orig") return aseOrig(act);
     if(a === "desk-ase") return $("ase-pick").click();
-    if(a === "desk-idph") return $(act.dataset.kind === "tidph" ? "tidph-pick" : "idph-pick").click();
+    if(a === "desk-idph") return $("idph-pick").click();
     if(a === "ase-up") return $("ase-up").click();
     if(a === "ase-go") return aseGo();
     if(a === "spc-go") return goSpc();

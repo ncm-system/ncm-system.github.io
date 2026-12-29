@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-nd0bp4u5mzDm1vaE4dJzR8Ky90UUSLH5uhp887Scwis='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-nBpRrGpJldyJJc0MzESLXunx2oYN8U1lXGA+61+NK8U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4178,7 +4178,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "c3cf8d45d5fd";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "d1c5044144c1";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -12668,10 +12668,13 @@ document.addEventListener("keydown", e => {
   if($("zoom").classList.contains("on")) return $("zoom").classList.remove("on");
   closeDrawer();
 });
-// a card with no photo on disk says so instead of showing a broken picture
+// a card with no photo on disk says so instead of showing a broken picture. The folder keeps an employee's photo the way it came, so one that
+// came as a PNG has no .jpg there (29 December 2026: a photo that was in the folder and «لا يوجد صورة» on the card) — it is looked for by that name first
 document.addEventListener("error", e => {
   const img = e.target;
-  if(img && img.matches && img.matches("img[data-shot]")) img.parentNode.innerHTML = '<div class="noshot">' + t("noPhoto") + "</div>";
+  if(!img || !img.matches || !img.matches("img[data-shot]")) return;
+  if(DISK && !img.hasAttribute("data-png") && /\.jpg$/.test(img.src)){ img.setAttribute("data-png", ""); img.src = img.src.replace(/\.jpg$/, ".png"); return; }
+  img.parentNode.innerHTML = '<div class="noshot">' + t("noPhoto") + "</div>";
 }, true);
 
 /* THE GLASS MENU's lens and the names of a folded menu (see «THE CALM LOOK» in the styles) */

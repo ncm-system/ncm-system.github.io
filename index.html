@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-sursiZkRMIEnejF9WdhKCXvPRtPRaXFWcVFRcY27uk4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-1JDJ7HRYl0XqOCN3nWNI9nVpCQBowfLa0D1Ta+8ALa8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4181,7 +4181,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "bcd1563241d8";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "9cc2ac5d6b43";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -8644,7 +8644,8 @@ async function cardsSync(){
     for(const x of CARD.sent.slice()){
       if(known.has(x.id)){ CARD.sent.splice(CARD.sent.indexOf(x), 1); changed = true; continue; }
       if(Date.now() - x.at < 2500) continue;          // the browser is still putting it down
-      const lost = !(await beside(CARDS_EXPORT + x.name, true));
+      // still inside the file both came in, or by itself in the export folder
+      const lost = !(x.box && await beside(CARDS_EXPORT + x.box, true)) && !(await beside(CARDS_EXPORT + x.name, true));
       if(lost && !x.lost){
         // taken between the two askings? the list is asked once more before the file is called lost
         const again = await beside(CARDS_DIR + "state.json");
@@ -8742,21 +8743,31 @@ async function cardsSend(file){
 }
 /* «اقرا الورد الثابت» (asked for, 19 October 2026: «السيستم يقرا البطايق من الورد الثابت أول ما أضغط اقرا»): the same box
    as a file handed over, with no file in it — «fixed.txt» says the reader is to take «FOR WORK\id person .docx» itself. */
-async function cardsFixed(want){
+async function cardsFixed(...kinds){
   if(ONLINE || !isAdmin()) return;
-  const kind = want === "veh" || want === "ind" ? want : cardsKind;
-  const id = cardsId(), file = kind === "veh" ? CARDS_FIXED_VEH : CARDS_FIXED;
-  let box;
-  try{ box = await NCM.zip([["fixed.txt", file], ["known.json", JSON.stringify(await cardsKnownList())], ["kind.txt", kind]]); }
-  catch(e){ return toast(t("cdUnread", file), true); }
-  cardsPut(new Blob([box], { type: "application/zip" }), CARDS_PREFIX + " [" + id + "] " + file + ".zip");
-  CARD.sent.unshift({ id, file, name: CARDS_PREFIX + " [" + id + "] " + file + ".zip", size: 0, at: Date.now() });
+  if(!kinds.length) kinds = [cardsKind];
+  const out = kinds.map(kind => ({ id: cardsId(), kind, file: kind === "veh" ? CARDS_FIXED_VEH : CARDS_FIXED }));
+  let whole, name;
+  try{
+    const known = JSON.stringify(await cardsKnownList());
+    for(const x of out){
+      x.name = CARDS_PREFIX + " [" + x.id + "] " + x.file + ".zip";
+      x.data = whole = await NCM.zip([["fixed.txt", x.file], ["known.json", known], ["kind.txt", x.kind]]);
+    }
+    name = out[0].name;
+    // both: one file with the two in it, taken apart by the reader — of two downloads of one press Chrome holds the second back until
+    // «سماح» is pressed, and the vehicles' came late or not at all
+    if(out[1]){ whole = await NCM.zip(out.map(x => [x.name, x.data, true])); name = CARDS_PREFIX + " الاتنين [" + out[0].id + "] [" + out[1].id + "].zip"; }
+  }catch(e){ return toast(t("cdUnread", out[0].file), true); }
+  cardsPut(new Blob([whole], { type: "application/zip" }), name);
+  const at = Date.now();
+  CARD.sent.unshift(...out.map(x => ({ id: x.id, file: x.file, name: x.name, size: 0, at, ...(out[1] ? { box: name } : {}) })));      // on the page too the people's is the first: it is read first
   cardsKeep();
   toast(t("cdSent"));
   cardsNav();
   if(st.view === "cards" && $("cards")) paintCards();
   [3200, 9000].forEach(ms => setTimeout(cardsSync, ms));
-  return id;
+  return out.map(x => x.id);
 }
 // both fixed Word files, one press: the people's and then the vehicles', into one workbook
 let cardsTwo = false;
@@ -8764,11 +8775,8 @@ async function cardsBoth(){
   if(cardsTwo) return;
   cardsTwo = true;
   try{
-    const ind = await cardsFixed("ind");
-    if(!ind) return;
-    await new Promise(r => setTimeout(r, 1500));               // two downloads at once: the browser asks about the second
-    const veh = await cardsFixed("veh");
-    if(veh){ RV.two = { at: Date.now(), ind, veh }; rvKeep(); }
+    const two = await cardsFixed("ind", "veh");
+    if(two){ RV.two = { at: Date.now(), ind: two[0], veh: two[1] }; rvKeep(); }
   }finally{ cardsTwo = false; }
 }
 function renderCards(){
@@ -9141,6 +9149,8 @@ const rvBusy = j => (+RV.sent[j.id] || 0) > (+j.export_at || 0) && Date.now() - 
    together: both, in one workbook — and not before both are here to be looked at. Nothing is asked before it any more (from 2 November it
    asked «فيه مركبات معاهم؟», and from 8 December an «أيوه» read the other file too). */
 const rvReady = all => all.reduce((n, x) => n + rvDone(x), 0) + "/" + all.reduce((n, x) => n + x.draft.length, 0);
+// why an export did not go through. The sheet's rows begin under its heads, so its «صف 8» is the seventh card: said by the card's own number
+const rvWhy = j => j.export_error.replace(/^صف (\d+):/, (m, n) => "رقم " + (n - 1) + ":").replace(/\(صف (\d+) و (\d+)\)/, "(رقم $1 و $2)");
 const RV_SPIN = n => '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.200-8.560"/></svg>';
 function rvGoBtn(j){
   const two = rvTwo(j), all = two.other ? [j, two.other] : [j], busy = all.some(rvBusy);
@@ -9184,7 +9194,7 @@ function rvHTML(j, all){
       '<div class="rv-stage">' + rvPair(j, i, "") + "</div>" +
       '<button type="button" class="rv-arrow' + (i === n - 1 ? " end" : "") + '" data-rv-go="1" aria-label="' + t("rvNext") + '"><i class="edge" aria-hidden="true"><i></i></i>' + RV_ARROW(1) + "</button></div>" +
       rvBody(j, i, "") +
-      [j, other].filter(x => x && x.export_error && !rvBusy(x)).map(x => '<p class="note warn" style="margin:12px 0 0">' + (x === j ? "" : "<b>" + t(x.kind === "veh" ? "cdKindVeh" : "cdKindInd") + "</b> · ") + esc(x.export_error) + "</p>").join("") +
+      [j, other].filter(x => x && x.export_error && !rvBusy(x)).map(x => '<p class="note warn" style="margin:12px 0 0">' + (x === j ? "" : "<b>" + t(x.kind === "veh" ? "cdKindVeh" : "cdKindInd") + "</b> · ") + esc(rvWhy(x)) + "</p>").join("") +
       '<div class="rv-foot">' + rvGoBtn(j) + '<button class="btn danger" data-act="cards-cancel" data-id="' + esc(j.id) + '">' + t(other ? (j.kind === "veh" ? "rvCancelVeh" : "rvCancelInd") : "cancel") + "</button></div></div></section>";
 }
 const rvMotion = () => moOn() && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-1JDJ7HRYl0XqOCN3nWNI9nVpCQBowfLa0D1Ta+8ALa8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-Djhe47TSCJcUO9cAqIyhJV/JVmpWngrMd6uS87Oi6C8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4181,7 +4181,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "9cc2ac5d6b43";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "674282e5eb52";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -8675,9 +8675,9 @@ function cardsNav(){
   nb.textContent = going ? going : fresh.length ? "✓" : "";
   nb.className = "nb" + (!going && fresh.some(j => j.status === "failed") ? " alert" : "");
 }
-// a thing of ours gets its name from the moment it is sent
-function cardsId(){
-  const d = new Date(), p = n => String(n).padStart(2, "0");
+// a thing of ours gets its name from the moment it is sent (several sent together: a second apart, and so taken in their order)
+function cardsId(ms){
+  const d = new Date(ms || Date.now()), p = n => String(n).padStart(2, "0");
   return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + "-" +
          (Math.random().toString(36).slice(2, 5) + "000").slice(0, 3);
 }
@@ -8687,6 +8687,19 @@ function cardsPut(blob, name){
   a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+/* ONE PRESS, ONE FILE (asked for, 30 December 2026, after «اقرا الاتنين»): of several downloads of one press Chrome lets one
+   through and holds the others until «سماح» is pressed — the second and third orders of «تحديث الشيتات» came forty seconds
+   late. So what is sent together goes down as one box, each thing in it under its own name, and the desk puts them in the
+   export folder as if each had come by itself (tools/desk.py, _unbox). list: [[name, file]]. Says the box's name — or ""
+   when there is one thing, or more than a page should hold at once: those go down one by one. */
+function cardsPutAll(list){
+  const alone = () => list.forEach((x, i) => setTimeout(() => cardsPut(x[1], x[0]), i * 1200));
+  if(list.length < 2 || list.reduce((n, x) => n + x[1].size, 0) > 250e6){ alone(); return ""; }
+  const box = "وارد السيستم [" + cardsId() + "].zip";
+  Promise.all(list.map(async x => [x[0], new Uint8Array(await x[1].arrayBuffer()), true])).then(NCM.zip)
+    .then(bytes => cardsPut(new Blob([bytes], { type: "application/zip" }), box)).catch(alone);
+  return box;
 }
 /* WHOM THE SYSTEM ALREADY KNOWS travels with the file, so that the reader can
    write «R» — a renewal — in the status column against a card whose national
@@ -9660,8 +9673,8 @@ async function deskSync(){
     let changed = false;
     for(const x of DESK.sent.slice()){
       if(known.has(x.id)){ DESK.sent.splice(DESK.sent.indexOf(x), 1); changed = true; continue; }
-      if(Date.now() - x.at < (x.kind === "ase" ? 9000 : 2500)) continue;          // the browser is still putting it down
-      const lost = !(await beside(CARDS_EXPORT + x.name, true));
+      if(Date.now() - x.at < (x.kind === "ase" || x.box ? 9000 : 2500)) continue;          // the browser is still putting it down
+      const lost = !(x.box && await beside(CARDS_EXPORT + x.box, true)) && !(await beside(CARDS_EXPORT + x.name, true));
       if(lost && !x.lost){
         // taken between the two askings? the list is asked once more before the thing is called lost
         const again = await beside(CARDS_DIR + "desk.json");
@@ -9712,16 +9725,12 @@ function deskAskAll(){
   if(!isAdmin()) return;
   const kinds = (ONLINE ? [] : ["letters"]).concat(["employees", "sheet"]).filter(k => !deskLive(deskNow(k)));
   if(!kinds.length) return;
-  const now = Date.now(), p = n => String(n).padStart(2, "0");
-  kinds.forEach((kind, i) => {
-    const d = new Date(now + i * 1000);
-    const id = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + "-" + (Math.random().toString(36).slice(2, 5) + "000").slice(0, 3);
-    if(ONLINE) return deskAskOnline(id, kind, "");
-    const name = DESK_ORDER + " [" + id + "] " + DESK_WORD[kind] + ".txt";
-    setTimeout(() => cardsPut(new Blob(["run"], { type: "text/plain" }), name), i * 400);
-    DESK.sent.unshift({ id, kind, name, file: "", at: now + i });
-  });
-  if(!ONLINE){ deskKeep(); deskNav(); paintDesk(); [3200, 9000].forEach(ms => setTimeout(deskSync, ms)); }
+  const now = Date.now(), list = kinds.map((kind, i) => { const id = cardsId(now + i * 1000); return { id, kind, name: DESK_ORDER + " [" + id + "] " + DESK_WORD[kind] + ".txt", file: "", at: now + i }; });
+  if(ONLINE) return list.forEach(x => deskAskOnline(x.id, x.kind, ""));
+  const box = cardsPutAll(list.map(x => [x.name, new Blob(["run"], { type: "text/plain" })]));
+  list.forEach(x => DESK.sent.unshift(Object.assign(x, { box })));
+  deskKeep(); deskNav(); paintDesk();
+  [3200, 9500].forEach(ms => setTimeout(deskSync, ms));
 }
 // online: the order is put in the database; it is shown at once, and the database's own word takes its place
 function deskAskOnline(id, kind, file){
@@ -9750,21 +9759,21 @@ function deskAse(file){
   [4200, 11000].forEach(ms => setTimeout(deskSync, ms));
 }
 // «رفع ورد الصور»: the file, as it is, put down where the desk takes it from
-/* Several Word files at once (12 November 2026: «ممكن اضيف اكتر من ملف ويتقرو واحد ورا التانى»): each goes down as an order of its
-   own, a moment apart, and the desk takes them one after the other in the order they came — one already being added is no bar. */
+/* Several Word files at once (12 November 2026: «ممكن اضيف اكتر من ملف ويتقرو واحد ورا التانى»): each is an order of its own, and
+   the desk takes them one after the other in the order they came — one already being added is no bar. */
 function deskIdph(files){
   files = [].concat(files || []).filter(Boolean);
   if(!isAdmin() || !files.length || ONLINE) return;
   const ok = files.filter(f => /\.(docx|docm)$/i.test(f.name) && f.size);
   if(!ok.length) return toast(t(files.some(f => /\.(docx|docm)$/i.test(f.name)) ? "cdEmptyFile" : "needDocx"), true);
-  ok.forEach((file, i) => setTimeout(() => {
-    const id = cardsId(), clean = file.name.replace(/[\/:*?"<>|\u0000-\u001f]/g, "-").replace(/\s+/g, " ").trim();
-    const name = DESK_IDPH + " [" + id + "] " + clean;
-    cardsPut(file, name);
-    DESK.sent.unshift({ id, kind: "idph", file: clean, name, at: Date.now() });
-    deskKeep(); deskNav(); paintDesk();
-    if(i === ok.length - 1) [4200, 11000].forEach(ms => setTimeout(deskSync, ms));
-  }, i * 1200));
+  const now = Date.now(), list = ok.map((file, i) => {
+    const id = cardsId(now + i * 1000), clean = file.name.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").replace(/\s+/g, " ").trim();
+    return { id, kind: "idph", file: clean, name: DESK_IDPH + " [" + id + "] " + clean, at: now + i };
+  });
+  const box = cardsPutAll(list.map((x, i) => [x.name, ok[i]]));
+  list.forEach((x, i) => DESK.sent.unshift(Object.assign(x, { box, at: box ? x.at : now + i * 1200 })));          // (no box: each goes down at its own moment)
+  deskKeep(); deskNav(); paintDesk();
+  [4200, 11000].forEach(ms => setTimeout(deskSync, ms));
 }
 const deskWhen = ms => ms ? num(stamp(ms)) : "";
 const deskCount = n => esc(Number(n || 0).toLocaleString("en-US"));
@@ -11160,7 +11169,7 @@ function issUpload(files){
   const key = files.map(f => f.name + "|" + f.size + "|" + f.lastModified).join(";");
   if(key === issSent.key && Date.now() - issSent.at < 8000) return;
   issSent = { key, at: Date.now() };
-  files.forEach((f, i) => setTimeout(() => cardsPut(f, "وارد الكروت [" + cardsId() + "] " + f.name.replace(/[\[\]\\\/:*?"<>|]/g, " ").trim()), i * 1200));
+  cardsPutAll(files.map((f, i) => ["وارد الكروت [" + cardsId(Date.now() + i * 1000) + "] " + f.name.replace(/[\[\]\\\/:*?"<>|]/g, " ").trim(), f]));
   toast(t("isUpSent"));
   if(st.view === "src"){ st.desk = "permits"; deskShow(); }
   setTimeout(issBatches, 2500);

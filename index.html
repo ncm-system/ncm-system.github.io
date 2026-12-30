@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-Djhe47TSCJcUO9cAqIyhJV/JVmpWngrMd6uS87Oi6C8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dSHZ8m8yuETYIeKfO8/EpDjI7rejD2RVhyCDviCjOYg=' 'sha256-JTRpaQhyCABW6oL9B4uV6Hoy7FuMT1ogHrP1BkgZMvE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chrome sees Arabic and offers, on every opening, to translate the page.
@@ -4181,7 +4181,7 @@ const CLOUD = {
 };
 const KDF_ROUNDS = 600000;                       // must match tools/build-online.js
 const SESSION_V = "6";                           // bump to sign every device out
-const BUILD = "674282e5eb52";                             // tools/build-online.js writes the published copy's own stamp here
+const BUILD = "de6a1acc3285";                             // tools/build-online.js writes the published copy's own stamp here
 /*USERS-BEGIN*/
 /*sources-sealed*/
 let PIN_LEN = 0;
@@ -9612,9 +9612,10 @@ const deskStale = o => o.status === "running" && o.step !== "queued" && o.step !
   ? Date.now() - (+o.asked_at || +o.beat || +o.at || 0) > 20 * 60000
   : Date.now() - (+o.beat || +o.started_at || +o.at || 0) > 180000);
 // where a thing of one kind stands: the one on its way if there is one, else the last that came to an end
+const deskSeen = o => deskStale(o) ? Object.assign({}, o, { status: "failed", error: "interrupted", finished_at: 0 }) : o;
 function deskNow(kind){
   const all = DESK.sent.filter(x => x.kind === kind).map(x => ({ id: x.id, kind, file: x.file, at: x.at, status: x.lost ? "lost" : "queued" }))
-    .concat(DESK.orders.filter(o => o.kind === kind).map(o => deskStale(o) ? Object.assign({}, o, { status: "failed", error: "interrupted", finished_at: 0 }) : o))
+    .concat(DESK.orders.filter(o => o.kind === kind).map(deskSeen))
     .sort((a, b) => (b.at || 0) - (a.at || 0));
   return all.find(o => deskLive(o) && o.status === "running" && o.step !== "queued") || all.find(deskLive) || all[0] || null;
 }
@@ -9626,6 +9627,18 @@ const deskFacts = o => ((o.result || {}).facts || []).filter(f => Array.isArray(
 function deskTone(o){
   const tones = deskFacts(o).map(f => DESK_FACT[f[0]][0]);
   return tones.indexOf("bad") !== -1 ? "bad" : tones.indexOf("warn") !== -1 ? "warn" : "ok";
+}
+/* SENT WITH ONE PRESS, TOLD OF TOGETHER (30 December 2026): of three Word files of photos that went down together the box told of the last
+   only — «اتربط 16 من 16» — and the five licences the first had left untied were not seen. Once they have all come to their end the one that
+   most wants a look is the one shown in full, and the others are under it, a line each, in the order they were sent. */
+const deskPressed = o => { const m = /^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/.exec((o && o.id) || ""); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : 0; };
+const deskEnd = o => o.status === "done" ? deskTone(o) : "bad";
+function deskTogether(o){
+  const at = deskPressed(o), weight = { ok: 0, warn: 1, bad: 2 };
+  if(!at || o.kind !== "idph" || deskLive(o) || o.status === "lost") return [o];
+  const all = DESK.orders.map(x => x.id === o.id ? o : deskSeen(x)).filter(x => x.kind === o.kind && !deskLive(x) && Math.abs(deskPressed(x) - at) <= 10000).sort((a, b) => a.id < b.id ? -1 : 1);
+  const first = all.reduce((m, x) => weight[deskEnd(x)] > weight[deskEnd(m)] ? x : m, o);
+  return [first].concat(all.filter(x => x.id !== first.id));
 }
 /* ONLINE the desk is spoken to through the database: an order is a row there (system_desk), the desk on the work PC
    takes it up and tells there, every few seconds, where each order stands and that it is awake. Only the admin's
@@ -9820,7 +9833,7 @@ function deskSumPaint(){
   el.classList.toggle("off", box.classList.contains("one"));
 }
 function deskCardHTML(kind){
-  const o = deskNow(kind), live = deskLive(o), ase = kind === "ase", idph = kind === "idph";
+  const press = deskTogether(deskNow(kind)), o = press[0], live = deskLive(o), ase = kind === "ase", idph = kind === "idph";
   // ASE has two ways in: a file from this PC, or the copy that is on ASE SEARCH (what the manager loaded there)
   const btn = ase
     ? '<span class="desk-two"><button class="btn primary sm" data-act="desk-ase"' + (live ? " disabled" : "") + ">" + t("dkAsePick") + "</button>" +
@@ -9865,7 +9878,8 @@ function deskCardHTML(kind){
     const rows = ((o.result || {}).problems || []).map(x => "<li>" + esc(x) + "</li>").join("");
     body = '<div class="desk-line">' + (name || "<span></span>") + end(tone, done ? (tone === "ok" ? "dkDone" : tone === "warn" ? "dkDoneWarn" : "dkDoneBad") : "dkFailed") + "</div>" +
       (why ? '<p class="desk-said bad">' + esc(why) + (o.detail ? '<small dir="auto">' + esc(o.detail) + "</small>" : "") + "</p>" : "") +
-      (facts ? '<ul class="desk-facts">' + facts + "</ul>" : "") + (rows ? '<ul class="desk-rows">' + rows + "</ul>" : "");
+      (facts ? '<ul class="desk-facts">' + facts + "</ul>" : "") + (rows ? '<ul class="desk-rows">' + rows + "</ul>" : "") +
+      (press.length > 1 ? '<ul class="desk-facts desk-with">' + press.slice(1).map(x => '<li class="' + deskEnd(x) + '" data-with="' + esc(x.id) + '"><b>' + fileName(x.file) + "</b> — " + esc(deskHead(kind, x)) + "</li>").join("") + "</ul>" : "");
   }
   // on the page of all of them, where each one stands, in a word (each opens on its own page: 22 October 2026)
   const mtone = !o ? "" : live ? "blue" : o.status === "done" ? deskTone(o) : "bad";
